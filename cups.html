@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Cup Pyramid Challenge</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥤</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#000; --paper:#fff;
+  --yellow:#FFD83D; --red:#E3262E; --cyan:#1FA3E0; --green:#22b45a; --cream:#fff7d6;
+  --display:"Bangers", Impact, "Arial Black", sans-serif;
+  --body:"Comic Neue", "Trebuchet MS", "Segoe UI", sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{
+  font-family:var(--body);color:var(--ink);
+  background:radial-gradient(circle, rgba(31,163,224,.22) 1.4px, transparent 1.8px) 0 0/12px 12px, var(--paper);
+  display:grid;grid-template-rows:auto 1fr;gap:1.6vh;
+  padding:max(1.8vh,env(safe-area-inset-top)) 2vw max(1.8vh,env(safe-area-inset-bottom));
+  -webkit-user-select:none;user-select:none;
+}
+button{font:inherit;color:inherit;cursor:pointer}
+
+/* ---------- title ---------- */
+header{display:flex;align-items:center;justify-content:center;gap:2vw;position:relative}
+h1{font-family:var(--display);font-weight:400;letter-spacing:.03em;line-height:.9;
+  font-size:min(5.6vw,10vh);white-space:nowrap;color:var(--yellow);-webkit-text-stroke:.35vh var(--ink);paint-order:stroke fill;
+  text-shadow:.6vh .6vh 0 var(--ink);transform:rotate(-1.5deg)}
+.tag{font-family:var(--display);font-size:min(2.4vw,4vh);letter-spacing:.05em;background:var(--red);color:#fff;
+  border:.35vh solid var(--ink);box-shadow:.5vh .5vh 0 var(--ink);padding:.6vh 1.2vw .2vh;transform:rotate(3deg);white-space:nowrap}
+.gear{position:absolute;right:0;top:0;background:none;border:none;font-size:min(2.4vw,4vh);opacity:.35;padding:.5vh}
+.gear:hover{opacity:1}
+
+/* ---------- layout ---------- */
+main{display:grid;grid-template-columns:1.12fr 1fr;gap:2vw;min-height:0}
+.panel{background:var(--paper);border:.45vh solid var(--ink);box-shadow:.8vh .8vh 0 var(--ink);border-radius:1.4vh;min-height:0}
+
+/* ---------- steps ---------- */
+.steps{padding:1.6vh 1.6vw;display:flex;flex-direction:column;justify-content:space-between;gap:1vh;background:var(--cream)}
+.step{display:grid;grid-template-columns:auto 1fr;gap:1.1vw;align-items:center}
+.num{width:min(4.6vw,7.6vh);height:min(4.6vw,7.6vh);border-radius:50%;border:.4vh solid var(--ink);background:var(--yellow);
+  display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:min(3vw,5vh);padding-top:.4vh;box-shadow:.35vh .35vh 0 var(--ink)}
+.step:nth-child(2) .num{background:var(--cyan);color:#fff}
+.step:nth-child(3) .num{background:var(--red);color:#fff}
+.step:nth-child(4) .num{background:var(--green);color:#fff}
+.step:nth-child(5) .num{background:#9b5de5;color:#fff}
+.step h3{font-family:var(--display);font-weight:400;letter-spacing:.04em;font-size:min(2.6vw,4.4vh);line-height:1}
+.step p{font-size:min(1.75vw,2.95vh);line-height:1.22;margin-top:.3vh}
+.step b{background:linear-gradient(transparent 55%,rgba(255,216,61,.9) 55%)}
+
+/* ---------- right column ---------- */
+.right{display:grid;grid-template-rows:1fr auto;gap:2vh;min-height:0}
+.pyr{padding:1.2vh 1vw .6vh;display:flex;flex-direction:column;min-height:0}
+.pyr h2{font-family:var(--display);font-weight:400;letter-spacing:.04em;font-size:min(2.4vw,4vh);text-align:center;line-height:1}
+.pyr svg{flex:1;min-height:0;width:100%}
+.legend{display:flex;justify-content:center;gap:1.6vw;flex-wrap:wrap;font-size:min(1.45vw,2.5vh);padding-bottom:.4vh}
+.legend span{display:flex;align-items:center;gap:.5vw}
+.legend i{display:inline-block;width:min(1.6vw,2.8vh);height:min(1.6vw,2.8vh);border:.3vh solid var(--ink);border-radius:.4vh}
+
+/* ---------- countdown ---------- */
+.clock{background:var(--ink);color:#fff;padding:1.4vh 1.4vw;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:1.4vw;cursor:pointer}
+.candy{font-size:min(6vw,10vh);line-height:1;animation:wob 2.4s ease-in-out infinite}
+@keyframes wob{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(10deg)}}
+.clock small{display:block;font-family:var(--display);letter-spacing:.06em;font-size:min(1.9vw,3.2vh);color:var(--yellow);line-height:1}
+.left{font-family:var(--display);font-size:min(8.6vw,14.5vh);line-height:.95;letter-spacing:.04em;font-variant-numeric:tabular-nums;color:#fff}
+.clock .now{font-size:min(1.3vw,2.2vh);color:#cbd5e1;font-weight:700}
+.clock.warn .left{color:var(--yellow)}
+.clock.hot .left{color:#ff5a5f;animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.04)}}
+.clock.done{background:var(--red)}
+.clock.done .left{color:#fff;animation:none}
+
+/* ---------- settings ---------- */
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:9}
+.ov.show{display:flex}
+.box{background:#fff;border:4px solid #000;box-shadow:8px 8px 0 #000;border-radius:14px;padding:22px 26px;width:min(92vw,460px);font-size:20px}
+.box h2{font-family:var(--display);font-weight:400;font-size:34px;letter-spacing:.04em;margin-bottom:10px}
+.box label{display:block;margin:14px 0 6px}
+.box input,.box select{font:inherit;font-size:24px;padding:8px 10px;border:3px solid #000;border-radius:10px;width:100%;background:#fff}
+.box .row{display:flex;gap:10px;margin-top:20px}
+.box .row button{flex:1;padding:12px;border:3px solid #000;border-radius:12px;background:var(--yellow);font-weight:700;box-shadow:3px 3px 0 #000}
+.box .row button.plain{background:#fff}
+.box p{font-size:15px;color:#444;margin-top:12px;line-height:1.35}
+
+@media (orientation:portrait){
+  html,body{overflow:auto;height:auto}
+  main{grid-template-columns:1fr}
+  .pyr svg{height:38vh;flex:none}
+  .step h3{font-size:4.6vw} .step p{font-size:3.4vw} .num{width:8vw;height:8vw;font-size:5vw}
+  h1{font-size:9vw} .left{font-size:15vw} .clock small{font-size:3.4vw} .candy{font-size:11vw}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Cup Pyramid Challenge!</h1>
+  <span class="tag">Teams of 2–3</span>
+  <button class="gear" id="gear" aria-label="Settings">⚙️</button>
+</header>
+
+<main>
+  <section class="panel steps">
+    <div class="step"><div class="num">1</div><div>
+      <h3>Team up at your table</h3>
+      <p>Work together in a team of <b>2 or 3</b>. Every cup has <b>two labels</b>.</p></div></div>
+    <div class="step"><div class="num">2</div><div>
+      <h3>Find the two references</h3>
+      <p>Two cups have a Bible <b>reference</b>, and one is a <b>decoy</b>! Look up <b>both</b> in your Bible.</p></div></div>
+    <div class="step"><div class="num">3</div><div>
+      <h3>Crack the verse</h3>
+      <p>The real verse is the one that has <b>the words on your cups</b>. On each cup, one label is from the verse and the other is a decoy. Turn the <b>verse word to the front</b>.</p></div></div>
+    <div class="step"><div class="num">4</div><div>
+      <h3>Build it in order</h3>
+      <p>The <b>first word</b> goes on <b>top</b>. Read row by row, <b>left to right</b>, down to the bottom. The <b>reference</b> is the last two cups at the <b>far right</b> of the bottom row.</p></div></div>
+    <div class="step"><div class="num">5</div><div>
+      <h3>Hands up when you're done!</h3>
+      <p>Your teacher will check it. Finish it right before time runs out and your team gets <b>CANDY!</b></p></div></div>
+  </section>
+
+  <div class="right">
+    <section class="panel pyr">
+      <h2>Read it like this</h2>
+      <svg id="pyr" viewBox="0 0 600 360" preserveAspectRatio="xMidYMid meet" aria-label="Cup pyramid order"></svg>
+      <div class="legend">
+        <span><i style="background:var(--yellow)"></i>First word</span>
+        <span><i style="background:#fff"></i>The verse, in order</span>
+        <span><i style="background:var(--red)"></i>Reference</span>
+      </div>
+    </section>
+
+    <section class="panel clock" id="clock" title="Tap to change the time">
+      <div class="candy">🍬</div>
+      <div>
+        <small id="deadline">Finish before 9:37 AM</small>
+        <div class="left" id="left">--:--</div>
+        <div class="now" id="now"></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<div class="ov" id="ov">
+  <div class="box">
+    <h2>⚙️ Settings</h2>
+    <label for="tIn">Candy deadline</label>
+    <input type="time" id="tIn" value="09:37">
+    <label for="rIn">Rows in the pyramid picture</label>
+    <select id="rIn">
+      <option value="3">3 rows (6 cups)</option>
+      <option value="4">4 rows (10 cups)</option>
+      <option value="5">5 rows (15 cups)</option>
+      <option value="6">6 rows (21 cups)</option>
+    </select>
+    <div class="row"><button class="plain" id="cancel">Cancel</button><button id="save">Save</button></div>
+    <p>Tip: tap the countdown or the ⚙️ to open this. These settings are saved on this iPad.</p>
+  </div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const KEY="cupPyramid.v1";
+let cfg={time:"09:37",rows:4};
+try{Object.assign(cfg,JSON.parse(localStorage.getItem(KEY)||"{}"));}catch(e){}
+/* a link can also set them: cups.html?time=9:37&rows=4 */
+const q=new URLSearchParams(location.search);
+if(q.get("time")&&/^\d{1,2}:\d{2}$/.test(q.get("time"))){const[h,m]=q.get("time").split(":");cfg.time=h.padStart(2,"0")+":"+m;}
+if(q.get("rows"))cfg.rows=Math.min(6,Math.max(3,+q.get("rows")||4));
+
+function nice(t){let[h,m]=t.split(":").map(Number);const ap=h>=12?"PM":"AM";h=h%12||12;return `${h}:${String(m).padStart(2,"0")} ${ap}`;}
+function target(){const[h,m]=cfg.time.split(":").map(Number);const d=new Date();d.setHours(h,m,0,0);return d;}
+
+/* ---------- pyramid picture ---------- */
+function drawPyramid(){
+  const R=cfg.rows,svg=$("pyr"),W=600,H=360,pad=8;
+  const cw=Math.min((W-pad*2)/(R+.6),(H-pad*2)/R),ch=cw*0.98,gap=cw*0.04;
+  const total=R*(R+1)/2;let n=0,out="";
+  const top=(H-ch*R)/2;
+  for(let r=0;r<R;r++){
+    const count=r+1,rowW=count*cw,x0=(W-rowW)/2,y=top+r*ch;
+    for(let c=0;c<count;c++){
+      n++;const x=x0+c*cw;
+      const isFirst=n===1,isRef=n>total-2;
+      const fill=isFirst?"var(--yellow)":isRef?"var(--red)":"#fff";
+      const txt=isRef?"#fff":"#000";
+      const l=x+gap,rr=x+cw-gap,t=y+gap,b=y+ch-gap,inset=cw*0.13;
+      /* an upside-down cup: narrow at the top, wide at the bottom, with a rim */
+      out+=`<g><path d="M${l+inset} ${t} L${rr-inset} ${t} L${rr} ${b} L${l} ${b} Z" fill="${fill}" stroke="#000" stroke-width="${Math.max(2.5,cw*.045)}" stroke-linejoin="round"/>
+        <rect x="${l-cw*.02}" y="${b-ch*.1}" width="${rr-l+cw*.04}" height="${ch*.1}" rx="${cw*.03}" fill="${fill}" stroke="#000" stroke-width="${Math.max(2.5,cw*.045)}"/>
+        <text x="${x+cw/2}" y="${t+(b-t)*.52}" text-anchor="middle" dominant-baseline="middle" font-family="Bangers, Impact, sans-serif" font-size="${cw*(isFirst||isRef?.26:.36)}" fill="${txt}">${isFirst?"1st":isRef?(n===total-1?"REF":"REF"):n}</text>
+        ${isFirst?`<text x="${x+cw/2}" y="${t+(b-t)*.78}" text-anchor="middle" font-family="Comic Neue, sans-serif" font-weight="700" font-size="${cw*.15}">word</text>`:""}</g>`;
+    }
+    /* left-to-right arrow beside each row */
+    const ay=y+ch*.5,ax=(W-count*cw)/2-cw*.18;
+    if(r>0)out+=`<path d="M${ax-cw*.38} ${ay} L${ax-cw*.02} ${ay}" stroke="var(--cyan)" stroke-width="${cw*.07}" stroke-linecap="round" marker-end="url(#ah)"/>`;
+  }
+  svg.innerHTML=`<defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3" markerHeight="3" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="var(--cyan)"/></marker></defs>`+out;
+}
+
+/* ---------- countdown ---------- */
+function tick(){
+  const now=new Date(),ms=target()-now,c=$("clock");
+  $("deadline").textContent=`Finish before ${nice(cfg.time)} for candy!`;
+  $("now").textContent="Time now: "+now.toLocaleTimeString([], {hour:"numeric",minute:"2-digit"});
+  if(ms<=0){$("left").textContent="TIME'S UP!";c.className="panel clock done";return;}
+  const s=Math.ceil(ms/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),sec=s%60;
+  $("left").textContent=(h?h+":"+String(m).padStart(2,"0"):m)+":"+String(sec).padStart(2,"0");
+  c.className="panel clock"+(s<=60?" hot":s<=300?" warn":"");
+}
+
+/* ---------- settings ---------- */
+function openSet(){$("tIn").value=cfg.time;$("rIn").value=cfg.rows;$("ov").classList.add("show");}
+$("gear").onclick=openSet;$("clock").onclick=openSet;
+$("cancel").onclick=()=>$("ov").classList.remove("show");
+$("save").onclick=()=>{if($("tIn").value)cfg.time=$("tIn").value;cfg.rows=+$("rIn").value;
+  try{localStorage.setItem(KEY,JSON.stringify(cfg));}catch(e){}
+  $("ov").classList.remove("show");drawPyramid();tick();};
+
+/* keep the iPad screen awake while this is showing */
+let lock=null;async function wake(){try{if("wakeLock" in navigator&&!lock){lock=await navigator.wakeLock.request("screen");lock.addEventListener("release",()=>lock=null);}}catch(e){}}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")wake();});
+document.addEventListener("click",wake,{once:true});wake();
+
+drawPyramid();tick();setInterval(tick,250);
+</script>
+</body>
+</html>
