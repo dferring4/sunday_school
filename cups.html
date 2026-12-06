@@ -165,13 +165,13 @@ main{display:grid;grid-template-columns:1.12fr 1fr;gap:2vw;min-height:0}
 
 <script>
 const $=id=>document.getElementById(id);
-const KEY="cupPyramid.v1";
-let cfg={time:"09:37",rows:4};
+const KEY="cupPyramid.v2";
+let cfg={time:"09:37",rows:5};
 try{Object.assign(cfg,JSON.parse(localStorage.getItem(KEY)||"{}"));}catch(e){}
 /* a link can also set them: cups.html?time=9:37&rows=4 */
 const q=new URLSearchParams(location.search);
 if(q.get("time")&&/^\d{1,2}:\d{2}$/.test(q.get("time"))){const[h,m]=q.get("time").split(":");cfg.time=h.padStart(2,"0")+":"+m;}
-if(q.get("rows"))cfg.rows=Math.min(6,Math.max(3,+q.get("rows")||4));
+if(q.get("rows"))cfg.rows=Math.min(6,Math.max(3,+q.get("rows")||5));
 
 function nice(t){let[h,m]=t.split(":").map(Number);const ap=h>=12?"PM":"AM";h=h%12||12;return `${h}:${String(m).padStart(2,"0")} ${ap}`;}
 function target(){const[h,m]=cfg.time.split(":").map(Number);const d=new Date();d.setHours(h,m,0,0);return d;}
