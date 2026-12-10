@@ -568,6 +568,164 @@
   .skflash.go{animation:skpop 1s ease forwards;}
   @keyframes skpop{0%{opacity:0;transform:translate(-50%,-50%) scale(.6)}20%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}70%{opacity:1}100%{opacity:0;transform:translate(-50%,-70%) scale(1)}}
   @media(max-width:700px){.skc{width:32px;height:32px;} .sksz{width:36px;height:32px;}}
+  /* ===== STAR QUEST: ROAD TO BETHLEHEM (Christmas) ===== */
+  #starquest{flex:1;display:flex;flex-direction:column;min-height:0;position:relative;
+    background-image:radial-gradient(#ffffff66 1px,transparent 1.6px),radial-gradient(#ffffff33 1px,transparent 1.6px),radial-gradient(1200px 520px at 50% 115%,#33286b 0%,transparent 70%);
+    background-size:97px 97px,151px 151px,100% 100%;background-position:0 0,43px 71px,0 0;}
+  .sqmain{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) clamp(210px,21vw,320px);gap:14px;padding:12px 14px;}
+  .sqleft{display:flex;flex-direction:column;gap:12px;min-height:0;min-width:0;}
+  .sqlbl{color:#c7d2fe;font-weight:900;font-size:clamp(11px,1.05vw,14px);text-transform:uppercase;letter-spacing:1.5px;}
+  /* grand puzzle */
+  .sqpuz{background:rgba(9,15,40,.78);border:2px solid #fde04760;border-radius:18px;padding:8px 14px 12px;}
+  .sqpuzhead{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;}
+  .sqpuzcat{font-weight:900;color:#fde047;font-size:clamp(14px,1.6vw,22px);}
+  .sqpuzused{margin-left:auto;font-weight:800;color:#94a3b8;font-size:clamp(12px,1.2vw,16px);letter-spacing:2px;}
+  .sqtiles{--lt:clamp(20px,2.3vw,40px);display:flex;flex-wrap:wrap;justify-content:center;gap:7px calc(var(--lt)*.55);margin-top:8px;}
+  .sqword{display:flex;gap:4px;}
+  .sqlt{width:var(--lt);height:calc(var(--lt)*1.22);background:#0f766e;border:2px solid #0b4f49;border-radius:6px;display:flex;align-items:center;justify-content:center;
+    font-weight:900;font-size:calc(var(--lt)*.74);color:#0b1020;box-shadow:inset 0 -3px 0 rgba(0,0,0,.25);}
+  .sqlt.on{background:#fff;border-color:#cbd5e1;}
+  .sqlt.new{animation:sqflip .7s ease;}
+  .sqpunc{font-weight:900;color:#fff;font-size:calc(var(--lt)*.8);align-self:flex-end;line-height:1;}
+  @keyframes sqflip{0%{transform:rotateY(90deg);background:#fde047}60%{transform:rotateY(0);background:#fde047}100%{background:#fff}}
+  /* board */
+  .sqboard{flex:1;min-height:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:auto repeat(var(--rows,4),minmax(0,1fr));gap:8px;}
+  .sqhead{background:var(--cc);color:#0b1020;border-radius:12px;padding:6px 4px;text-align:center;font-weight:900;font-size:clamp(11px,1.3vw,19px);line-height:1.05;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:0 4px 0 rgba(0,0,0,.35);}
+  .sqhead .ic{font-size:clamp(18px,2.3vw,34px);line-height:1;}
+  .sqtile{background:linear-gradient(180deg,#1f3d91,#122459);border:3px solid #2c4aa0;border-bottom:7px solid var(--cc);border-radius:14px;color:#fde047;font-weight:900;
+    font-size:clamp(18px,3vw,48px);text-shadow:0 3px 0 #000;display:flex;align-items:center;justify-content:center;min-height:0;transition:transform .12s,filter .15s;}
+  .sqtile:hover{filter:brightness(1.22);transform:translateY(-2px);}
+  .sqtile:active{transform:translateY(2px);}
+  .sqtile.used{background:rgba(15,23,42,.55);border-color:#1e293b;border-bottom-color:#1e293b;flex-direction:column;gap:2px;cursor:default;}
+  .sqtile.used:hover{filter:none;transform:none;}
+  .sqtile .won{color:var(--tc);font-size:clamp(20px,2.8vw,42px);text-shadow:0 0 18px var(--tc);line-height:1;}
+  .sqtile .who{font-size:clamp(9px,.95vw,14px);color:#94a3b8;text-shadow:none;max-width:95%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:800;}
+  .sqtile .miss{color:#334155;font-size:clamp(18px,2.4vw,36px);text-shadow:none;}
+  /* side */
+  .sqside{display:flex;flex-direction:column;gap:12px;min-height:0;overflow:auto;}
+  .sqpanel{background:rgba(23,37,61,.88);border:1px solid var(--line);border-radius:16px;padding:10px 12px;}
+  .sqturn{display:flex;align-items:center;gap:6px;margin-top:4px;}
+  .sqturn .nm{flex:1;text-align:center;font-weight:900;font-size:clamp(18px,2.2vw,32px);color:var(--tc);line-height:1.05;overflow:hidden;text-overflow:ellipsis;}
+  .sqarrow{background:var(--line);color:var(--ink);border-radius:10px;width:34px;height:34px;font-weight:900;font-size:16px;flex:none;}
+  .sqhint{text-align:center;color:#e2e8f0;font-weight:800;font-size:clamp(13px,1.3vw,17px);margin-top:6px;}
+  .sqgift{display:flex;align-items:center;gap:6px;padding:5px 0;border-bottom:1px solid #ffffff12;}
+  .sqgift:last-child{border-bottom:none;}
+  .sqgift .nm{flex:1;min-width:0;font-weight:800;color:var(--tc);font-size:clamp(12px,1.2vw,16px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .sqg{font-size:clamp(17px,1.8vw,25px);line-height:1;}
+  .sqg.used{opacity:.16;filter:grayscale(1);}
+  .sqkeyrow{display:flex;justify-content:space-between;gap:4px;color:#cbd5e1;font-size:clamp(10px,1vw,13px);font-weight:700;margin-top:6px;flex-wrap:wrap;}
+  .sqside .btn{min-width:0;padding:10px 12px;font-size:clamp(13px,1.25vw,17px);}
+  .sqfinal.ready{animation:sqglow 1.3s ease-in-out infinite;}
+  @keyframes sqglow{0%,100%{box-shadow:0 0 0 0 #fde04700}50%{box-shadow:0 0 0 6px #fde04799,0 0 30px #fde047}}
+  /* lobby */
+  .sqlobby{flex:1;overflow:auto;display:flex;align-items:center;justify-content:center;padding:18px;}
+  .sqlobbybox{text-align:center;max-width:1000px;width:100%;display:flex;flex-direction:column;gap:14px;align-items:center;}
+  .sqstar{font-size:clamp(44px,7vw,100px);line-height:1;animation:sqtwinkle 2.4s ease-in-out infinite;filter:drop-shadow(0 0 26px #fde047);}
+  @keyframes sqtwinkle{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.12) rotate(8deg)}}
+  .sqtitle{font-size:clamp(46px,8vw,124px);font-weight:900;line-height:.9;letter-spacing:1px;background:linear-gradient(180deg,#fffbe0,#fde047 45%,#f59e0b);
+    -webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 #000);}
+  .sqsub{font-weight:900;letter-spacing:.35em;text-transform:uppercase;color:#c7d2fe;font-size:clamp(14px,1.9vw,26px);}
+  .sqtag{font-weight:800;color:#e2e8f0;font-size:clamp(15px,1.8vw,24px);margin:0;}
+  .sqopts{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;}
+  .sqopt{background:rgba(23,37,61,.88);border:1px solid var(--line);border-radius:16px;padding:12px 16px;display:flex;flex-direction:column;gap:8px;align-items:center;}
+  .sqopt .pills{justify-content:center;}
+  .sqopt .pill{font-size:clamp(13px,1.3vw,17px);color:var(--ink);}
+  .sqopt .pill.on{color:var(--gold-ink);}
+  .sqwarn{background:#7f1d1d;border:1px solid #ef4444;color:#fecaca;border-radius:12px;padding:10px 16px;font-weight:800;}
+  .sqbtnrow{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;}
+  /* challenge overlay */
+  .sqbox{--sqc:#fde047;background:linear-gradient(180deg,#152150,#0b1230);border:3px solid var(--sqc);border-radius:22px;width:min(1180px,96vw);
+    max-height:calc(var(--app-h,100vh) - 24px);display:flex;flex-direction:column;box-shadow:0 0 70px rgba(253,224,71,.16),var(--shadow);overflow:hidden;}
+  .sqbox.full{height:calc(var(--app-h,100vh) - 24px);width:98vw;}
+  .sqhd{display:flex;align-items:center;gap:12px;padding:10px 18px;background:rgba(0,0,0,.28);border-bottom:2px solid var(--sqc);flex-wrap:wrap;}
+  .sqhd .ic{font-size:clamp(24px,3vw,40px);line-height:1;}
+  .sqhd .nm{font-weight:900;color:var(--sqc);font-size:clamp(18px,2.2vw,32px);}
+  .sqhd .val{font-weight:900;font-size:clamp(16px,2vw,28px);background:var(--sqc);color:#0b1020;border-radius:10px;padding:2px 12px;}
+  .sqhd .tm{font-weight:900;font-size:clamp(15px,1.8vw,24px);color:#0b1020;background:var(--tc);border-radius:999px;padding:3px 14px;}
+  .sqtime{margin-left:auto;font-weight:900;font-size:clamp(30px,4.4vw,62px);color:var(--gold);min-width:2ch;text-align:right;line-height:1;}
+  .sqtime.low{color:var(--red-hot);animation:tick 1s ease infinite;}
+  .sqbd{flex:1;min-height:0;overflow:auto;padding:16px 22px;display:flex;flex-direction:column;gap:14px;justify-content:center;}
+  .sqbox.full .sqbd{justify-content:flex-start;}
+  .sqft{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center;padding:12px 16px;border-top:1px solid var(--line);background:rgba(0,0,0,.28);}
+  .sqft .btn{min-width:0;}
+  .btn.sqred{background:linear-gradient(180deg,#f87171,#dc2626);color:#2a0606;border:none;}
+  .btn.sqgift-btn{background:#3b2a07;border:2px solid #fbbf24;color:#fde68a;}
+  .btn.sqmyrrh{background:#3b0f5c;border:2px solid #c084fc;color:#f5d0fe;}
+  .sqmsg{font-weight:800;color:#e2e8f0;font-size:clamp(15px,1.8vw,24px);text-align:center;line-height:1.35;text-wrap:balance;}
+  .sqmsg b{color:var(--sqc);}
+  .sqinst{font-weight:800;font-size:clamp(19px,2.5vw,36px);line-height:1.3;text-align:center;text-wrap:balance;}
+  .sqinst b{color:var(--sqc);}
+  .sqinst .big{display:block;font-size:1.5em;margin-bottom:8px;}
+  .sqclue{font-weight:900;font-size:clamp(26px,3.8vw,58px);line-height:1.15;text-align:center;text-wrap:balance;}
+  .sqchoices{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+  .sqch{background:#0f1b3a;border:3px solid #33508f;border-radius:14px;padding:14px;font-weight:900;font-size:clamp(17px,2vw,28px);text-align:center;}
+  .sqch i{font-style:normal;color:#fde68a;margin-right:6px;}
+  .sqans{font-weight:900;font-size:clamp(26px,3.6vw,54px);color:var(--green);text-align:center;background:rgba(52,211,153,.12);border-radius:16px;padding:12px 16px;line-height:1.15;text-wrap:balance;}
+  .sqref{color:#c7d2fe;font-weight:800;text-align:center;font-size:clamp(15px,1.8vw,24px);line-height:1.35;text-wrap:balance;}
+  .sqverse{font-family:Georgia,"Times New Roman",serif;font-style:italic;color:#fef3c7;font-size:clamp(18px,2.3vw,32px);text-align:center;line-height:1.35;text-wrap:balance;}
+  .sqbig{font-weight:900;text-align:center;font-size:clamp(40px,7vw,104px);color:var(--tc);text-shadow:0 0 30px var(--tc);line-height:1;}
+  .sqbig small{display:block;font-size:.36em;color:#e2e8f0;text-shadow:none;margin-top:6px;}
+  .sqwordbig{font-weight:900;font-size:clamp(40px,7.2vw,112px);text-align:center;line-height:1.05;color:#fff;text-wrap:balance;text-shadow:0 4px 0 #000;}
+  .sqbanner{font-weight:900;text-align:center;font-size:clamp(30px,5vw,72px);line-height:1;color:#fb923c;text-shadow:0 0 24px #fb923c88;letter-spacing:2px;}
+  .sqbanner.green{color:var(--green);text-shadow:0 0 24px #34d39988;}
+  /* memory cards */
+  .sqcards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;}
+  .sqcard{border-radius:14px;border:3px solid #33508f;background:repeating-linear-gradient(45deg,#1b2d63 0 12px,#213780 12px 24px);display:flex;align-items:center;justify-content:center;
+    font-size:clamp(26px,3.8vw,54px);color:#fde047;min-height:clamp(78px,16vh,170px);padding:8px 10px;transition:transform .15s;}
+  button.sqcard:hover{transform:translateY(-3px);border-color:#fde047;}
+  .sqcard .n{font-size:.45em;color:#93c5fd;font-weight:900;margin-left:4px;}
+  .sqcard.up{background:#fdf3d0;color:#2b1d05;flex-direction:column;align-items:stretch;justify-content:flex-start;text-align:left;font-size:clamp(12px,1.35vw,20px);
+    font-weight:800;line-height:1.22;gap:4px;animation:sqcardin .35s ease;}
+  .sqcard.up.f{background:#dbeafe;color:#0b1a3a;}
+  .sqcard .cref{font-weight:900;font-size:1.02em;text-transform:uppercase;letter-spacing:.5px;}
+  .sqcard.done{border-color:var(--tc);box-shadow:0 0 0 3px var(--tc);opacity:.6;animation:none;}
+  .sqcard.peek{box-shadow:0 0 0 5px #34d399;}
+  @keyframes sqcardin{from{transform:rotateY(90deg)}to{transform:rotateY(0)}}
+  .sqpair{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .sqpair .sqcard{min-height:0;font-size:clamp(16px,2vw,28px);opacity:1;animation:none;}
+  /* letter keys */
+  .sqkeys{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:6px;}
+  .sqkey{background:#e2e8f0;color:#0b1020;font-weight:900;border-radius:10px;padding:10px 0;font-size:clamp(16px,2vw,30px);}
+  .sqkey.v{background:#fde68a;}
+  .sqkey:disabled{opacity:.15;cursor:default;}
+  .sqbox .sqtiles{--lt:clamp(26px,3.6vw,60px);}
+  /* sketch pad */
+  .sqpad{position:relative;flex:1;min-height:180px;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 0 0 4px var(--tc,#334155);}
+  #sqCv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block;cursor:crosshair;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;}
+  .sqtools{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;align-items:center;}
+  .sqtools .btn{padding:8px 14px;font-size:15px;}
+  /* final */
+  .sqwrow{display:flex;align-items:center;gap:8px;justify-content:center;flex-wrap:wrap;padding:6px 0;border-bottom:1px solid #ffffff12;}
+  .sqwrow .nm{min-width:150px;font-weight:900;color:var(--tc);font-size:clamp(17px,2vw,28px);text-align:right;}
+  .sqwv{min-width:120px;text-align:center;font-weight:900;font-size:clamp(22px,2.6vw,38px);}
+  .sqsm{padding:8px 12px;border-radius:10px;background:var(--line);color:var(--ink);font-weight:900;font-size:clamp(13px,1.4vw,18px);}
+  .sqsm.on{background:var(--green);color:#04241a;} .sqsm.no.on{background:var(--red-hot);color:#2a0606;}
+  .sqrank{display:flex;align-items:center;gap:14px;font-weight:900;font-size:clamp(20px,2.8vw,40px);justify-content:center;}
+  .sqrank .nm{color:var(--tc);}
+  /* rules + key */
+  .sqrules{font-weight:700;font-size:clamp(15px,1.6vw,21px);line-height:1.4;text-align:left;color:#e2e8f0;}
+  .sqrules h3{color:#fde047;margin:12px 0 4px;font-size:1.15em;}
+  .sqrules ul{margin:4px 0;padding-left:1.3em;} .sqrules li{margin:3px 0;}
+  .sqrules b{color:#fff;}
+  .sqkeylist{font-size:clamp(14px,1.4vw,18px);}
+  .sqkeylist .q{color:#cbd5e1;} .sqkeylist .a{color:var(--green);font-weight:900;}
+  @media (max-width:760px){
+    .sqmain{grid-template-columns:1fr;overflow:auto;}
+    .sqboard{min-height:330px;}
+    .sqhead span:not(.ic){font-size:10px;}
+    .sqchoices{grid-template-columns:1fr;}
+    .sqkeys{grid-template-columns:repeat(9,minmax(0,1fr));}
+    .sqcards{grid-template-columns:repeat(3,minmax(0,1fr));}
+  }
+  @media (orientation:landscape) and (max-height:500px){
+    .sqmain{padding:6px 8px;gap:8px;grid-template-columns:minmax(0,1fr) 170px;}
+    .sqpuz{padding:4px 8px 6px;} .sqtiles{--lt:18px;margin-top:4px;}
+    .sqboard{gap:4px;} .sqhead{padding:3px;} .sqhead span:not(.ic){font-size:9px;}
+    .sqbd{padding:8px 12px;gap:8px;} .sqhd{padding:5px 10px;} .sqft{padding:6px 8px;gap:6px;}
+    .sqft .btn{padding:7px 12px;font-size:13px;}
+    .sqcard{min-height:58px;} .sqbox .sqtiles{--lt:24px;} .sqkey{padding:5px 0;}
+  }
 </style>
 </head>
 <body>
@@ -589,6 +747,35 @@
     <div class="syncnote hidden" id="hubSync"></div>
     <div class="tiles" id="tiles"></div>
     <p class="sub" style="margin-top:22px;font-size:12px;opacity:.75;">Scripture quotations are from the ESV&reg; Bible (The Holy Bible, English Standard Version&reg;), &copy; 2001 by Crossway, a publishing ministry of Good News Publishers. Used by permission. All rights reserved.</p>
+  </div>
+
+  <!-- ============ STAR QUEST: ROAD TO BETHLEHEM (Christmas) ============ -->
+  <div id="starquest" class="hidden">
+    <div class="sqlobby" id="sqLobby"></div>
+    <div class="sqmain hidden" id="sqMain">
+      <div class="sqleft">
+        <div class="sqpuz">
+          <div class="sqpuzhead"><span class="sqlbl">&#11088; Grand Puzzle</span><span class="sqpuzcat" id="sqPuzCat"></span><span class="sqpuzused" id="sqPuzUsed"></span></div>
+          <div class="sqtiles" id="sqPuzTiles"></div>
+        </div>
+        <div class="sqboard" id="sqBoard"></div>
+      </div>
+      <div class="sqside">
+        <div class="sqpanel">
+          <div class="sqlbl">Who's up?</div>
+          <div class="sqturn"><button class="sqarrow" data-a="turn" data-v="-1" aria-label="Previous team">&#9664;</button><div class="nm" id="sqTurn"></div><button class="sqarrow" data-a="turn" data-v="1" aria-label="Next team">&#9654;</button></div>
+          <div class="sqhint" id="sqHint"></div>
+        </div>
+        <div class="sqpanel">
+          <div class="sqlbl">Gifts &middot; once each</div>
+          <div id="sqGifts"></div>
+          <div class="sqkeyrow"><span>&#129689; Gold: double</span><span>&#127807; Frank.: hint</span><span>&#127994; Myrrh: steal</span></div>
+        </div>
+        <button class="btn gold sqfinal" data-a="final" id="sqFinalBtn">&#11088; Final Star</button>
+        <button class="btn" data-a="howto">&#128214; How to Play</button>
+        <button class="btn" data-a="newq">&#8634; New Quest</button>
+      </div>
+    </div>
   </div>
 
   <!-- ============ QUIZ ============ -->
@@ -1116,6 +1303,7 @@
   <div class="sphead" id="spBig"></div><div class="calc num" id="spCalc"></div><div class="msg" id="spMsg"></div>
   <div class="foot"><button class="btn gold big" id="spBank">Bank it</button><button class="btn" id="spSkip">Don't score</button></div>
 </div></div>
+<div class="overlay" id="sqOv"><div class="sqbox" id="sqBox"><div class="sqhd" id="sqHd"></div><div class="sqbd" id="sqBd"></div><div class="sqft" id="sqFt"></div></div></div>
 <div class="flash" id="flash"></div>
 
 <script>
@@ -1274,6 +1462,7 @@ $("scoreOverlay").onclick=e=>{if(e.target===$("scoreOverlay"))$("popClose").oncl
 
 /* ---------- ROUTER ---------- */
 const GAMES=[
+  {id:"starquest",ic:"&#11088;",tt:"Star Quest: Road to Bethlehem",tc:"#fde047",td:"CHRISTMAS! Draw, act, match & answer from Isaiah and the Gospels. Win tiles to light stars and solve the Grand Puzzle. Spend your Gold, Frankincense & Myrrh wisely!",count:()=>SQ.tileCount()},
   {id:"quiz",ic:"&#127919;",tt:"Quiz Showdown",tc:"#ffc233",td:"Teams take turns: +1,000 for a right answer, \u2212500 for a wrong one or when time runs out.",count:()=>state.questions.length+" questions"},
   {id:"whoami",ic:"&#128373;&#65039;",tt:"Who Am I?",tc:"#34d399",td:"Five clues, worth more the earlier you guess. Perfect for latecomers.",count:()=>state.whoami.length+" sets"},
   {id:"jeopardy",ic:"&#127942;",tt:"Jeopardy",tc:"#3b82f6",td:"Pick-a-square board with categories, Daily Doubles & Final Jeopardy.",count:()=>state.jeopardy.length+" board"+(state.jeopardy.length===1?"":"s")},
@@ -1296,10 +1485,10 @@ function renderHub(){
 }
 function showScreen(name){
   screen=name;
-  ["hub","quiz","whoami","jeopardy","concentration","beatclock","charades","wordwheel","voyager","hotpotato","versemem","catmem","spinner","sketch","setup"].forEach(s=>$(s).classList.toggle("hidden",s!==name));
+  ["hub","quiz","whoami","jeopardy","concentration","beatclock","charades","wordwheel","voyager","hotpotato","versemem","catmem","spinner","sketch","starquest","setup"].forEach(s=>$(s).classList.toggle("hidden",s!==name));
   $("homeBtn").classList.toggle("hidden",name==="hub");
   $("modeBtn").innerHTML=name==="setup"?"&#9654; Back":"&#9881; Setup";
-  const titles={hub:"Game Hub",sketch:"Sketch It!",quiz:"Quiz Showdown",whoami:"Who Am I?",jeopardy:"Jeopardy",concentration:"Concentration",beatclock:"Beat the Clock",charades:"Reverse Charades",wordwheel:"Word Puzzle Wheel",voyager:"Verse Voyager",hotpotato:"Hot Potato",versemem:"Verse Eraser",catmem:"Catechism Eraser",spinner:"Cup Spinner",setup:"Setup"};
+  const titles={hub:"Game Hub",sketch:"Sketch It!",quiz:"Quiz Showdown",whoami:"Who Am I?",jeopardy:"Jeopardy",concentration:"Concentration",beatclock:"Beat the Clock",charades:"Reverse Charades",wordwheel:"Word Puzzle Wheel",voyager:"Verse Voyager",hotpotato:"Hot Potato",versemem:"Verse Eraser",catmem:"Catechism Eraser",spinner:"Cup Spinner",starquest:"Star Quest",setup:"Setup"};
   $("brandText").textContent=titles[name]||"Game Hub";
   if(name==="hub")renderHub();
   if(name!=="quiz"){stopTimer(true);$("quizStartOverlay").classList.remove("show");}
@@ -1316,6 +1505,7 @@ function showScreen(name){
   if(name==="catmem")CM.enter();
   if(name==="spinner")SP.enter(); else SP.leave();
   if(name==="sketch")SK.enter(); else SK.leave();
+  if(name==="starquest")SQ.enter(); else SQ.leave();
   if(name==="setup")renderSetup();
 }
 $("homeBtn").onclick=()=>showScreen("hub");
@@ -3034,6 +3224,536 @@ const DEFAULT_VOYAGER=[
 {id:"vy-06",reference:"John 3:16",words:["For","God","so","loved","the","world"],decoys:["gave","people","made","earth","much","that","Son","very"]},
 {id:"vy-07",reference:"Genesis 1:1",words:["In","the","beginning","God","created","the","heavens","and","the","earth"],decoys:["made","formed","water","light","stars","sea","sky","world","first","above"]}
 ];
+
+/* ==================== STAR QUEST: ROAD TO BETHLEHEM (Christmas) ====================
+   Teams pick tiles from a 5-column board (Isaiah quiz, Nativity quiz, Sketch It, Act It Out, Promise Match).
+   Winning a tile "lights a star": the team calls one letter in the Grand Puzzle and may try to solve it.
+   Each team gets three one-time gifts: Gold (double or nothing), Frankincense (a hint), Myrrh (steal first, full points).
+   A miss can be stolen by the next team for half (not Act It Out tiles: everyone saw the word).
+   Finish with the Final Star wager round. All Scripture is ESV.
+   TO EDIT CONTENT: change the lists in SQ_DATA just below. Numbers 1-4 are the rows (1,000 to 4,000). */
+const SQ_DATA={
+  /* Scoring and timers */
+  rules:{huddle:20,draw:60,act:60,bonusSecs:20,finalSecs:30,consonant:500,solve:5000,perHidden:250,solveMax:10000,wrongSolve:2000,finalFloor:5000},
+  cols:[
+    {k:"isaiah",  ic:"&#128220;",name:"Isaiah Said It",  c:"#f4c95d",type:"quiz"},
+    {k:"nativity",ic:"&#128017;",name:"Nativity Know-It",c:"#60a5fa",type:"quiz"},
+    {k:"sketch",  ic:"&#9999;&#65039;",name:"Sketch It",c:"#e879f9",type:"sketch"},
+    {k:"act",     ic:"&#127917;",name:"Act It Out",      c:"#22d3ee",type:"act"},
+    {k:"match",   ic:"&#127183;",name:"Promise Match",   c:"#fb923c",type:"match"}
+  ],
+  /* Quiz items: q = clue, a = answer, d = two wrong choices (shown only with Frankincense), ref = where to read it */
+  isaiah:{
+    1:[{q:"Fill in Isaiah 9:6: “For to us a ______ is born, to us a son is given.”",a:"child",d:["king","lamb"],ref:"Isaiah 9:6"},
+       {q:"Isaiah 9:6 calls him Wonderful Counselor, Mighty God, Everlasting Father, and Prince of ______.",a:"Peace",d:["Israel","Light"],ref:"Isaiah 9:6"},
+       {q:"Isaiah spoke God's messages to the people. What do we call someone with that job?",a:"A prophet",d:["A king","A priest"],ref:"Matthew 3:3 calls him “the prophet Isaiah”"}],
+    2:[{q:"Isaiah 7:14 says the virgin's son would be called what name?",a:"Immanuel",d:["Elijah","Israel"],ref:"Isaiah 7:14"},
+       {q:"Fill in Isaiah 9:2: “The people who walked in darkness have seen a great ______.”",a:"light",d:["king","star"],ref:"Isaiah 9:2"},
+       {q:"Isaiah 60:6 says people would come bringing gold and what other gift?",a:"Frankincense",d:["Silver","Myrrh"],ref:"Isaiah 60:6 (Matthew 2:11 adds myrrh!)"}],
+    3:[{q:"Isaiah 11:1 says a shoot would come from the stump of ______, the father of King David.",a:"Jesse",d:["Abraham","Saul"],ref:"Isaiah 11:1; Matthew 1:6"},
+       {q:"Isaiah 40:3 said a voice would cry, “In the wilderness prepare the way of the LORD.” Who was that voice?",a:"John the Baptist",d:["Elijah","Zechariah"],ref:"Isaiah 40:3; Matthew 3:1–3"},
+       {q:"Isaiah 9:7 says the child would reign on the throne of which king?",a:"King David",d:["King Solomon","King Saul"],ref:"Isaiah 9:7; Luke 1:32"}],
+    4:[{q:"Fill in Isaiah 53:5: “He was pierced for our transgressions… and with his ______ we are healed.”",a:"wounds",d:["words","wisdom"],ref:"Isaiah 53:5"},
+       {q:"About how long before Jesus was born did Isaiah write down these promises?",a:"About 700 years",d:["About 70 years","About 7,000 years"],ref:"Isaiah 1:1 (in the days of King Uzziah and King Hezekiah)"},
+       {q:"Which Gospel writer quotes Isaiah 7:14 and tells us that Immanuel means “God with us”?",a:"Matthew",d:["Mark","John"],ref:"Matthew 1:22–23"}]
+  },
+  nativity:{
+    1:[{q:"In what town was Jesus born?",a:"Bethlehem",d:["Nazareth","Jerusalem"],ref:"Luke 2:4–7; Matthew 2:1"},
+       {q:"Where did Mary lay baby Jesus?",a:"In a manger",d:["In a basket","In a boat"],ref:"Luke 2:7"},
+       {q:"Who were out in the field, keeping watch over their flock by night, when the angel appeared?",a:"Shepherds",d:["Wise men","Soldiers"],ref:"Luke 2:8–9"}],
+    2:[{q:"What three gifts did the wise men give Jesus?",a:"Gold, frankincense, and myrrh",d:["Gold, silver, and bronze","Bread, oil, and wine"],ref:"Matthew 2:11"},
+       {q:"Which angel was sent to tell Mary she would have a son?",a:"Gabriel",d:["Michael","Elijah"],ref:"Luke 1:26–31"},
+       {q:"Why did Mary lay Jesus in a manger?",a:"There was no place for them in the inn",d:["The shepherds asked her to","It was the warmest spot"],ref:"Luke 2:7"}],
+    3:[{q:"Which ruler ordered that all the world should be registered (counted)?",a:"Caesar Augustus",d:["King Herod","Pontius Pilate"],ref:"Luke 2:1"},
+       {q:"From which town did Joseph and Mary travel to get to Bethlehem?",a:"Nazareth",d:["Jerusalem","Capernaum"],ref:"Luke 2:4"},
+       {q:"When the wise men saw the child with Mary his mother, what did they do first?",a:"They fell down and worshiped him",d:["They went back to Herod","They built him a house"],ref:"Matthew 2:11"}],
+    4:[{q:"Why did Joseph have to go to Bethlehem, the city of David?",a:"He was of the house and lineage of David",d:["He owned a farm there","King Herod sent for him"],ref:"Luke 2:4"},
+       {q:"Which old man in the temple took baby Jesus in his arms and said, “My eyes have seen your salvation”?",a:"Simeon",d:["Zechariah","Nicodemus"],ref:"Luke 2:25–30"},
+       {q:"How did the wise men know not to go back to King Herod?",a:"They were warned in a dream",d:["The star turned around","Joseph told them"],ref:"Matthew 2:12"}]
+  },
+  /* Sketch It: one artist draws, their team guesses */
+  sketch:{
+    1:[{w:"Star",ref:"Matthew 2:2"},{w:"Sheep",ref:"Luke 2:8"},{w:"Angel",ref:"Luke 2:9"}],
+    2:[{w:"Manger",ref:"Luke 2:7"},{w:"Camel",ref:"Isaiah 60:6"},{w:"Crown",ref:"Matthew 2:2 — “king of the Jews”"}],
+    3:[{w:"Shepherd",ref:"Luke 2:8"},{w:"Wise men",ref:"Matthew 2:1"},{w:"Treasure chest",ref:"Matthew 2:11 — “opening their treasures”"}],
+    4:[{w:"Tree stump with a new shoot",ref:"Isaiah 11:1"},{w:"Highway in the desert",ref:"Isaiah 40:3"},{w:"Running away to Egypt",ref:"Matthew 2:13–14"},{w:"A great light in the darkness",ref:"Isaiah 9:2"}]
+  },
+  /* Act It Out (reverse charades): one guesser faces away, the rest of the team acts */
+  act:{
+    1:[{w:"Sheep",ref:"Luke 2:8"},{w:"Angel",ref:"Luke 2:9"},{w:"Sleeping baby",ref:"Luke 2:7"}],
+    2:[{w:"Following a star",ref:"Matthew 2:9"},{w:"Riding a camel",ref:"Isaiah 60:6"},{w:"Bowing down to worship",ref:"Matthew 2:11"}],
+    3:[{w:"Shepherds keeping watch at night",ref:"Luke 2:8"},{w:"Knocking at a full inn",ref:"Luke 2:7"},{w:"Wrapping a baby in swaddling cloths",ref:"Luke 2:7"}],
+    4:[{w:"King Herod gets furious",ref:"Matthew 2:16"},{w:"Zechariah can't talk",ref:"Luke 1:20–22"},{w:"An angel choir praising God",ref:"Luke 2:13–14"},{w:"Everyone traveling home to be registered",ref:"Luke 2:3"}]
+  },
+  /* Promise Match: 6 of these pairs are dealt each game (12 cards). p = Isaiah's promise, f = where it came true */
+  pairs:[
+    {p:["Isaiah 7:14","“The virgin shall conceive and bear a son, and shall call his name Immanuel.”"],f:["Matthew 1:23","“Immanuel” (which means, God with us)."]},
+    {p:["Isaiah 9:6","“For to us a child is born, to us a son is given”"],f:["Luke 2:11","“For unto you is born this day in the city of David a Savior”"]},
+    {p:["Isaiah 9:7","“There will be no end, on the throne of David”"],f:["Luke 1:32–33","“The throne of his father David… of his kingdom there will be no end.”"]},
+    {p:["Isaiah 40:3","“In the wilderness prepare the way of the LORD”"],f:["Matthew 3:3","John the Baptist: “The voice of one crying in the wilderness”"]},
+    {p:["Isaiah 60:6","“They shall bring gold and frankincense”"],f:["Matthew 2:11","“They offered him gifts, gold and frankincense and myrrh.”"]},
+    {p:["Isaiah 53:5","“With his wounds we are healed.”"],f:["Matthew 1:21","“He will save his people from their sins.”"]},
+    {p:["Isaiah 9:2","“The people who walked in darkness have seen a great light”"],f:["John 1:5","“The light shines in the darkness, and the darkness has not overcome it.”"]},
+    {p:["Isaiah 11:1","“There shall come forth a shoot from the stump of Jesse”"],f:["Matthew 1:6, 16","“Jesse the father of David the king… Mary, of whom Jesus was born”"]}
+  ],
+  /* Grand Puzzles (capital letters; commas are shown automatically). v = the whole verse, shown when solved */
+  puzzles:[
+    {t:"FOR TO US A CHILD IS BORN",cat:"A Promise from Isaiah",ref:"Isaiah 9:6",v:"For to us a child is born, to us a son is given; and the government shall be upon his shoulder, and his name shall be called Wonderful Counselor, Mighty God, Everlasting Father, Prince of Peace."},
+    {t:"WONDERFUL COUNSELOR, MIGHTY GOD",cat:"His Name Shall Be Called…",ref:"Isaiah 9:6",v:"For to us a child is born, to us a son is given; and the government shall be upon his shoulder, and his name shall be called Wonderful Counselor, Mighty God, Everlasting Father, Prince of Peace."},
+    {t:"GLORY TO GOD IN THE HIGHEST",cat:"What the Angels Said",ref:"Luke 2:14",v:"Glory to God in the highest, and on earth peace among those with whom he is pleased!"},
+    {t:"GOOD NEWS OF GREAT JOY",cat:"What the Angel Brought",ref:"Luke 2:10",v:"And the angel said to them, “Fear not, for behold, I bring you good news of great joy that will be for all the people.”"},
+    {t:"A SAVIOR, WHO IS CHRIST THE LORD",cat:"Who Was Born",ref:"Luke 2:11",v:"For unto you is born this day in the city of David a Savior, who is Christ the Lord."},
+    {t:"WE SAW HIS STAR WHEN IT ROSE",cat:"What the Wise Men Said",ref:"Matthew 2:2",v:"“Where is he who has been born king of the Jews? For we saw his star when it rose and have come to worship him.”"},
+    {t:"THE WORD BECAME FLESH",cat:"How John Tells Christmas",ref:"John 1:14",v:"And the Word became flesh and dwelt among us, and we have seen his glory, glory as of the only Son from the Father, full of grace and truth."},
+    {t:"HE WILL SAVE HIS PEOPLE FROM THEIR SINS",cat:"Why His Name Is Jesus",ref:"Matthew 1:21",v:"She will bear a son, and you shall call his name Jesus, for he will save his people from their sins."},
+    {t:"NOTHING WILL BE IMPOSSIBLE WITH GOD",cat:"What Gabriel Told Mary",ref:"Luke 1:37",v:"For nothing will be impossible with God."},
+    {t:"PREPARE THE WAY OF THE LORD",cat:"A Voice in the Wilderness",ref:"Matthew 3:3 (Isaiah 40:3)",v:"For this is he who was spoken of by the prophet Isaiah when he said, “The voice of one crying in the wilderness: ‘Prepare the way of the Lord; make his paths straight.’”"},
+    {t:"A BABY WRAPPED IN SWADDLING CLOTHS",cat:"The Sign for the Shepherds",ref:"Luke 2:12",v:"And this will be a sign for you: you will find a baby wrapped in swaddling cloths and lying in a manger."},
+    {t:"MARY TREASURED UP ALL THESE THINGS",cat:"What Mary Did",ref:"Luke 2:19",v:"But Mary treasured up all these things, pondering them in her heart."}
+  ],
+  /* Final Star: teams wager, then write their answer */
+  finals:[
+    {cat:"The Names of the Child",q:"Isaiah 9:6 gives the promised child FOUR names. Write all four!",a:"Wonderful Counselor, Mighty God, Everlasting Father, Prince of Peace",ref:"Isaiah 9:6"},
+    {cat:"The Shepherds' Sign",q:"The angel gave the shepherds a sign so they would find the right baby. What TWO things would they see?",a:"A baby wrapped in swaddling cloths, lying in a manger",ref:"Luke 2:12"},
+    {cat:"Unto You Is Born",q:"Fill in all three blanks: “For unto you is born this day in the city of David a ______, who is ______ the ______.”",a:"Savior • Christ • Lord",ref:"Luke 2:11"}
+  ]
+};
+
+const SQ=(()=>{
+  const R=SQ_DATA.rules,COLS=SQ_DATA.cols,KEY="sq.game.v1",VOWELS="AEIOU";
+  const GIFT={gold:"&#129689;",frank:"&#127807;",myrrh:"&#127994;"};
+  let G=null,C=null,F=null,M=null,T=null;   // game, current tile, final round, overlay mode, timer
+  const L={rows:4,first:-1};
+  const nT=()=>state.teams.length;
+  const team=i=>state.teams[i]||{name:"?",color:"#888",score:0};
+  const half=v=>Math.max(500,Math.round(v/1000)*500);
+  const tc=i=>`--tc:${team(i).color}`;
+  const box=()=>$("sqBox");
+
+  function persist(){try{localStorage.setItem(KEY,JSON.stringify(G));}catch(e){}}
+  function loadGame(){try{G=JSON.parse(localStorage.getItem(KEY));}catch(e){G=null;}if(G&&G.v!==1)G=null;}
+  function gifts(i){while(G.gifts.length<nT())G.gifts.push({gold:1,frank:1,myrrh:1});return G.gifts[i];}
+
+  function newGame(){
+    const values=[1000,2000,3000,4000].slice(0,L.rows),picks={};
+    COLS.forEach(c=>{if(c.type!=="match")picks[c.k]=values.map((_,r)=>Math.floor(Math.random()*SQ_DATA[c.k][r+1].length));});
+    const pairs=shuffled(SQ_DATA.pairs.map((_,i)=>i)).slice(0,6);
+    G={v:1,active:true,values,picks,used:{},turn:L.first>=0&&L.first<nT()?L.first:Math.floor(Math.random()*nT()),
+       gifts:state.teams.map(()=>({gold:1,frank:1,myrrh:1})),puz:shuffled(SQ_DATA.puzzles.map((_,i)=>i)),pi:0,letters:"",
+       cards:shuffled(pairs.flatMap(p=>[{p,s:"p"},{p,s:"f"}])),matched:{},finals:shuffled(SQ_DATA.finals.map((_,i)=>i)),fi:0};
+    persist();
+  }
+
+  /* ---------- Grand Puzzle ---------- */
+  const curPuz=()=>SQ_DATA.puzzles[G.puz[G.pi%G.puz.length]];
+  const isL=ch=>/[A-Z]/.test(ch);
+  function hidden(){return [...curPuz().t].filter(ch=>isL(ch)&&!G.letters.includes(ch)).length;}
+  const solveValue=()=>Math.min(R.solveMax,R.solve+R.perHidden*hidden());
+  function puzHTML(all,fresh){
+    return curPuz().t.split(" ").map(w=>`<span class="sqword">${[...w].map(ch=>{
+      if(!isL(ch))return `<span class="sqpunc">${esc(ch)}</span>`;
+      const on=all||G.letters.includes(ch);return `<span class="sqlt${on?" on":""}${on&&fresh===ch?" new":""}">${on?ch:""}</span>`;}).join("")}</span>`).join("");
+  }
+  function usedHTML(){return G.letters?"Used: "+[...G.letters].sort().join(" "):"";}
+
+  /* ---------- Main screen ---------- */
+  function render(){
+    const active=!!(G&&G.active);
+    $("sqLobby").classList.toggle("hidden",active);$("sqMain").classList.toggle("hidden",!active);
+    if(!active){renderLobby();return;}
+    if(G.turn>=nT())G.turn=0;
+    $("sqPuzCat").textContent=curPuz().cat;$("sqPuzUsed").textContent=usedHTML();$("sqPuzTiles").innerHTML=puzHTML(false);
+    const b=$("sqBoard");b.style.setProperty("--rows",G.values.length);
+    let h=COLS.map(c=>`<div class="sqhead" style="--cc:${c.c}"><span class="ic">${c.ic}</span><span>${c.name}</span></div>`).join("");
+    G.values.forEach((v,r)=>COLS.forEach((c,ci)=>{const u=G.used[ci+"-"+r];
+      if(u)h+=u.t>=0?`<div class="sqtile used" style="--cc:${c.c};${tc(u.t)}"><span class="won">&#9733;</span><span class="who">${esc(team(u.t).name)}</span></div>`
+                    :`<div class="sqtile used"><span class="miss">&#10005;</span></div>`;
+      else h+=`<button class="sqtile" style="--cc:${c.c}" data-a="tile" data-v="${ci}-${r}">${fmt(v)}</button>`;}));
+    b.innerHTML=h;
+    const t=team(G.turn);$("sqTurn").textContent=t.name;$("sqTurn").style.setProperty("--tc",t.color);
+    const left=tilesLeft();
+    $("sqHint").textContent=left?`Pick a tile! (${left} left)`:"Board clear! Time for the Final Star.";
+    $("sqFinalBtn").classList.toggle("ready",!left);
+    $("sqGifts").innerHTML=state.teams.map((tm,i)=>{const g=gifts(i);
+      return `<div class="sqgift" style="${tc(i)}"><span class="nm">${esc(tm.name)}</span>${["gold","frank","myrrh"].map(k=>`<span class="sqg${g[k]?"":" used"}">${GIFT[k]}</span>`).join("")}</div>`;}).join("");
+  }
+  function tilesLeft(){return G.values.length*COLS.length-Object.keys(G.used).length;}
+
+  function renderLobby(){
+    const ok=nT()>=2;
+    $("sqLobby").innerHTML=`<div class="sqlobbybox">
+      <div class="sqstar">&#11088;</div>
+      <div class="sqtitle">Star Quest</div>
+      <div class="sqsub">The Road to Bethlehem</div>
+      <p class="sqtag">Isaiah made the promise. The Gospels show it came true.</p>
+      ${ok?"":`<div class="sqwarn">Add at least 2 teams first (tap &#9881; Setup).</div>`}
+      <div class="sqopts">
+        <div class="sqopt"><div class="sqlbl">Board size</div><div class="pills">
+          <button class="pill${L.rows===4?" on":""}" data-a="rows" data-v="4">Full &middot; 20 tiles &middot; ~35 min</button>
+          <button class="pill${L.rows===3?" on":""}" data-a="rows" data-v="3">Quick &middot; 15 tiles &middot; ~25 min</button></div></div>
+        <div class="sqopt"><div class="sqlbl">Who goes first?</div><div class="pills">
+          <button class="pill${L.first<0?" on":""}" data-a="first" data-v="-1">&#127922; Random</button>
+          ${state.teams.map((t,i)=>`<button class="pill${L.first===i?" on":""}" data-a="first" data-v="${i}">${esc(t.name)}</button>`).join("")}</div></div>
+      </div>
+      <div class="sqbtnrow">
+        <button class="btn" data-a="howto">&#128214; How to Play</button>
+        <button class="btn" data-a="key">&#128273; Leader Key</button>
+        <button class="btn gold" data-a="start" ${ok?"":"disabled"}>&#11088; Start the Quest!</button>
+      </div></div>`;
+  }
+
+  /* ---------- Overlay plumbing ---------- */
+  function open(){$("sqOv").classList.add("show");}
+  function close(){stopT();if(M==="c"&&C&&C.gold&&!G.used[C.k]){gifts(C.team).gold=1;persist();render();}   // Gold comes back if the tile was put back
+    $("sqOv").classList.remove("show");M=null;C=null;F=null;box().dataset.bk="";}
+  /* head/foot redraw every time; the body only when its key changes (so the drawing pad survives) */
+  function paint(o){
+    const bx=box();bx.style.setProperty("--sqc",o.color||"#fde047");bx.classList.toggle("full",!!o.full);
+    $("sqHd").innerHTML=o.head||"";$("sqHd").classList.toggle("hidden",!o.head);
+    if(bx.dataset.bk!==o.key||o.key==="*"){bx.dataset.bk=o.key;$("sqBd").innerHTML=o.body||"";if(o.after)o.after();}
+    $("sqFt").innerHTML=o.foot||"";tickUI();
+  }
+  function head(extra){
+    const c=C.col,who=C.phase==="steal"?C.stealer:C.winner!=null?C.winner:C.team;
+    return `<span class="ic">${c.ic}</span><span class="nm">${c.name}</span><span class="val num">${fmt(C.V)}${C.gold?" &times;2 "+GIFT.gold:""}</span>
+      <span class="tm" style="${tc(who)}">${esc(team(who).name)}</span>${extra||""}<span class="sqtime num" id="sqTime"></span>`;
+  }
+  const btn=(a,label,cls,v,dis)=>`<button class="btn ${cls||""}" data-a="${a}"${v!=null?` data-v="${v}"`:""}${dis?" disabled":""}>${label}</button>`;
+
+  /* ---------- Timer ---------- */
+  function startT(sec,onEnd){stopT();C.left=sec;C.onEnd=onEnd;C.timing=true;tickUI();
+    T=setInterval(()=>{if(!C){stopT();return;}C.left--;tickUI();
+      if(C.left<=5&&C.left>0)sTick();
+      if(C.left<=0){stopT();C.timing=false;tickUI();const f=C.onEnd;C.onEnd=null;f&&f();}},1000);}
+  function stopT(){if(T){clearInterval(T);T=null;}if(C)C.timing=false;}
+  function tickUI(){const el=$("sqTime");if(!el)return;
+    const on=C&&C.timing;el.textContent=on?C.left:"";el.classList.toggle("low",!!(on&&C.left<=5));}
+
+  /* ---------- Tiles ---------- */
+  function openTile(ci,r){
+    if(C||F||nT()<1)return;const col=COLS[ci],k=ci+"-"+r;if(G.used[k])return;
+    const item=col.type==="match"?null:SQ_DATA[col.k][r+1][G.picks[col.k][r]];
+    C={ci,r,k,col,type:col.type,V:G.values[r],item,team:G.turn,gold:false,phase:"intro",queue:[],stealer:-1,full:false,
+       flips:[],busy:false,peekArm:false,peekIdx:-1,choices:null,winner:null,won:0,strokes:[],pen:"#111827",msg:""};
+    if(col.type==="match"&&matchDone())C.phase="freebie";
+    M="c";AC();sBlip();open();show();
+  }
+  const COPY={
+    quiz:"<span class='big'>&#129309; Huddle up!</span>You get <b>20 seconds</b> to talk it over.<br>Then your <b>captain</b> gives ONE answer.",
+    sketch:"<span class='big'>&#9999;&#65039; Pick an ARTIST!</span>Artist: come up to the iPad.<br><b>Everyone else &mdash; ALL teams &mdash; TURN AROUND</b> until the word is hidden!",
+    act:"<span class='big'>&#127917; Pick ONE GUESSER!</span>Guesser: <b>turn your back to the TV.</b><br>Everyone else on your team acts it out.<br>No words &mdash; sound effects are OK! Other teams: zip it!",
+    match:"<span class='big'>&#127183; Flip two cards!</span>Match <b>Isaiah's promise</b> to the <b>Gospel verse</b> where it came true.<br>Watch closely &mdash; every card you flip, the other teams see too!"
+  };
+  function show(){
+    if(M==="f")return showFinal();
+    const c=C.col,g=gifts(C.team),ph=C.phase;
+    if(ph==="intro"){
+      paint({color:c.c,key:"intro"+C.gold,head:head(),
+        body:`<div class="sqinst">${COPY[C.type]}</div>${C.gold?`<div class="sqmsg">${GIFT.gold} <b>Gold played!</b> Get it right for ${fmt(C.V*2)}. Miss it and lose ${fmt(C.V)}.</div>`:""}`,
+        foot:btn("cancel","Put it back")+(g.gold&&!C.gold?btn("gold",`${GIFT.gold} Use Gold: double or nothing`,"sqgift-btn"):"")+btn("go",C.type==="sketch"?"&#128064; Show the artist":"&#9654; Ready!","gold big")});
+      return;}
+    if(ph==="freebie"){
+      paint({color:c.c,key:"free",head:head(),body:`<div class="sqbanner green">Every promise is matched!</div><div class="sqmsg">This tile is a free gift. Take the points and light a star!</div>`,
+        foot:btn("freebie","&#127873; Take it!","gold big")});return;}
+    if(C.type==="quiz")return showQuiz();
+    if(C.type==="sketch")return showSketch();
+    if(C.type==="act")return showAct();
+    if(C.type==="match")return showMatch();
+  }
+  function stealFoot(auto){
+    const s=C.stealer,mine=C.queue.filter(i=>gifts(i).myrrh&&!(C.full&&i===s));
+    let f=`<div class="sqmsg" style="width:100%"><b>STEAL!</b> <span style="color:${team(s).color}">${esc(team(s).name)}</span> ${auto?"flips two cards":"gets ONE answer"} for <b>${fmt(C.full?C.V:half(C.V))}</b>${C.full?" ("+GIFT.myrrh+" Myrrh!)":""}</div>`;
+    if(!C.full)f+=mine.map(i=>btn("myrrh",`${GIFT.myrrh} ${esc(team(i).name)}: Myrrh &mdash; ${i===s?"":"steal first, "}full points`,"sqmyrrh",i)).join("");
+    if(!auto)f+=btn("smiss","&#10008; Missed","sqred")+btn("swin","&#10004; Stole it!","green big");
+    return f;
+  }
+  function resultBody(){
+    if(C.type==="quiz")return `<div class="sqans">${esc(C.item.a)}</div><div class="sqref">${esc(C.item.ref)}</div>`;
+    if(C.type==="match"){const p=SQ_DATA.pairs[C.pair];return `<div class="sqpair">${cardFace(p,"p")}${cardFace(p,"f")}</div>`;}
+    return `<div class="sqwordbig">${esc(C.item.w)}</div><div class="sqref">Read it: ${esc(C.item.ref)}</div>`;
+  }
+  function showResult(){
+    const c=C.col;
+    if(C.phase==="won"){
+      paint({color:c.c,key:"won",head:head(),body:`<div class="sqbig" style="${tc(C.winner)}">+${fmt(C.won)}<small>${esc(team(C.winner).name)}${C.gold&&C.winner===C.team?" &middot; "+GIFT.gold+" Gold doubled it!":""}</small></div>${C.type==="match"&&!C.pair&&C.pair!==0?"":resultBody()}`,
+        foot:btn("star","&#11088; Light a Star!","gold big")});return;}
+    if(C.phase==="nobody"){
+      paint({color:c.c,key:"nobody",head:head(),body:`<div class="sqbanner">Nobody got it this time</div>${C.msg?`<div class="sqmsg">${C.msg}</div>`:""}${C.type==="match"?"":resultBody()}`,
+        foot:btn("next","Next team &#9654;","gold big")});return;}
+  }
+
+  /* --- quiz --- */
+  function showQuiz(){
+    const it=C.item,c=C.col,ph=C.phase,g=gifts(C.team);
+    if(ph==="won"||ph==="nobody")return showResult();
+    if(ph==="letter"||ph==="solve"||ph==="solved")return showLetter();
+    const ch=C.choices?`<div class="sqchoices">${C.choices.map((x,i)=>`<div class="sqch"><i>${"ABC"[i]}</i>${esc(x)}</div>`).join("")}</div>`:"";
+    const body=`<div class="sqclue">${esc(it.q)}</div>${ch}`;
+    if(ph==="play")paint({color:c.c,key:"q"+!!C.choices,head:head(),body,
+      foot:(g.frank&&!C.choices?btn("frank",`${GIFT.frank} Frankincense: show 3 choices`,"sqgift-btn"):"")+btn("wrong","&#10008; Wrong","sqred")+btn("right","&#10004; Right!","green big")});
+    else if(ph==="steal")paint({color:c.c,key:"q"+!!C.choices,head:head(),body,foot:stealFoot(false)});
+  }
+
+  /* --- sketch --- */
+  const PENS=["#111827","#dc2626","#2563eb","#16a34a","#a16207","#eab308"];
+  function showSketch(){
+    const c=C.col,ph=C.phase,g=gifts(C.team);
+    if(ph==="won"||ph==="nobody")return showResult();
+    if(ph==="letter"||ph==="solve"||ph==="solved")return showLetter();
+    if(ph==="peek"){paint({color:c.c,key:"skpeek",head:head(),
+      body:`<div class="sqmsg">&#128064; ARTIST ONLY &mdash; is everyone else turned around?</div><div class="sqwordbig">${esc(C.item.w)}</div>`,
+      foot:btn("draw","&#128584; Hide it &amp; start drawing! (60 sec)","gold big")});return;}
+    const pad={color:c.c,key:"sk",full:true,head:head(),
+      body:`<div class="sqtools">${PENS.map(p=>`<button class="skc${C.pen===p?" on":""}" style="--c:${p}" data-a="pen" data-v="${p}" aria-label="pen"></button>`).join("")}${btn("undo","&#8630; Undo")}${btn("clear","&#128465; Clear")}</div><div class="sqpad" id="sqPad" style="${tc(C.team)}"><canvas id="sqCv"></canvas></div>`,
+      after:initPad};
+    if(ph==="draw")pad.foot=(g.frank&&!C.franked?btn("frank",`${GIFT.frank} Frankincense: +${R.bonusSecs} sec`,"sqgift-btn"):"")+btn("wrong","&#10008; Give up","sqred")+btn("right","&#10004; Got it!","green big");
+    else if(ph==="steal")pad.foot=stealFoot(false);
+    paint(pad);
+    document.querySelectorAll("#sqBd .skc").forEach(b=>b.classList.toggle("on",b.dataset.v===C.pen));
+  }
+  let cv=null,cx=null;
+  function initPad(){cv=$("sqCv");cx=cv.getContext("2d");C.strokes=C.strokes||[];fitPad();
+    const xy=e=>{const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height};};
+    cv.onpointerdown=e=>{if(!C||C.phase!=="draw")return;e.preventDefault();cv.setPointerCapture(e.pointerId);C.cur={c:C.pen,w:6,pts:[xy(e)]};C.strokes.push(C.cur);redrawPad();};
+    cv.onpointermove=e=>{if(!C||!C.cur)return;e.preventDefault();C.cur.pts.push(xy(e));const p=C.cur.pts;seg(C.cur,p[p.length-2],p[p.length-1]);};
+    cv.onpointerup=cv.onpointercancel=()=>{if(C)C.cur=null;};}
+  function fitPad(){if(!cv||!cv.isConnected)return;const k=devicePixelRatio||1,r=cv.parentElement.getBoundingClientRect();
+    cv.width=Math.max(1,Math.round(r.width*k));cv.height=Math.max(1,Math.round(r.height*k));redrawPad();}
+  function seg(s,a,b){const k=devicePixelRatio||1;cx.strokeStyle=s.c;cx.lineWidth=s.w*k;cx.lineCap="round";cx.lineJoin="round";
+    cx.beginPath();cx.moveTo(a.x*cv.width,a.y*cv.height);cx.lineTo(b.x*cv.width,b.y*cv.height);cx.stroke();}
+  function redrawPad(){if(!cx)return;cx.fillStyle="#fff";cx.fillRect(0,0,cv.width,cv.height);const k=devicePixelRatio||1;
+    (C?C.strokes:[]).forEach(s=>{cx.fillStyle=s.c;cx.beginPath();cx.arc(s.pts[0].x*cv.width,s.pts[0].y*cv.height,s.w*k/2,0,7);cx.fill();for(let i=1;i<s.pts.length;i++)seg(s,s.pts[i-1],s.pts[i]);});}
+  addEventListener("resize",()=>{if(C&&C.type==="sketch"&&$("sqCv"))fitPad();});
+
+  /* --- act --- */
+  function showAct(){
+    const c=C.col,ph=C.phase,g=gifts(C.team);
+    if(ph==="won"||ph==="nobody")return showResult();
+    if(ph==="letter"||ph==="solve"||ph==="solved")return showLetter();
+    const body=`<div class="sqmsg">Guesser &mdash; back to the TV! &#128584;</div><div class="sqwordbig">${esc(C.item.w)}</div>`;
+    if(ph==="ready")paint({color:c.c,key:"act",head:head(),body,foot:btn("act","&#9654; Start! (60 sec)","gold big")});
+    else paint({color:c.c,key:"act",head:head(),body,
+      foot:(g.frank&&!C.franked?btn("frank",`${GIFT.frank} Frankincense: +${R.bonusSecs} sec`,"sqgift-btn"):"")+btn("wrong","&#10008; Time's up","sqred")+btn("right","&#10004; Got it!","green big")});
+  }
+
+  /* --- promise match (one shared memory board for the whole game) --- */
+  const matchDone=()=>Object.keys(G.matched).length>=G.cards.length;
+  function cardFace(p,s,cls,style){const d=p[s];return `<div class="sqcard up ${s}${cls?" "+cls:""}"${style?` style="${style}"`:""}><span class="cref">${s==="p"?"&#128220; ":"&#11088; "}${esc(d[0])}</span><span>${esc(d[1])}</span></div>`;}
+  function showMatch(){
+    const c=C.col,ph=C.phase,g=gifts(C.team);
+    if(ph==="won"||ph==="nobody")return showResult();
+    if(ph==="letter"||ph==="solve"||ph==="solved")return showLetter();
+    const grid=`<div class="sqcards">${G.cards.map((cd,i)=>{const p=SQ_DATA.pairs[cd.p];
+      if(G.matched[i]!=null)return cardFace(p,cd.s,"done",tc(G.matched[i]));
+      if(C.flips.includes(i)||C.peekIdx===i)return cardFace(p,cd.s,C.peekIdx===i?"peek":"");
+      return `<button class="sqcard" data-a="flip" data-v="${i}">&#10022;<span class="n">${i+1}</span></button>`;}).join("")}</div>`;
+    const flipper=ph==="steal"?C.stealer:C.team;
+    let foot;
+    if(ph==="steal")foot=stealFoot(true);
+    else foot=`<div class="sqmsg">${C.peekArm?"&#127807; Tap any card to peek at it for 3 seconds.":C.flips.length===2?"&#129300; Let's see&hellip;":C.flips.length?"Now flip one more&hellip;":`<span style="color:${team(flipper).color}">${esc(team(flipper).name)}</span>: flip two cards!`}</div>`+
+      (g.frank&&!C.peekArm&&C.peekIdx<0&&!C.flips.length&&!C.franked?btn("frank",`${GIFT.frank} Frankincense: peek at one card`,"sqgift-btn"):"");
+    paint({color:c.c,key:"*",full:true,head:head(),body:grid,foot});
+  }
+  function flip(i){
+    if(!C||C.busy||G.matched[i]!=null||C.flips.includes(i)||C.peekIdx===i)return;
+    if(C.peekArm){C.peekArm=false;C.peekIdx=i;sBlip();show();setTimeout(()=>{if(C&&C.peekIdx===i){C.peekIdx=-1;show();}},3000);return;}
+    if(C.peekIdx>=0)C.peekIdx=-1;
+    C.flips.push(i);sBlip();show();
+    if(C.flips.length<2)return;
+    C.busy=true;const [a,b]=C.flips,ca=G.cards[a],cb=G.cards[b],hit=ca.p===cb.p;
+    setTimeout(()=>{if(!C)return;
+      if(hit){const who=C.phase==="steal"?C.stealer:C.team;G.matched[a]=G.matched[b]=who;C.pair=ca.p;persist();C.busy=false;C.flips=[];
+        if(C.phase==="steal")stealWin();else win(C.team,C.gold?C.V*2:C.V);}
+      else{tone(220,.25,"sawtooth",.18);setTimeout(()=>{if(!C)return;C.flips=[];C.busy=false;
+        if(C.phase==="steal")stealMiss();else fail();},1500);}
+    },hit?700:0);
+  }
+
+  /* ---------- Win / miss / steal ---------- */
+  function markTile(winner){G.used[C.k]={t:winner};G.turn=(C.team+1)%Math.max(1,nT());persist();render();}
+  function win(ti,pts){stopT();C.winner=ti;C.won=pts;award(ti,pts);sCorrect();burstConfetti();C.phase="won";markTile(ti);show();}
+  function fail(){
+    stopT();
+    if(C.gold){award(C.team,-C.V);C.msg=`${GIFT.gold} ${esc(team(C.team).name)} loses ${fmt(C.V)} (Gold).`;}
+    const n=nT();C.queue=[];
+    if(C.type!=="act")for(let k=1;k<n;k++)C.queue.push((C.team+k)%n);
+    if(C.queue.length){C.phase="steal";C.stealer=C.queue[0];C.full=false;C.flips=[];sBuzzer();show();}
+    else nobody();
+  }
+  function nobody(){stopT();C.phase="nobody";C.winner=null;sBuzzer();markTile(-1);show();}
+  function stealWin(){const s=C.stealer,pts=C.full?C.V:half(C.V);C.winner=s;C.won=pts;award(s,pts);sCorrect();burstConfetti();C.phase="won";markTile(s);show();}
+  function stealMiss(){C.queue.shift();if(!C.queue.length)return nobody();C.stealer=C.queue[0];C.full=false;tone(220,.25,"sawtooth",.18);show();}
+  function useMyrrh(i){i=+i;if(!C||C.phase!=="steal"||C.full||!C.queue.includes(i))return;gifts(i).myrrh=0;persist();render();
+    C.queue=[i,...C.queue.filter(x=>x!==i)];C.stealer=i;C.full=true;sStar();show();}
+  function useFrank(){const g=gifts(C.team);if(!g.frank||C.franked)return;g.frank=0;C.franked=true;persist();render();sStar();
+    if(C.type==="quiz")C.choices=shuffled([C.item.a,...C.item.d]);
+    else if(C.type==="match")C.peekArm=true;
+    else if(C.timing)C.left+=R.bonusSecs;
+    show();}
+
+  /* ---------- Light a star: call a letter, maybe solve ---------- */
+  function sStar(){[784,988,1175,1568].forEach((f,i)=>tone(f,.35,"sine",.2,i*.09));}
+  function showLetter(){
+    const ph=C.phase,w=C.winner,p=curPuz();
+    const hd=`<span class="ic">&#11088;</span><span class="nm">Grand Puzzle</span><span class="tm" style="${tc(w)}">${esc(team(w).name)}</span><span class="sqtime" id="sqTime"></span>`;
+    if(ph==="solved"){
+      paint({color:"#fde047",key:"solved",head:hd,body:`<div class="sqbig" style="${tc(w)}">+${fmt(C.solvePts)}<small>${esc(team(w).name)} solved it!</small></div>
+        <div class="sqtiles">${puzHTML(true)}</div><div class="sqverse">&ldquo;${esc(p.v)}&rdquo;</div><div class="sqref">${esc(p.ref)} (ESV)</div>`,
+        foot:btn("done","Next team &#9654;","gold big")});return;}
+    const keys=`<div class="sqkeys">${"ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map(ch=>`<button class="sqkey${VOWELS.includes(ch)?" v":""}" data-a="letter" data-v="${ch}"${G.letters.includes(ch)||C.letterDone||ph==="solve"?" disabled":""}>${ch}</button>`).join("")}</div>`;
+    const body=`<div class="sqmsg">Category: <b>${esc(p.cat)}</b></div><div class="sqtiles">${puzHTML(false,C.fresh)}</div>
+      <div class="sqmsg">${C.lmsg||`${C.letterDone?"":"Call ONE letter! Consonants: <b>+500 each</b>. Vowels (yellow) are free but score nothing."}`}</div>${ph==="solve"?"":keys}`;
+    let foot;
+    if(ph==="solve")foot=`<div class="sqmsg" style="width:100%">Say the WHOLE phrase! Right = <b>+${fmt(solveValue())}</b> &middot; Wrong = <b>&minus;${fmt(R.wrongSolve)}</b></div>`+btn("solveno","&#10008; Not quite","sqred")+btn("solveyes","&#10004; Solved it!","green big");
+    else foot=(C.solveTried?"":btn("solve",`&#129513; Solve it! (+${fmt(solveValue())})`,"sqgift-btn"))+btn("done",C.letterDone?"Done &#9654;":"Skip &#9654;","gold big");
+    paint({color:"#fde047",key:"*",head:hd,body,foot});
+  }
+  function pickLetter(ch){
+    if(C.letterDone||G.letters.includes(ch))return;
+    G.letters+=ch;C.letterDone=true;C.fresh=ch;const n=[...curPuz().t].filter(x=>x===ch).length,vow=VOWELS.includes(ch);
+    if(!n){C.lmsg=`No ${ch}'s. Sorry!`;tone(220,.25,"sawtooth",.18);}
+    else{for(let k=0;k<n;k++)tone(1320,.16,"triangle",.2,k*.18);
+      if(vow)C.lmsg=`${n} ${ch}${n>1?"'s":""}! (Vowels are free.)`;
+      else{const pts=n*R.consonant;award(C.winner,pts);C.lmsg=`${n} ${ch}${n>1?"'s":""}! <b>+${fmt(pts)}</b>`;}}
+    persist();render();
+    if(!hidden()){C.solvePts=R.solve;award(C.winner,R.solve);finishPuzzle();return;}
+    show();
+  }
+  function finishPuzzle(){C.phase="solved";sCorrect();burstConfetti();show();
+    G.pi++;G.letters="";persist();render();}
+  /* render() above already shows the NEXT puzzle on the main screen; the overlay keeps the solved one */
+
+  /* ---------- Final Star ---------- */
+  function openFinal(){if(C||F)return;
+    F={phase:"cat",wag:state.teams.map(()=>0),ok:state.teams.map(()=>null)};M="f";AC();sStar();open();showFinal();}
+  const curFinal=()=>SQ_DATA.finals[G.finals[G.fi%G.finals.length]];
+  const maxW=i=>Math.max(team(i).score,R.finalFloor);
+  function showFinal(){
+    const q=curFinal(),hd=`<span class="ic">&#11088;</span><span class="nm">Final Star</span><span class="sqtime num" id="sqTime"></span>`;
+    if(F.phase==="cat"){
+      paint({color:"#fde047",key:"*",head:hd,body:`<div class="sqmsg">The category is&hellip;</div><div class="sqwordbig" style="color:#fde047">${esc(q.cat)}</div>
+        <div class="sqmsg">Each team secretly decides how much to wager &mdash; up to your score (or up to ${fmt(R.finalFloor)} if you have less).</div>
+        ${state.teams.map((t,i)=>`<div class="sqwrow" style="${tc(i)}"><span class="nm">${esc(t.name)}</span>
+          <button class="sqsm" data-a="wag" data-v="${i}:-1000">&minus;1,000</button><button class="sqsm" data-a="wag" data-v="${i}:-500">&minus;500</button>
+          <span class="sqwv num">${fmt(F.wag[i])}</span>
+          <button class="sqsm" data-a="wag" data-v="${i}:500">+500</button><button class="sqsm" data-a="wag" data-v="${i}:1000">+1,000</button>
+          <button class="sqsm" data-a="wag" data-v="${i}:all">All in (${fmt(maxW(i))})</button></div>`).join("")}`,
+        foot:btn("fclose","Not yet")+btn("fother","&#128256; Different category")+btn("fq","&#9654; Show the question","gold big")});return;}
+    if(F.phase==="q"){
+      paint({color:"#fde047",key:"fq",head:hd,body:`<div class="sqmsg">${esc(q.cat)}</div><div class="sqclue">${esc(q.q)}</div><div class="sqmsg">Write your answer on paper! &#9997;&#65039;</div>`,
+        foot:btn("fans","Show the answer","gold big")});return;}
+    if(F.phase==="ans"){
+      const all=F.ok.every(x=>x!==null);
+      paint({color:"#fde047",key:"*",head:hd,body:`<div class="sqans">${esc(q.a)}</div><div class="sqref">${esc(q.ref)}</div>
+        ${state.teams.map((t,i)=>`<div class="sqwrow" style="${tc(i)}"><span class="nm">${esc(t.name)}</span><span class="sqwv num">${fmt(F.wag[i])}</span>
+          <button class="sqsm no${F.ok[i]===false?" on":""}" data-a="fmark" data-v="${i}:0">&#10008; Wrong</button><button class="sqsm${F.ok[i]===true?" on":""}" data-a="fmark" data-v="${i}:1">&#10004; Right</button></div>`).join("")}`,
+        foot:btn("fapply","&#127942; Add it up!","gold big",null,!all)});return;}
+    if(F.phase==="end"){
+      const order=state.teams.map((t,i)=>i).sort((a,b)=>team(b).score-team(a).score),medal=["&#129351;","&#129352;","&#129353;"];
+      paint({color:"#fde047",key:"fend",head:`<span class="ic">&#127942;</span><span class="nm">Quest Complete!</span>`,
+        body:`<div class="sqbanner green">${esc(team(order[0]).name)} wins!</div>${order.map((i,k)=>`<div class="sqrank" style="${tc(i)}">${medal[k]||"&#11088;"}<span class="nm">${esc(team(i).name)}</span><span class="num">${fmt(team(i).score)}</span></div>`).join("")}
+          <div class="sqverse">&ldquo;For to us a child is born, to us a son is given.&rdquo;</div><div class="sqref">Isaiah 9:6 &mdash; Merry Christmas!</div>`,
+        foot:btn("fclose","Close","gold big")});}
+  }
+  function wager(v){const [i,d]=v.split(":"),k=+i;F.wag[k]=d==="all"?maxW(k):Math.max(0,Math.min(maxW(k),F.wag[k]+(+d)));sBlip();showFinal();}
+
+  /* ---------- Info screens ---------- */
+  function showInfo(kind){
+    if(C||F)return;M="i";open();
+    if(kind==="howto")paint({color:"#fde047",key:"howto",head:`<span class="ic">&#128214;</span><span class="nm">How to Play Star Quest</span>`,body:`<div class="sqrules">
+      <h3>&#11088; The goal</h3>Score the most points by the end of the Final Star. Scores carry over from the other hub games.
+      <h3>&#127919; Your turn</h3><ul><li>Teams take turns picking a tile. Bigger numbers are harder.</li>
+        <li>&#128220; <b>Isaiah Said It</b> and &#128017; <b>Nativity Know-It</b>: huddle 20 seconds, then your captain answers.</li>
+        <li>&#9999;&#65039; <b>Sketch It</b>: one artist draws on the iPad. Everyone else turns around while the artist sees the word. Your team has 60 seconds.</li>
+        <li>&#127917; <b>Act It Out</b>: one guesser faces away from the TV. The rest of the team acts out the word. No talking!</li>
+        <li>&#127183; <b>Promise Match</b>: flip two cards. Match Isaiah's promise to the Gospel verse where it came true. It's one board for the whole game, so remember what you see!</li>
+        <li>Pick a new captain, artist, or guesser every turn so everyone plays.</li></ul>
+      <h3>&#129399; Steal!</h3>Miss it, and the next team gets one try for <b>half</b> the points. (No steals on Act It Out &mdash; everyone saw the word.)
+      <h3>&#11088; Light a star</h3>Win a tile and you call ONE letter in the Grand Puzzle: <b>+500</b> for every time a consonant shows up. Vowels are free but score nothing.
+        Then you may try to solve it: <b>+5,000, plus 250 for every letter still hidden</b> (up to 10,000). Wrong? <b>&minus;2,000</b>. Solve early for big points, if you dare!
+      <h3>&#127873; Your three gifts (one time each)</h3><ul>
+        <li>&#129689; <b>Gold</b>: use it before the challenge. Win it, double the points. Miss it, and you lose the tile's value.</li>
+        <li>&#127807; <b>Frankincense</b>: a hint. 3 choices on a question, +20 seconds to draw or act, or a peek at one Promise Match card.</li>
+        <li>&#127994; <b>Myrrh</b>: when another team misses, jump to the front of the steal line and steal for <b>full</b> points.</li></ul>
+      <h3>&#127942; Final Star</h3>See the category, wager secretly, write your answer on paper. Right adds your wager; wrong takes it away.</div>`,
+      foot:btn("iclose","Got it!","gold big")});
+    else paint({color:"#fde047",key:"key",head:`<span class="ic">&#128273;</span><span class="nm">Leader Key</span>`,body:`<div class="sqrules sqkeylist">
+      <div class="sqmsg">&#9888;&#65039; Open this on <b>your own phone</b>, not the TV! Every question and answer is here.</div>
+      ${["isaiah","nativity"].map(k=>`<h3>${COLS.find(c=>c.k===k).name}</h3>${[1,2,3,4].map(t=>SQ_DATA[k][t].map(it=>`<div>${fmt(t*1000)} &middot; <span class="q">${esc(it.q)}</span> &rarr; <span class="a">${esc(it.a)}</span></div>`).join("")).join("")}`).join("")}
+      <h3>Final Star</h3>${SQ_DATA.finals.map(f=>`<div><span class="q">${esc(f.q)}</span> &rarr; <span class="a">${esc(f.a)}</span></div>`).join("")}</div>`,
+      foot:btn("iclose","Close","gold big")});
+  }
+  function confirmNew(){if(C||F)return;M="i";open();
+    paint({color:"#f87171",key:"newq",head:`<span class="ic">&#8634;</span><span class="nm">Start a new quest?</span>`,
+      body:`<div class="sqmsg">This clears the board, the Grand Puzzle, the Promise Match cards, and everyone's gifts.<br>Team scores stay the same (change them on the scoreboard).</div>`,
+      foot:btn("iclose","Keep playing")+btn("reallynew","Yes, new quest","sqred")});}
+
+  /* ---------- Clicks ---------- */
+  function act(a,v){
+    switch(a){
+      /* lobby + side */
+      case "rows":L.rows=+v;sBlip();renderLobby();break;
+      case "first":L.first=+v;sBlip();renderLobby();break;
+      case "start":if(nT()<2)return;AC();newGame();sStar();render();break;
+      case "howto":showInfo("howto");break;
+      case "key":showInfo("key");break;
+      case "tile":{const [ci,r]=v.split("-").map(Number);openTile(ci,r);break;}
+      case "turn":if(!C){G.turn=(G.turn+(+v)+nT())%nT();persist();sBlip();render();}break;
+      case "final":openFinal();break;
+      case "newq":confirmNew();break;
+      case "reallynew":G.active=false;persist();close();render();break;
+      case "iclose":close();break;
+      /* tile flow */
+      case "cancel":close();break;
+      case "gold":gifts(C.team).gold=0;C.gold=true;persist();render();sStar();show();break;
+      case "freebie":win(C.team,C.gold?C.V*2:C.V);break;
+      case "go":
+        if(C.type==="quiz"){C.phase="play";show();startT(R.huddle,()=>{sBuzzer();});}
+        else if(C.type==="sketch"){C.phase="peek";show();}
+        else if(C.type==="act"){C.phase="ready";show();}
+        else {C.phase="flip";show();}
+        break;
+      case "draw":C.phase="draw";AC();show();startT(R.draw,()=>{if(C&&C.phase==="draw"){$("app").classList.add("shake");setTimeout(()=>$("app").classList.remove("shake"),500);fail();}});break;
+      case "act":C.phase="acting";AC();show();startT(R.act,()=>{if(C&&C.phase==="acting")fail();});break;
+      case "pen":C.pen=v;sBlip();show();break;
+      case "undo":C.strokes.pop();redrawPad();break;
+      case "clear":C.strokes=[];redrawPad();break;
+      case "frank":useFrank();break;
+      case "right":win(C.team,C.gold?C.V*2:C.V);break;
+      case "wrong":fail();break;
+      case "flip":flip(+v);break;
+      case "myrrh":useMyrrh(v);break;
+      case "swin":stealWin();break;
+      case "smiss":stealMiss();break;
+      case "next":close();break;
+      case "star":C.phase="letter";C.letterDone=false;C.lmsg="";C.fresh="";sStar();show();break;
+      case "letter":pickLetter(v);break;
+      case "solve":C.phase="solve";C.lmsg="";show();break;
+      case "solveyes":{const pts=solveValue();C.solvePts=pts;award(C.winner,pts);finishPuzzle();break;}
+      case "solveno":award(C.winner,-R.wrongSolve);C.solveTried=true;C.phase="letter";C.lmsg=`Not quite! &minus;${fmt(R.wrongSolve)}. The puzzle stays up for the next star.`;sBuzzer();show();break;
+      case "done":close();break;
+      /* final */
+      case "wag":wager(v);break;
+      case "fother":G.fi++;persist();sBlip();showFinal();break;
+      case "fq":F.phase="q";showFinal();C={timing:false};startT(R.finalSecs,()=>{sBuzzer();});break;
+      case "fans":stopT();C=null;F.phase="ans";showFinal();break;
+      case "fmark":{const [i,ok]=v.split(":");F.ok[+i]=ok==="1";sBlip();showFinal();break;}
+      case "fapply":state.teams.forEach((t,i)=>{if(F.wag[i])award(i,F.ok[i]?F.wag[i]:-F.wag[i]);});
+        G.fi++;G.active=false;persist();F.phase="end";sCorrect();burstConfetti();showFinal();break;
+      case "fclose":{const ended=F&&F.phase==="end";stopT();close();if(ended)render();break;}
+    }
+  }
+  const route=e=>{const b=e.target.closest("[data-a]");if(!b||b.disabled)return;act(b.dataset.a,b.dataset.v);};
+  $("starquest").addEventListener("click",route);
+  $("sqBox").addEventListener("click",route);
+  $("sqOv").addEventListener("click",e=>{if(e.target===$("sqOv")&&M==="i")close();});
+
+  return{
+    enter(){if(!G)loadGame();if(G&&G.active&&!G.values)G=null;render();},
+    leave(){if(M)close();},
+    tileCount(){return "Isaiah & the Gospels · 20 tiles";}
+  };
+})();
 
 /* ==================== INIT ==================== */
 load();
