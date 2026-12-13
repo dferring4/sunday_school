@@ -568,6 +568,97 @@
   .skflash.go{animation:skpop 1s ease forwards;}
   @keyframes skpop{0%{opacity:0;transform:translate(-50%,-50%) scale(.6)}20%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}70%{opacity:1}100%{opacity:0;transform:translate(-50%,-70%) scale(1)}}
   @media(max-width:700px){.skc{width:32px;height:32px;} .sksz{width:36px;height:32px;}}
+  /* ===== FOLLOW THE STAR (Christmas camel race) ===== */
+  #followstar{flex:1;display:flex;flex-direction:column;min-height:0;position:relative;}
+  .fsmap{--sz:clamp(30px,6.2vmin,66px);flex:1;min-height:0;position:relative;overflow:hidden;
+    background-image:radial-gradient(#ffffff77 1px,transparent 1.7px),radial-gradient(#ffffff40 1px,transparent 1.7px),
+      radial-gradient(120% 40% at 20% 112%,#7c5a2e 0 55%,transparent 56%),radial-gradient(110% 38% at 85% 115%,#6b4c25 0 55%,transparent 56%),
+      linear-gradient(180deg,#060b1f 0%,#14164a 55%,#3a2a5e 100%);
+    background-size:89px 89px,137px 137px,100% 100%,100% 100%,100% 100%;background-position:0 0,41px 63px,0 0,0 0,0 0;}
+  .fspath{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+  .fsspace{position:absolute;width:var(--sz);height:var(--sz);transform:translate(-50%,-50%);border-radius:50%;background:#f8e7c4;border:3px solid #8a6a3a;
+    display:flex;align-items:center;justify-content:center;font-weight:900;color:#6b4c25;font-size:calc(var(--sz)*.36);box-shadow:0 4px 0 rgba(0,0,0,.45);z-index:1;}
+  .fsspace.sp{font-size:calc(var(--sz)*.58);background:#1e293b;border-color:var(--spc);box-shadow:0 0 18px var(--spc),0 4px 0 rgba(0,0,0,.45);}
+  .fsspace.end{width:calc(var(--sz)*1.5);height:calc(var(--sz)*1.5);font-size:calc(var(--sz)*.9);background:#3b2a12;border-color:#fde047;box-shadow:0 0 34px #fde04799;}
+  .fslabel{position:absolute;transform:translate(-50%,0);background:rgba(6,11,31,.6);padding:1px 10px;border-radius:999px;font-weight:900;color:#fde68a;font-size:clamp(12px,1.6vw,22px);white-space:nowrap;text-shadow:0 2px 4px #000;z-index:1;}
+  .fsbigstar{position:absolute;transform:translate(-50%,-50%);font-size:calc(var(--sz)*1.6);z-index:1;filter:drop-shadow(0 0 22px #fde047) drop-shadow(0 0 50px #fde047aa);animation:fstwinkle 2.6s ease-in-out infinite;}
+  @keyframes fstwinkle{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.15) rotate(10deg)}}
+  .fscamel{position:absolute;width:calc(var(--sz)*1.05);height:calc(var(--sz)*1.05);transform:translate(-50%,-50%);border-radius:50%;background:var(--tc);border:3px solid #fff;
+    display:flex;align-items:center;justify-content:center;z-index:3;box-shadow:0 4px 10px rgba(0,0,0,.6);transition:left .32s ease,top .32s ease;}
+  .fscamel span{display:block;font-size:calc(var(--sz)*.66);line-height:1;transform:scaleX(-1);}
+  .fscamel.up{z-index:4;box-shadow:0 0 0 4px #fde047,0 0 26px #fde047;}
+  .fscamel.hop span{animation:fshop .32s ease;}
+  @keyframes fshop{0%{transform:scaleX(-1) translateY(0)}45%{transform:scaleX(-1) translateY(-45%)}100%{transform:scaleX(-1) translateY(0)}}
+  /* bottom bar */
+  .fsbar{display:flex;gap:12px;align-items:stretch;padding:10px 14px;border-top:1px solid var(--line);background:rgba(9,15,26,.85);}
+  .fsturn{flex:0 0 clamp(170px,19vw,270px);background:var(--panel);border:3px solid var(--tc);border-radius:16px;padding:8px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;}
+  .fsturn .lbl{color:var(--muted);font-weight:900;font-size:clamp(11px,1vw,13px);text-transform:uppercase;letter-spacing:1.5px;}
+  .fsturn .row{display:flex;align-items:center;gap:6px;width:100%;}
+  .fsturn .nm{flex:1;text-align:center;font-weight:900;color:var(--tc);font-size:clamp(18px,2.4vw,34px);line-height:1.05;overflow:hidden;text-overflow:ellipsis;}
+  .fsarrow{background:var(--line);color:var(--ink);border-radius:9px;width:30px;height:30px;font-weight:900;font-size:13px;flex:none;}
+  .fsgifts{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}
+  .fsgift{border-radius:16px;border:3px solid var(--gc);background:linear-gradient(180deg,#1e293b,#0f172a);color:var(--ink);display:flex;align-items:center;gap:10px;padding:8px 12px;
+    text-align:left;transition:transform .1s,filter .15s;box-shadow:0 5px 0 var(--gc);}
+  .fsgift:hover{filter:brightness(1.2);transform:translateY(-2px);}
+  .fsgift:active{transform:translateY(3px);box-shadow:0 2px 0 var(--gc);}
+  .fsgift:disabled{opacity:.35;transform:none;filter:none;cursor:default;}
+  .fsgift .ic{font-size:clamp(30px,3.6vw,52px);line-height:1;}
+  .fsgift .t{font-weight:900;font-size:clamp(16px,2vw,28px);color:var(--gc);line-height:1;}
+  .fsgift .s{font-weight:800;font-size:clamp(12px,1.35vw,18px);color:#e2e8f0;margin-top:3px;}
+  .fsmenu{display:flex;flex-direction:column;gap:6px;justify-content:center;}
+  .fsmenu .navbtn{padding:8px 12px;font-size:14px;}
+  /* lobby */
+  .fslobby{flex:1;overflow:auto;display:flex;padding:14px 18px;background:linear-gradient(180deg,#060b1f,#14164a 60%,#3a2a5e);}
+  .fslobbybox{margin:auto;text-align:center;max-width:1120px;width:100%;display:flex;flex-direction:column;gap:min(14px,1.6vh);align-items:center;}
+  .fstitle{font-size:clamp(40px,min(8.5vw,10vh),128px);font-weight:900;line-height:.9;background:linear-gradient(180deg,#fffbe0,#fde047 45%,#f59e0b);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 #000);}
+  .fslobbystar{font-size:clamp(36px,min(7vw,8vh),100px);line-height:1;filter:drop-shadow(0 0 26px #fde047);animation:fstwinkle2 2.6s ease-in-out infinite;}
+  @keyframes fstwinkle2{0%,100%{transform:scale(1)}50%{transform:scale(1.15) rotate(10deg)}}
+  .fstag{font-weight:800;color:#e2e8f0;font-size:clamp(16px,2vw,26px);margin:0;}
+  .fssteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:100%;}
+  .fsstep{background:rgba(23,37,61,.9);border:1px solid var(--line);border-radius:16px;padding:10px 12px;font-weight:800;font-size:clamp(14px,min(1.6vw,2.4vh),21px);line-height:1.3;color:#e2e8f0;}
+  .fsstep .ic{font-size:clamp(26px,min(3.6vw,5vh),48px);display:block;margin-bottom:4px;}
+  .fsstep b{color:#fde047;}
+  .fsopts{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;}
+  .fsopt{background:rgba(23,37,61,.9);border:1px solid var(--line);border-radius:14px;padding:10px 14px;display:flex;flex-direction:column;gap:6px;align-items:center;}
+  .fsopt .lbl{color:#c7d2fe;font-weight:900;font-size:12px;text-transform:uppercase;letter-spacing:1.5px;}
+  .fsopt .pill{color:var(--ink);font-size:clamp(13px,1.3vw,17px);} .fsopt .pill.on{color:var(--gold-ink);}
+  /* overlay card */
+  .fsbox{--gc:#fde047;background:linear-gradient(180deg,#152150,#0b1230);border:4px solid var(--gc);border-radius:24px;width:min(1120px,96vw);
+    max-height:calc(var(--app-h,100vh) - 24px);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 0 70px rgba(253,224,71,.18),var(--shadow);}
+  .fshd{display:flex;align-items:center;gap:12px;padding:10px 18px;background:rgba(0,0,0,.3);border-bottom:2px solid var(--gc);flex-wrap:wrap;}
+  .fshd .ic{font-size:clamp(26px,3.2vw,44px);line-height:1;}
+  .fshd .nm{font-weight:900;color:var(--gc);font-size:clamp(18px,2.3vw,32px);}
+  .fshd .tm{font-weight:900;font-size:clamp(15px,1.8vw,24px);color:#0b1020;background:var(--tc);border-radius:999px;padding:3px 14px;}
+  .fstime{margin-left:auto;font-weight:900;font-size:clamp(30px,4.4vw,62px);color:var(--gold);line-height:1;min-width:2ch;text-align:right;}
+  .fstime.low{color:var(--red-hot);}
+  .fsbd{flex:1;min-height:0;overflow:auto;padding:18px 22px;display:flex;flex-direction:column;gap:14px;justify-content:center;}
+  .fsft{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;padding:12px 16px;border-top:1px solid var(--line);background:rgba(0,0,0,.28);}
+  .fsft:empty{display:none;}
+  .fsq{font-weight:900;font-size:clamp(26px,4vw,60px);line-height:1.15;text-align:center;text-wrap:balance;}
+  .fschoices{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:12px;}
+  .fsch{background:#0f1b3a;border:4px solid #33508f;border-radius:18px;padding:18px 14px;font-weight:900;font-size:clamp(18px,2.4vw,34px);color:var(--ink);
+    display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;line-height:1.15;transition:transform .12s,border-color .15s;}
+  .fsch:hover{border-color:#fde047;transform:translateY(-3px);}
+  .fsch i{font-style:normal;width:1.7em;height:1.7em;border-radius:50%;background:#33508f;display:flex;align-items:center;justify-content:center;font-size:.75em;}
+  .fsch.bad{border-color:#ef4444;background:rgba(239,68,68,.18);opacity:.45;cursor:default;transform:none;}
+  .fsch.good{border-color:#34d399;background:rgba(52,211,153,.2);box-shadow:0 0 0 4px rgba(52,211,153,.3),0 0 40px rgba(52,211,153,.4);}
+  .fsch:disabled{cursor:default;}
+  .fsmsg{font-weight:900;text-align:center;font-size:clamp(20px,2.8vw,40px);line-height:1.2;text-wrap:balance;}
+  .fsmsg.steal{color:#fb923c;} .fsmsg.good{color:var(--green);}
+  .fsref{text-align:center;color:#c7d2fe;font-weight:800;font-size:clamp(15px,1.8vw,24px);}
+  .fsbig{font-size:clamp(70px,12vw,170px);text-align:center;line-height:1;}
+  .fsverse{font-family:Georgia,"Times New Roman",serif;font-style:italic;color:#fef3c7;font-size:clamp(19px,2.5vw,34px);text-align:center;line-height:1.35;text-wrap:balance;}
+  .fsrank{display:flex;align-items:center;justify-content:center;gap:14px;font-weight:900;font-size:clamp(20px,2.8vw,38px);}
+  .fsrank .nm{color:var(--tc);}
+  @media (max-width:760px){
+    .fsbar{flex-wrap:wrap;} .fsturn{flex:1 1 100%;} .fsgift{flex-direction:column;text-align:center;gap:2px;}
+    .fssteps{grid-template-columns:1fr;} .fschoices{grid-template-columns:1fr;}
+  }
+  @media (orientation:landscape) and (max-height:500px){
+    .fsbar{padding:5px 8px;gap:6px;} .fsturn{flex-basis:140px;padding:4px;} .fsarrow,.fsturn .lbl{display:none;} .fsgift{padding:4px 8px;gap:6px;box-shadow:0 3px 0 var(--gc);}
+    .fsgift .ic{font-size:24px;} .fsgift .t{font-size:15px;} .fsgift .s{font-size:11px;}
+    .fsbd{padding:8px 12px;gap:8px;} .fshd{padding:5px 10px;} .fsch{padding:8px;} .fsft{padding:6px;}
+  }
   /* ===== STAR QUEST: ROAD TO BETHLEHEM (Christmas) ===== */
   #starquest{flex:1;display:flex;flex-direction:column;min-height:0;position:relative;
     background-image:radial-gradient(#ffffff66 1px,transparent 1.6px),radial-gradient(#ffffff33 1px,transparent 1.6px),radial-gradient(1200px 520px at 50% 115%,#33286b 0%,transparent 70%);
@@ -749,6 +840,12 @@
     <p class="sub" style="margin-top:22px;font-size:12px;opacity:.75;">Scripture quotations are from the ESV&reg; Bible (The Holy Bible, English Standard Version&reg;), &copy; 2001 by Crossway, a publishing ministry of Good News Publishers. Used by permission. All rights reserved.</p>
   </div>
 
+  <!-- ============ FOLLOW THE STAR (Christmas camel race) ============ -->
+  <div id="followstar" class="hidden">
+    <div class="fslobby" id="fsLobby"></div>
+    <div class="fsmap hidden" id="fsMap"></div>
+    <div class="fsbar hidden" id="fsBar"></div>
+  </div>
   <!-- ============ STAR QUEST: ROAD TO BETHLEHEM (Christmas) ============ -->
   <div id="starquest" class="hidden">
     <div class="sqlobby" id="sqLobby"></div>
@@ -1304,6 +1401,7 @@
   <div class="foot"><button class="btn gold big" id="spBank">Bank it</button><button class="btn" id="spSkip">Don't score</button></div>
 </div></div>
 <div class="overlay" id="sqOv"><div class="sqbox" id="sqBox"><div class="sqhd" id="sqHd"></div><div class="sqbd" id="sqBd"></div><div class="sqft" id="sqFt"></div></div></div>
+<div class="overlay" id="fsOv"><div class="fsbox" id="fsBox"><div class="fshd" id="fsHd"></div><div class="fsbd" id="fsBd"></div><div class="fsft" id="fsFt"></div></div></div>
 <div class="flash" id="flash"></div>
 
 <script>
@@ -1462,6 +1560,7 @@ $("scoreOverlay").onclick=e=>{if(e.target===$("scoreOverlay"))$("popClose").oncl
 
 /* ---------- ROUTER ---------- */
 const GAMES=[
+  {id:"followstar",ic:"&#128042;",tt:"Follow the Star",tc:"#fbbf24",td:"CHRISTMAS camel race to Bethlehem! Pick Gold (easy), Frankincense (medium) or Myrrh (hard), answer right, and move your camel. First to the manger wins!",count:()=>FS_DATA.easy.length+FS_DATA.medium.length+FS_DATA.hard.length+" questions"},
   {id:"starquest",ic:"&#11088;",tt:"Star Quest: Road to Bethlehem",tc:"#fde047",td:"CHRISTMAS! Draw, act, match & answer from Isaiah and the Gospels. Win tiles to light stars and solve the Grand Puzzle. Spend your Gold, Frankincense & Myrrh wisely!",count:()=>SQ.tileCount()},
   {id:"quiz",ic:"&#127919;",tt:"Quiz Showdown",tc:"#ffc233",td:"Teams take turns: +1,000 for a right answer, \u2212500 for a wrong one or when time runs out.",count:()=>state.questions.length+" questions"},
   {id:"whoami",ic:"&#128373;&#65039;",tt:"Who Am I?",tc:"#34d399",td:"Five clues, worth more the earlier you guess. Perfect for latecomers.",count:()=>state.whoami.length+" sets"},
@@ -1485,10 +1584,10 @@ function renderHub(){
 }
 function showScreen(name){
   screen=name;
-  ["hub","quiz","whoami","jeopardy","concentration","beatclock","charades","wordwheel","voyager","hotpotato","versemem","catmem","spinner","sketch","starquest","setup"].forEach(s=>$(s).classList.toggle("hidden",s!==name));
+  ["hub","quiz","whoami","jeopardy","concentration","beatclock","charades","wordwheel","voyager","hotpotato","versemem","catmem","spinner","sketch","starquest","followstar","setup"].forEach(s=>$(s).classList.toggle("hidden",s!==name));
   $("homeBtn").classList.toggle("hidden",name==="hub");
   $("modeBtn").innerHTML=name==="setup"?"&#9654; Back":"&#9881; Setup";
-  const titles={hub:"Game Hub",sketch:"Sketch It!",quiz:"Quiz Showdown",whoami:"Who Am I?",jeopardy:"Jeopardy",concentration:"Concentration",beatclock:"Beat the Clock",charades:"Reverse Charades",wordwheel:"Word Puzzle Wheel",voyager:"Verse Voyager",hotpotato:"Hot Potato",versemem:"Verse Eraser",catmem:"Catechism Eraser",spinner:"Cup Spinner",starquest:"Star Quest",setup:"Setup"};
+  const titles={hub:"Game Hub",sketch:"Sketch It!",quiz:"Quiz Showdown",whoami:"Who Am I?",jeopardy:"Jeopardy",concentration:"Concentration",beatclock:"Beat the Clock",charades:"Reverse Charades",wordwheel:"Word Puzzle Wheel",voyager:"Verse Voyager",hotpotato:"Hot Potato",versemem:"Verse Eraser",catmem:"Catechism Eraser",spinner:"Cup Spinner",starquest:"Star Quest",followstar:"Follow the Star",setup:"Setup"};
   $("brandText").textContent=titles[name]||"Game Hub";
   if(name==="hub")renderHub();
   if(name!=="quiz"){stopTimer(true);$("quizStartOverlay").classList.remove("show");}
@@ -1506,6 +1605,7 @@ function showScreen(name){
   if(name==="spinner")SP.enter(); else SP.leave();
   if(name==="sketch")SK.enter(); else SK.leave();
   if(name==="starquest")SQ.enter(); else SQ.leave();
+  if(name==="followstar")FS.enter(); else FS.leave();
   if(name==="setup")renderSetup();
 }
 $("homeBtn").onclick=()=>showScreen("hub");
@@ -3752,6 +3852,267 @@ const SQ=(()=>{
     enter(){if(!G)loadGame();if(G&&G.active&&!G.values)G=null;render();},
     leave(){if(M)close();},
     tileCount(){return "Isaiah & the Gospels · 20 tiles";}
+  };
+})();
+
+/* ==================== FOLLOW THE STAR (Christmas camel race) ====================
+   One rule: pick a gift, answer the question, move your camel. First team to Bethlehem wins.
+   Gold = easy question, move 1. Frankincense = medium, move 2. Myrrh = hard, move 3.
+   Miss it, and the next team can steal it for 1 step. Every step is worth 1,000 points; reaching Bethlehem is +5,000.
+   Special spaces: star (move ahead 1), Herod (go back 2), angels (every team moves ahead 1).
+   TO EDIT QUESTIONS: in each item the FIRST choice is the right answer (the game shuffles them). All Scripture is ESV. */
+const FS_DATA={
+  easy:[
+    {q:"In what town was Jesus born?",c:["Bethlehem","Nazareth","Rome"],ref:"Luke 2:4–7"},
+    {q:"Who is Jesus' mother?",c:["Mary","Martha","Sarah"],ref:"Luke 2:5–7"},
+    {q:"Where did Mary lay baby Jesus?",c:["In a manger","In a boat","In a palace"],ref:"Luke 2:7"},
+    {q:"Who told the shepherds that Jesus was born?",c:["An angel","A king","A fisherman"],ref:"Luke 2:9–11"},
+    {q:"What did the wise men follow to find Jesus?",c:["A star","A river","A rainbow"],ref:"Matthew 2:9"},
+    {q:"Who was Mary's husband?",c:["Joseph","Peter","Moses"],ref:"Matthew 1:24"},
+    {q:"Whose birthday do we celebrate at Christmas?",c:["Jesus","King David","Moses"],ref:"Luke 2:11"},
+    {q:"What were the shepherds keeping watch over?",c:["Their flock","Their boats","Their gold"],ref:"Luke 2:8"},
+    {q:"When were the shepherds out in the field?",c:["At night","At lunchtime","At breakfast"],ref:"Luke 2:8"},
+    {q:"How many kinds of gifts did the wise men bring?",c:["Three","Ten","One"],ref:"Matthew 2:11"},
+    {q:"Fill in what the angels said: “Glory to God in the ______!”",c:["highest","morning","temple"],ref:"Luke 2:14"},
+    {q:"What did the angel say first to the scared shepherds?",c:["“Fear not”","“Go home”","“Be quiet”"],ref:"Luke 2:10"},
+    {q:"Who came from the east to worship Jesus?",c:["Wise men","Soldiers","Fishermen"],ref:"Matthew 2:1–2"},
+    {q:"Jesus came to earth as a…",c:["Baby","Grown-up king","Angel"],ref:"Luke 2:12"},
+    {q:"The angel said Jesus is the Savior. What does a Savior do?",c:["Saves people","Builds houses","Catches fish"],ref:"Luke 2:11; Matthew 1:21"}
+  ],
+  medium:[
+    {q:"Which angel told Mary she would have a son?",c:["Gabriel","Michael","Samuel"],ref:"Luke 1:26–31"},
+    {q:"What three gifts did the wise men bring?",c:["Gold, frankincense, myrrh","Gold, silver, bronze","Bread, fish, honey"],ref:"Matthew 2:11"},
+    {q:"Why did Mary lay Jesus in a manger?",c:["There was no place in the inn","The shepherds built it","It was the warmest bed"],ref:"Luke 2:7"},
+    {q:"What name did the angel tell Joseph to give the baby?",c:["Jesus","John","David"],ref:"Matthew 1:21"},
+    {q:"Why is his name Jesus?",c:["He will save his people from their sins","He will be a carpenter","He will build a temple"],ref:"Matthew 1:21"},
+    {q:"The name Immanuel means…",c:["God with us","King of kings","Son of David"],ref:"Matthew 1:23"},
+    {q:"Which wicked king wanted to find baby Jesus and hurt him?",c:["King Herod","Pharaoh","King Saul"],ref:"Matthew 2:13"},
+    {q:"What town did Mary and Joseph travel from?",c:["Nazareth","Jericho","Egypt"],ref:"Luke 2:4"},
+    {q:"What did the shepherds do after they saw Jesus?",c:["Glorified and praised God","Went back to sleep","Kept it a secret"],ref:"Luke 2:20"},
+    {q:"How did the angel talk to Joseph?",c:["In a dream","In a letter","Through a donkey"],ref:"Matthew 1:20"},
+    {q:"What did the wise men do when they found Jesus?",c:["Fell down and worshiped him","Asked him for gold","Took him to Herod"],ref:"Matthew 2:11"},
+    {q:"Which prophet wrote, “For to us a child is born”?",c:["Isaiah","Jonah","Daniel"],ref:"Isaiah 9:6"},
+    {q:"Where did Joseph take Mary and Jesus to escape from Herod?",c:["Egypt","Rome","Babylon"],ref:"Matthew 2:13–14"},
+    {q:"What sign did the angel give the shepherds?",c:["A baby wrapped in cloths, lying in a manger","A burning bush","A rainbow in the sky"],ref:"Luke 2:12"},
+    {q:"Bethlehem is called the city of which king?",c:["David","Solomon","Herod"],ref:"Luke 2:4, 11"}
+  ],
+  hard:[
+    {q:"Which Roman ruler ordered that all the world should be registered?",c:["Caesar Augustus","Nero","Pontius Pilate","Julius Caesar"],ref:"Luke 2:1"},
+    {q:"Who was the father of John the Baptist?",c:["Zechariah","Simeon","Joseph","Herod"],ref:"Luke 1:13"},
+    {q:"Why couldn't Zechariah talk until John was born?",c:["He did not believe the angel","He had a bad cold","Herod would not let him","He was too sad"],ref:"Luke 1:20"},
+    {q:"Why did Joseph have to go to Bethlehem?",c:["He was from the family of David","He was a shepherd there","Herod sent him","He had a new job"],ref:"Luke 2:4"},
+    {q:"Which of these is a name for Jesus in Isaiah 9:6?",c:["Prince of Peace","Lion of Judah","Son of Man","Good Shepherd"],ref:"Isaiah 9:6"},
+    {q:"Old Simeon held baby Jesus and said, “My eyes have seen your ______.”",c:["salvation","glory","kingdom","temple"],ref:"Luke 2:30"},
+    {q:"Which old prophetess in the temple gave thanks to God for baby Jesus?",c:["Anna","Deborah","Miriam","Hannah"],ref:"Luke 2:36–38"},
+    {q:"Which Gospel says, “The Word became flesh and dwelt among us”?",c:["John","Matthew","Mark","Luke"],ref:"John 1:14"},
+    {q:"Isaiah 7:14: “The virgin shall conceive and bear a son, and shall call his name ______.”",c:["Immanuel","Jesus","David","Elijah"],ref:"Isaiah 7:14"},
+    {q:"After they came back from Egypt, Jesus' family lived in which town?",c:["Nazareth","Bethlehem","Jerusalem","Capernaum"],ref:"Matthew 2:23"},
+    {q:"“Mary treasured up all these things, pondering them in her ______.”",c:["heart","home","prayers","journal"],ref:"Luke 2:19"},
+    {q:"Isaiah 11:1 says a shoot will come from the stump of ______.",c:["Jesse","Abraham","Moses","Saul"],ref:"Isaiah 11:1"},
+    {q:"Gabriel told Mary, “For nothing will be ______ with God.”",c:["impossible","hidden","forgotten","too hard"],ref:"Luke 1:37"},
+    {q:"Which Gospel tells about the shepherds and the angels?",c:["Luke","Matthew","Mark","John"],ref:"Luke 2:8–20"},
+    {q:"How did the wise men know not to go back to Herod?",c:["They were warned in a dream","The star turned around","Joseph told them","Herod's guards were asleep"],ref:"Matthew 2:12"}
+  ]
+};
+
+const FS=(()=>{
+  const KEY="fs.game.v1",HUDDLE=15,STEP_PTS=1000,WIN_PTS=5000;
+  const GIFTS=[
+    {k:"easy",  ic:"&#129689;",name:"Gold",        lvl:"Easy",  steps:1,c:"#fbbf24"},
+    {k:"medium",ic:"&#127807;",name:"Frankincense",lvl:"Medium",steps:2,c:"#4ade80"},
+    {k:"hard",  ic:"&#127994;",name:"Myrrh",       lvl:"Hard",  steps:3,c:"#c084fc"}];
+  const SPECIAL={
+    star: {ic:"&#11088;", c:"#fde047",title:"Shooting star!",  text:"“The star that they had seen when it rose went before them.”",ref:"Matthew 2:9",act:"Zoom ahead 1 space!"},
+    herod:{ic:"&#128081;",c:"#ef4444",title:"King Herod!",     text:"Herod wants to find the child, and he is up to no good!",plain:1,ref:"Matthew 2:7–8, 13",act:"Run! Go back 2 spaces."},
+    angel:{ic:"&#128519;",c:"#93c5fd",title:"Angels!",         text:"“Glory to God in the highest, and on earth peace among those with whom he is pleased!”",ref:"Luke 2:13–14",act:"Good news for everyone! EVERY team moves ahead 1."}};
+  let G=null,Q=null,T=null,busy=false,M=null;
+  const L={len:15,first:-1};
+  const nT=()=>state.teams.length;
+  const team=i=>state.teams[i]||{name:"?",color:"#888",score:0};
+  const tc=i=>`--tc:${team(i).color}`;
+  const fin=()=>G.len+1;   // the Bethlehem space
+
+  function persist(){try{localStorage.setItem(KEY,JSON.stringify(G));}catch(e){}}
+  function loadGame(){try{G=JSON.parse(localStorage.getItem(KEY));}catch(e){G=null;}if(G&&G.v!==1)G=null;}
+  function pos(i){while(G.pos.length<nT())G.pos.push(0);return G.pos[i];}
+  function specials(len){const s={},put=(f,k)=>{let p=Math.max(2,Math.min(len-1,Math.round(f*len)));while(s[p])p++;s[p]=k;};
+    put(.2,"star");put(.4,"herod");put(.6,"star");put(.73,"angel");put(.87,"herod");return s;}
+  function newGame(){
+    const deck=k=>shuffled(FS_DATA[k].map((_,i)=>i));
+    G={v:1,active:true,len:L.len,pos:state.teams.map(()=>0),turn:L.first>=0&&L.first<nT()?L.first:Math.floor(Math.random()*nT()),
+       decks:{easy:deck("easy"),medium:deck("medium"),hard:deck("hard")},sp:specials(L.len),winner:null};
+    persist();
+  }
+  function draw(k){if(!G.decks[k].length)G.decks[k]=shuffled(FS_DATA[k].map((_,i)=>i));const i=G.decks[k].shift();persist();return FS_DATA[k][i];}
+
+  /* ---------- the journey map ---------- */
+  function xy(p){const t=p>=fin()?1:p/(fin()+.7);return{x:6+t*86,y:57-23*Math.sin(t*Math.PI*2)};}
+  function renderMap(){
+    const m=$("fsMap"),n=fin();let pts=[],h="";
+    for(let p=0;p<=n;p++){const {x,y}=xy(p);pts.push(x.toFixed(2)+","+y.toFixed(2));
+      if(p===0)h+=`<div class="fsspace end" style="left:${x}%;top:${y}%">&#9978;</div><div class="fslabel" style="left:${x}%;top:calc(${y}% + var(--sz)*.85)">The East</div>`;
+      else if(p===n)h+=`<div class="fsspace end" style="left:${x}%;top:${y}%">&#128726;</div><div class="fslabel" style="left:${x}%;top:calc(${y}% + var(--sz)*.95)">Bethlehem</div>
+        <div class="fsbigstar" style="left:${x}%;top:calc(${y}% - var(--sz)*2.5)">&#11088;</div>`;
+      else{const s=G.sp[p];h+=s?`<div class="fsspace sp" style="left:${x}%;top:${y}%;--spc:${SPECIAL[s].c}">${SPECIAL[s].ic}</div>`:`<div class="fsspace" style="left:${x}%;top:${y}%">${p}</div>`;}}
+    m.innerHTML=`<svg class="fspath" viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="${pts.join(" ")}" fill="none" stroke="#f8e7c4" stroke-opacity=".55" stroke-width="6" stroke-dasharray="2 10" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`
+      +h+state.teams.map((t,i)=>`<div class="fscamel" id="fsCamel${i}" style="${tc(i)}"><span>&#128042;</span></div>`).join("");
+    placeCamels();
+  }
+  function placeCamels(){
+    const groups={};state.teams.forEach((_,i)=>{const p=pos(i);(groups[p]=groups[p]||[]).push(i);});
+    Object.entries(groups).forEach(([p,ids])=>{const {x,y}=xy(+p);
+      ids.forEach((i,k)=>{const el=$("fsCamel"+i);if(!el)return;const dx=(k-(ids.length-1)/2)*.8;
+        el.style.left=`calc(${x}% + var(--sz)*${dx})`;el.style.top=`calc(${y}% - var(--sz)*1.05)`;
+        el.classList.toggle("up",i===G.turn&&G.winner==null);});});
+  }
+
+  /* ---------- screens ---------- */
+  function render(){
+    const on=!!(G&&G.active);
+    $("fsLobby").classList.toggle("hidden",on);$("fsMap").classList.toggle("hidden",!on);$("fsBar").classList.toggle("hidden",!on);
+    if(!on){renderLobby();return;}
+    if(G.turn>=nT())G.turn=0;
+    renderMap();renderBar();
+  }
+  function renderBar(){
+    const t=team(G.turn),lock=busy||!!M;
+    $("fsBar").innerHTML=`<div class="fsturn" style="${tc(G.turn)}"><div class="lbl">Who's up?</div>
+        <div class="row"><button class="fsarrow" data-a="turn" data-v="-1" aria-label="Previous team">&#9664;</button><div class="nm">${esc(t.name)}</div><button class="fsarrow" data-a="turn" data-v="1" aria-label="Next team">&#9654;</button></div>
+        <div class="lbl" style="letter-spacing:.5px">Pick a gift!</div></div>
+      <div class="fsgifts">${GIFTS.map(g=>`<button class="fsgift" style="--gc:${g.c}" data-a="gift" data-v="${g.k}"${lock?" disabled":""}>
+        <span class="ic">${g.ic}</span><span><div class="t">${g.name}</div><div class="s">${g.lvl} &middot; move ${g.steps}</div></span></button>`).join("")}</div>
+      <div class="fsmenu"><button class="navbtn" data-a="howto">&#128214; Rules</button><button class="navbtn" data-a="newq">&#8634; New race</button></div>`;
+  }
+  function stepsHTML(){return `<div class="fssteps">
+      <div class="fsstep"><span class="ic">&#127873;</span>Pick a gift:<br>&#129689; <b>Gold</b> = easy, move 1<br>&#127807; <b>Frankincense</b> = medium, move 2<br>&#127994; <b>Myrrh</b> = hard, move 3</div>
+      <div class="fsstep"><span class="ic">&#129309;</span><b>Huddle up!</b><br>Then your captain taps the answer.<br>New captain every turn!</div>
+      <div class="fsstep"><span class="ic">&#128042;</span><b>Right?</b> Move your camel!<br><b>Wrong?</b> The next team can steal it and move 1.</div></div>
+      <div class="fstag">First camel to Bethlehem wins! <b style="color:#fde047">Look ahead:</b> pick the gift that lands you on a &#11088; and dodges &#128081; Herod!</div>`;}
+  function renderLobby(){
+    const ok=nT()>=2;
+    $("fsLobby").innerHTML=`<div class="fslobbybox"><div class="fslobbystar">&#11088;</div><div class="fstitle">Follow the Star</div>
+      <p class="fstag">Race your camel to Bethlehem to find the newborn King!</p>${stepsHTML()}
+      ${ok?"":`<div class="sqwarn">Add at least 2 teams first (tap &#9881; Setup).</div>`}
+      <div class="fsopts">
+        <div class="fsopt"><div class="lbl">Race length</div><div class="pills">
+          <button class="pill${L.len===11?" on":""}" data-a="len" data-v="11">Short &middot; ~15 min</button>
+          <button class="pill${L.len===15?" on":""}" data-a="len" data-v="15">Regular &middot; ~25 min</button>
+          <button class="pill${L.len===20?" on":""}" data-a="len" data-v="20">Long &middot; ~35 min</button></div></div>
+        <div class="fsopt"><div class="lbl">Who goes first?</div><div class="pills">
+          <button class="pill${L.first<0?" on":""}" data-a="first" data-v="-1">&#127922; Random</button>
+          ${state.teams.map((t,i)=>`<button class="pill${L.first===i?" on":""}" data-a="first" data-v="${i}">${esc(t.name)}</button>`).join("")}</div></div></div>
+      <button class="btn gold" data-a="start" style="font-size:clamp(20px,2.4vw,32px);padding:16px 36px"${ok?"":" disabled"}>&#128042; Start the race!</button></div>`;
+  }
+
+  /* ---------- overlay ---------- */
+  function paint(o){const b=$("fsBox");b.style.setProperty("--gc",o.c||"#fde047");
+    $("fsHd").innerHTML=o.head||"";$("fsHd").classList.toggle("hidden",!o.head);$("fsBd").innerHTML=o.body||"";$("fsFt").innerHTML=o.foot||"";tickUI();}
+  function openOv(mode){M=mode;$("fsOv").classList.add("show");renderBar();}
+  function closeOv(){stopT();M=null;$("fsOv").classList.remove("show");$("fsFt").innerHTML=$("fsBd").innerHTML="";if(G&&G.active)renderBar();}
+  function startT(){stopT();Q.left=HUDDLE;tickUI();T=setInterval(()=>{if(!Q){stopT();return;}Q.left--;if(Q.left<=5&&Q.left>0)sTick();if(Q.left<=0){stopT();sBuzzer();}tickUI();},1000);}
+  function stopT(){if(T){clearInterval(T);T=null;}}
+  function tickUI(){const el=$("fsTime");if(!el||!Q)return;el.textContent=T?Q.left:Q.left<=0&&Q.phase==="ask"?"Time!":"";el.classList.toggle("low",Q.left<=5);}
+
+  function ask(k){
+    if(busy||M||!G.active)return;const g=GIFTS.find(x=>x.k===k),it=draw(k),order=shuffled(it.c.map((_,i)=>i));
+    Q={g,it,order,team:G.turn,phase:"ask",bad:[],stealer:-1,mover:-1,steps:0,left:HUDDLE};
+    AC();sBlip();openOv("q");showQ();startT();
+  }
+  function showQ(){
+    const {g,it,order}=Q,ph=Q.phase,who=ph==="steal"?Q.stealer:ph==="right"?Q.mover:Q.team,done=ph==="right"||ph==="miss";
+    const head=`<span class="ic">${g.ic}</span><span class="nm">${g.name} &middot; ${g.lvl}</span><span class="tm" style="${tc(who)}">${esc(team(who).name)}</span><span class="fstime num" id="fsTime"></span>`;
+    const ch=`<div class="fschoices" style="--n:${order.length}">${order.map((ci,k)=>{const good=ci===0,cls=Q.bad.includes(ci)?" bad":done&&good?" good":"";
+      return `<button class="fsch${cls}" data-a="pick" data-v="${ci}"${done||Q.bad.includes(ci)?" disabled":""}><i>${"ABCD"[k]}</i>${esc(it.c[ci])}</button>`;}).join("")}</div>`;
+    let msg="",foot="";
+    if(ph==="ask")msg=`<div class="fsmsg">Huddle up! Captain, tap your answer. <span style="color:${g.c}">(${g.steps===1?"1 step":g.steps+" steps"})</span></div>`;
+    if(ph==="steal")msg=`<div class="fsmsg steal">&#10060; Not quite! <span style="color:${team(Q.stealer).color}">${esc(team(Q.stealer).name)}</span>, STEAL it for 1 step!</div>`;
+    if(ph==="right"){msg=`<div class="fsmsg good">&#10004; Yes! <span style="color:${team(Q.mover).color}">${esc(team(Q.mover).name)}</span> moves ${Q.steps}! &nbsp;+${fmt(Q.steps*STEP_PTS)}</div><div class="fsref">Read it: ${esc(it.ref)}</div>`;
+      foot=`<button class="btn gold big" data-a="move">&#128042; Move ${Q.steps}!</button>`;}
+    if(ph==="miss"){msg=`<div class="fsmsg">The answer is <span style="color:var(--green)">${esc(it.c[0])}</span>.</div><div class="fsref">Read it: ${esc(it.ref)}</div>`;
+      foot=`<button class="btn gold big" data-a="next">Next team &#9654;</button>`;}
+    paint({c:g.c,head,body:`<div class="fsq">${esc(it.q)}</div>${ch}${msg}`,foot});
+  }
+  function pick(ci){
+    if(!Q||(Q.phase!=="ask"&&Q.phase!=="steal")||Q.bad.includes(ci))return;
+    if(ci===0){stopT();const stealing=Q.phase==="steal";Q.mover=stealing?Q.stealer:Q.team;Q.steps=stealing?1:Q.g.steps;Q.phase="right";
+      award(Q.mover,Q.steps*STEP_PTS);sCorrect();burstConfetti();showQ();return;}
+    Q.bad.push(ci);sBuzzer();
+    if(Q.phase==="ask"&&nT()>1){stopT();Q.phase="steal";Q.stealer=(Q.team+1)%nT();showQ();return;}
+    stopT();Q.phase="miss";showQ();
+  }
+
+  /* ---------- moving ---------- */
+  function walk(ids,n,dir,cb){
+    busy=true;renderBar();let k=0;
+    const step=()=>{if(k>=n){cb&&cb();return;}k++;
+      ids.forEach(i=>{const cap=dir>0&&ids.length>1?G.len:fin();G.pos[i]=Math.max(0,Math.min(cap,pos(i)+dir));});
+      placeCamels();ids.forEach(i=>{const el=$("fsCamel"+i);if(el){el.classList.remove("hop");void el.offsetWidth;el.classList.add("hop");}});
+      tone(dir>0?520+k*90:300-k*40,.12,"triangle",.2);persist();
+      if(dir>0&&ids.length===1&&pos(ids[0])>=fin()){setTimeout(()=>{cb&&cb();},380);return;}
+      setTimeout(step,380);};
+    step();
+  }
+  function moveNow(){const mover=Q.mover,steps=Q.steps,picker=Q.team;closeOv();Q={team:picker,mover};walk([mover],steps,1,()=>land(mover));}
+  function land(i){
+    if(pos(i)>=fin())return win(i);
+    const s=G.sp[pos(i)];
+    if(!s)return endTurn();
+    const S=SPECIAL[s];busy=false;openOv("sp");
+    if(s==="star")sStar();else if(s==="herod")sBuzzer();else{sStar();sCorrect();}
+    paint({c:S.c,head:`<span class="ic">${S.ic}</span><span class="nm">${S.title}</span><span class="tm" style="${tc(i)}">${esc(team(i).name)}</span>`,
+      body:`<div class="fsbig">${S.ic}</div><div class="${S.plain?"fsmsg":"fsverse"}">${esc(S.text)}</div><div class="fsref">${esc(S.ref)}</div><div class="fsmsg">${S.act}</div>`,
+      foot:`<button class="btn gold big" data-a="special" data-v="${s}:${i}">OK! &#9654;</button>`});
+  }
+  function special(v){const [s,i]=v.split(":"),ti=+i;closeOv();
+    if(s==="star")walk([ti],1,1,()=>pos(ti)>=fin()?win(ti):endTurn());
+    else if(s==="herod")walk([ti],2,-1,endTurn);
+    else walk(state.teams.map((_,k)=>k),1,1,endTurn);}
+  function endTurn(){busy=false;G.turn=((Q?Q.team:G.turn)+1)%Math.max(1,nT());Q=null;persist();render();}
+  function sStar(){[784,988,1175,1568].forEach((f,i)=>tone(f,.35,"sine",.2,i*.09));}
+  function win(i){
+    busy=false;Q=null;G.winner=i;award(i,WIN_PTS);persist();sCorrect();sStar();burstConfetti();setTimeout(burstConfetti,700);openOv("win");
+    const order=state.teams.map((_,k)=>k).sort((a,b)=>pos(b)-pos(a)||team(b).score-team(a).score),medal=["&#129351;","&#129352;","&#129353;"];
+    paint({c:"#fde047",head:`<span class="ic">&#11088;</span><span class="nm">They found the newborn King!</span>`,
+      body:`<div class="fsmsg" style="color:${team(i).color};font-size:clamp(34px,5.5vw,80px)">${esc(team(i).name)} wins! +${fmt(WIN_PTS)}</div>
+        <div class="fsverse">“When they saw the star, they rejoiced exceedingly with great joy. And going into the house, they saw the child with Mary his mother, and they fell down and worshiped him.”</div>
+        <div class="fsref">Matthew 2:10–11</div>
+        ${order.map((k,r)=>`<div class="fsrank" style="${tc(k)}">${medal[r]||"&#128042;"}<span class="nm">${esc(team(k).name)}</span><span class="num">${fmt(team(k).score)}</span></div>`).join("")}`,
+      foot:`<button class="btn" data-a="wclose">Look at the map</button><button class="btn gold big" data-a="again">&#128042; New race</button>`});
+  }
+
+  /* ---------- clicks ---------- */
+  function act(a,v){
+    switch(a){
+      case "len":L.len=+v;sBlip();renderLobby();break;
+      case "first":L.first=+v;sBlip();renderLobby();break;
+      case "start":if(nT()<2)return;AC();newGame();sStar();render();break;
+      case "turn":if(!busy&&!M){G.turn=(G.turn+(+v)+nT())%nT();persist();sBlip();placeCamels();renderBar();}break;
+      case "gift":ask(v);break;
+      case "pick":pick(+v);break;
+      case "move":moveNow();break;
+      case "next":closeOv();endTurn();break;
+      case "special":special(v);break;
+      case "howto":if(M)return;openOv("info");paint({head:`<span class="ic">&#128214;</span><span class="nm">How to Play</span>`,
+        body:stepsHTML()+`<div class="fsmsg" style="font-size:clamp(15px,1.8vw,22px)">&#11088; Star: zoom ahead 1 &nbsp;&middot;&nbsp; &#128081; Herod: go back 2 &nbsp;&middot;&nbsp; &#128519; Angels: every team moves ahead 1</div>`,
+        foot:`<button class="btn gold big" data-a="close">Got it!</button>`});break;
+      case "newq":if(M||(busy&&G.winner==null))return;openOv("info");paint({c:"#f87171",head:`<span class="ic">&#8634;</span><span class="nm">Start a new race?</span>`,
+        body:`<div class="fsmsg">Every camel goes back to the start. Team scores stay the same.</div>`,
+        foot:`<button class="btn" data-a="close">Keep racing</button><button class="btn gold" data-a="again">Yes, new race</button>`});break;
+      case "close":closeOv();break;
+      case "wclose":closeOv();busy=true;renderBar();break;   // map stays frozen on the finish; use New race to play again
+      case "again":closeOv();busy=false;G.active=false;persist();render();break;
+    }
+  }
+  const route=e=>{const b=e.target.closest("[data-a]");if(!b||b.disabled)return;act(b.dataset.a,b.dataset.v);};
+  $("followstar").addEventListener("click",route);
+  $("fsBox").addEventListener("click",route);
+
+  return{
+    enter(){if(!G)loadGame();if(G&&G.active&&G.winner!=null)busy=true;render();},
+    leave(){stopT();if(!M)return;
+      if(M==="q"&&Q&&Q.phase==="right")G.pos[Q.mover]=Math.min(G.len,pos(Q.mover)+Q.steps);   // points were given, so the camel still moves
+      if((M==="q"||M==="sp")&&G&&G.active&&G.winner==null)G.turn=((Q?Q.team:G.turn)+1)%Math.max(1,nT());
+      M=null;Q=null;$("fsOv").classList.remove("show");busy=!!(G&&G.winner!=null);persist();}
   };
 })();
 
