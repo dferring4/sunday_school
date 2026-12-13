@@ -659,6 +659,34 @@
     .fsgift .ic{font-size:24px;} .fsgift .t{font-size:15px;} .fsgift .s{font-size:11px;}
     .fsbd{padding:8px 12px;gap:8px;} .fshd{padding:5px 10px;} .fsch{padding:8px;} .fsft{padding:6px;}
   }
+  .fsdeck{border-radius:16px;border:3px solid var(--gc);background:linear-gradient(180deg,#1e293b,#0f172a);color:var(--ink);display:flex;align-items:center;gap:12px;padding:8px 12px;
+    text-align:left;transition:transform .1s,filter .15s;box-shadow:0 5px 0 var(--gc);}
+  .fsdeck:hover{filter:brightness(1.2);transform:translateY(-2px);}
+  .fsdeck:active{transform:translateY(3px);box-shadow:0 2px 0 var(--gc);}
+  .fsdeck:disabled{opacity:.35;transform:none;filter:none;cursor:default;}
+  .fscardback{font-size:clamp(30px,3.8vw,54px);line-height:1;filter:drop-shadow(3px 3px 0 var(--gc));}
+  .fsdeck .t{font-weight:900;font-size:clamp(17px,2.1vw,30px);color:var(--gc);line-height:1;}
+  .fsdeck .s{font-weight:800;font-size:clamp(12px,1.35vw,18px);color:#e2e8f0;margin-top:3px;}
+  .fsmeter{display:flex;gap:4px;margin-top:5px;align-items:center;}
+  .fsmeter::before{content:"RISK";font-weight:900;font-size:10px;color:#94a3b8;letter-spacing:1px;margin-right:2px;}
+  .fsmeter i{width:clamp(14px,1.6vw,22px);height:8px;border-radius:4px;background:#334155;}
+  .fsmeter i.on{background:var(--gc);box-shadow:0 0 8px var(--gc);}
+  .fscard{align-self:center;width:min(440px,80vw);border-radius:22px;border:5px solid var(--gc);background:linear-gradient(160deg,#fffdf4,#f3e7c8);color:#1f1606;
+    padding:14px 18px 18px;text-align:center;box-shadow:0 12px 0 rgba(0,0,0,.35),0 0 40px var(--gc);display:flex;flex-direction:column;gap:6px;}
+  .fscard.flip{animation:fscardflip .55s ease;}
+  @keyframes fscardflip{0%{transform:rotateY(90deg) scale(.8)}100%{transform:rotateY(0) scale(1)}}
+  .fscardtag{align-self:center;background:var(--gc);color:#0b1020;font-weight:900;border-radius:999px;padding:2px 14px;text-transform:uppercase;letter-spacing:1.5px;font-size:clamp(12px,1.3vw,16px);}
+  .fsmovebig{font-weight:900;font-size:clamp(54px,9vw,130px);line-height:1;text-align:center;}
+  .fscard .fsbig{font-size:clamp(56px,9vw,120px);}
+  .fscardtitle{font-weight:900;font-size:clamp(26px,3.6vw,50px);line-height:1;}
+  .fscardtext{font-weight:800;font-size:clamp(15px,1.8vw,23px);line-height:1.3;}
+  .fsstakes{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;font-weight:900;font-size:clamp(18px,2.5vw,34px);}
+  .fsstakes .up{color:var(--green);} .fsstakes .dn{color:#f87171;}
+  .fsup{color:var(--green);} .fsdn{color:#f87171;}
+  @media (orientation:landscape) and (max-height:500px){
+    .fsdeck{padding:4px 8px;gap:6px;box-shadow:0 3px 0 var(--gc);} .fscardback{font-size:22px;} .fsdeck .t{font-size:15px;} .fsdeck .s{font-size:11px;} .fsmeter{display:none;}
+    .fscard{padding:6px 10px;} .fsmovebig{font-size:44px;} .fscard .fsbig{font-size:40px;}
+  }
   /* ===== STAR QUEST: ROAD TO BETHLEHEM (Christmas) ===== */
   #starquest{flex:1;display:flex;flex-direction:column;min-height:0;position:relative;
     background-image:radial-gradient(#ffffff66 1px,transparent 1.6px),radial-gradient(#ffffff33 1px,transparent 1.6px),radial-gradient(1200px 520px at 50% 115%,#33286b 0%,transparent 70%);
@@ -1560,7 +1588,7 @@ $("scoreOverlay").onclick=e=>{if(e.target===$("scoreOverlay"))$("popClose").oncl
 
 /* ---------- ROUTER ---------- */
 const GAMES=[
-  {id:"followstar",ic:"&#128042;",tt:"Follow the Star",tc:"#fbbf24",td:"CHRISTMAS camel race to Bethlehem! Pick Gold (easy), Frankincense (medium) or Myrrh (hard), answer right, and move your camel. First to the manger wins!",count:()=>FS_DATA.easy.length+FS_DATA.medium.length+FS_DATA.hard.length+" questions"},
+  {id:"followstar",ic:"&#128042;",tt:"Follow the Star",tc:"#fbbf24",td:"CHRISTMAS camel race to Bethlehem! Draw an Easy, Medium, or Hard card, answer right to move forward (wrong = backward!). Surprise cards switch places and scores. First to the manger wins!",count:()=>FS_DATA.easy.length+FS_DATA.medium.length+FS_DATA.hard.length+" questions"},
   {id:"starquest",ic:"&#11088;",tt:"Star Quest: Road to Bethlehem",tc:"#fde047",td:"CHRISTMAS! Draw, act, match & answer from Isaiah and the Gospels. Win tiles to light stars and solve the Grand Puzzle. Spend your Gold, Frankincense & Myrrh wisely!",count:()=>SQ.tileCount()},
   {id:"quiz",ic:"&#127919;",tt:"Quiz Showdown",tc:"#ffc233",td:"Teams take turns: +1,000 for a right answer, \u2212500 for a wrong one or when time runs out.",count:()=>state.questions.length+" questions"},
   {id:"whoami",ic:"&#128373;&#65039;",tt:"Who Am I?",tc:"#34d399",td:"Five clues, worth more the earlier you guess. Perfect for latecomers.",count:()=>state.whoami.length+" sets"},
@@ -3856,11 +3884,20 @@ const SQ=(()=>{
 })();
 
 /* ==================== FOLLOW THE STAR (Christmas camel race) ====================
-   One rule: pick a gift, answer the question, move your camel. First team to Bethlehem wins.
-   Gold = easy question, move 1. Frankincense = medium, move 2. Myrrh = hard, move 3.
-   Miss it, and the next team can steal it for 1 step. Every step is worth 1,000 points; reaching Bethlehem is +5,000.
-   Special spaces: star (move ahead 1), Herod (go back 2), angels (every team moves ahead 1).
-   TO EDIT QUESTIONS: in each item the FIRST choice is the right answer (the game shuffles them). All Scripture is ESV. */
+   Draw a card from the Easy, Medium, or Hard deck. Most cards say "Move ___" with a random number:
+     Easy 1-5 (low risk), Medium 3-8 (some risk), Hard 5-10 (BIG risk, BIG reward).
+   Answer right: move forward that many (+5,000 per step). Miss: move BACKWARD that many,
+   then the next team can steal it and move forward 2.
+   Surprise cards: Lose your turn, Switch places, Switch scores, Shooting star, Herod's trap, Angel choir.
+   The Hard deck has the most surprises (good AND bad). First camel to Bethlehem: +25,000.
+   Board spaces: star (+3), Herod (back 3), angels (every team +2).
+   TO EDIT QUESTIONS: in each item the FIRST choice is the right answer (the game shuffles them). All Scripture is ESV.
+   TO EDIT THE DECKS: change FS_DECKS below (how many of each card are in each 20-card deck). */
+const FS_DECKS={
+  easy:  {move:15,lose:2,swapPlace:1,swapScore:1,angels:1},
+  medium:{move:13,lose:2,swapPlace:2,swapScore:1,angels:1,star:1},
+  hard:  {move:11,lose:3,swapPlace:2,swapScore:2,star:1,trap:1}
+};
 const FS_DATA={
   easy:[
     {q:"In what town was Jesus born?",c:["Bethlehem","Nazareth","Rome"],ref:"Luke 2:4–7"},
@@ -3877,7 +3914,12 @@ const FS_DATA={
     {q:"What did the angel say first to the scared shepherds?",c:["“Fear not”","“Go home”","“Be quiet”"],ref:"Luke 2:10"},
     {q:"Who came from the east to worship Jesus?",c:["Wise men","Soldiers","Fishermen"],ref:"Matthew 2:1–2"},
     {q:"Jesus came to earth as a…",c:["Baby","Grown-up king","Angel"],ref:"Luke 2:12"},
-    {q:"The angel said Jesus is the Savior. What does a Savior do?",c:["Saves people","Builds houses","Catches fish"],ref:"Luke 2:11; Matthew 1:21"}
+    {q:"The angel said Jesus is the Savior. What does a Savior do?",c:["Saves people","Builds houses","Catches fish"],ref:"Luke 2:11; Matthew 1:21"},
+    {q:"Who sent the angel Gabriel to Mary?",c:["God","King Herod","Joseph"],ref:"Luke 1:26"},
+    {q:"Where were the shepherds when the angel came?",c:["Out in the field","In the temple","On a boat"],ref:"Luke 2:8"},
+    {q:"After the angels left, where did the shepherds go?",c:["To Bethlehem to see Jesus","Fishing","Back to bed"],ref:"Luke 2:15–16"},
+    {q:"The angel said Jesus would be called the Son of…",c:["God","Herod","Caesar"],ref:"Luke 1:35"},
+    {q:"What shone around the shepherds when the angel came?",c:["The glory of the Lord","A campfire","Lightning"],ref:"Luke 2:9"}
   ],
   medium:[
     {q:"Which angel told Mary she would have a son?",c:["Gabriel","Michael","Samuel"],ref:"Luke 1:26–31"},
@@ -3894,7 +3936,12 @@ const FS_DATA={
     {q:"Which prophet wrote, “For to us a child is born”?",c:["Isaiah","Jonah","Daniel"],ref:"Isaiah 9:6"},
     {q:"Where did Joseph take Mary and Jesus to escape from Herod?",c:["Egypt","Rome","Babylon"],ref:"Matthew 2:13–14"},
     {q:"What sign did the angel give the shepherds?",c:["A baby wrapped in cloths, lying in a manger","A burning bush","A rainbow in the sky"],ref:"Luke 2:12"},
-    {q:"Bethlehem is called the city of which king?",c:["David","Solomon","Herod"],ref:"Luke 2:4, 11"}
+    {q:"Bethlehem is called the city of which king?",c:["David","Solomon","Herod"],ref:"Luke 2:4, 11"},
+    {q:"Which relative of Mary was also going to have a baby?",c:["Elizabeth","Martha","Ruth"],ref:"Luke 1:36"},
+    {q:"How did the shepherds feel when the angel first appeared?",c:["They were filled with great fear","They laughed","They fell asleep"],ref:"Luke 2:9"},
+    {q:"How did the shepherds go to Bethlehem?",c:["With haste (in a hurry)","Very slowly","By boat"],ref:"Luke 2:16"},
+    {q:"Which city did the wise men visit first, asking where the king was born?",c:["Jerusalem","Nazareth","Egypt"],ref:"Matthew 2:1–2"},
+    {q:"What did the wise men open before they gave their gifts?",c:["Their treasures","Their tents","Their scrolls"],ref:"Matthew 2:11"}
   ],
   hard:[
     {q:"Which Roman ruler ordered that all the world should be registered?",c:["Caesar Augustus","Nero","Pontius Pilate","Julius Caesar"],ref:"Luke 2:1"},
@@ -3911,52 +3958,81 @@ const FS_DATA={
     {q:"Isaiah 11:1 says a shoot will come from the stump of ______.",c:["Jesse","Abraham","Moses","Saul"],ref:"Isaiah 11:1"},
     {q:"Gabriel told Mary, “For nothing will be ______ with God.”",c:["impossible","hidden","forgotten","too hard"],ref:"Luke 1:37"},
     {q:"Which Gospel tells about the shepherds and the angels?",c:["Luke","Matthew","Mark","John"],ref:"Luke 2:8–20"},
-    {q:"How did the wise men know not to go back to Herod?",c:["They were warned in a dream","The star turned around","Joseph told them","Herod's guards were asleep"],ref:"Matthew 2:12"}
+    {q:"How did the wise men know not to go back to Herod?",c:["They were warned in a dream","The star turned around","Joseph told them","Herod's guards were asleep"],ref:"Matthew 2:12"},
+    {q:"Who was governor of Syria during the first registration?",c:["Quirinius","Pilate","Felix","Herod"],ref:"Luke 2:2"},
+    {q:"At the end of how many days was the baby named Jesus?",c:["Eight","Three","Forty","Twelve"],ref:"Luke 2:21"},
+    {q:"Elizabeth was one of the daughters of which priest?",c:["Aaron","Moses","David","Levi"],ref:"Luke 1:5"},
+    {q:"The prophetess Anna was from which tribe of Israel?",c:["Asher","Judah","Levi","Benjamin"],ref:"Luke 2:36"},
+    {q:"The chief priests told Herod the Christ would be born where?",c:["Bethlehem of Judea","Nazareth of Galilee","Jerusalem","Egypt"],ref:"Matthew 2:4–5"}
   ]
 };
 
 const FS=(()=>{
-  const KEY="fs.game.v1",HUDDLE=15,STEP_PTS=1000,WIN_PTS=5000;
-  const GIFTS=[
-    {k:"easy",  ic:"&#129689;",name:"Gold",        lvl:"Easy",  steps:1,c:"#fbbf24"},
-    {k:"medium",ic:"&#127807;",name:"Frankincense",lvl:"Medium",steps:2,c:"#4ade80"},
-    {k:"hard",  ic:"&#127994;",name:"Myrrh",       lvl:"Hard",  steps:3,c:"#c084fc"}];
+  const KEY="fs.game.v2",HUDDLE=15,STEP_PTS=5000,WIN_PTS=25000,STEAL_STEPS=2;
+  const DECKS=[
+    {k:"easy",  name:"Easy",  lo:1,hi:5, c:"#4ade80",risk:"&#128994; Low risk",      meter:1},
+    {k:"medium",name:"Medium",lo:3,hi:8, c:"#fbbf24",risk:"&#128993; Some risk",     meter:2},
+    {k:"hard",  name:"Hard",  lo:5,hi:10,c:"#f87171",risk:"&#128308; BIG risk &middot; BIG reward",meter:3}];
+  const CARD={
+    lose:     {ic:"&#128564;",title:"Lose your turn!",text:"Your camel is taking a nap. Zzz…"},
+    swapPlace:{ic:"&#128260;",title:"Switch places!",text:"Pick a team. Your camels trade spots on the board. You MUST switch, even if it hurts!"},
+    swapScore:{ic:"&#128177;",title:"Switch scores!",text:"Pick a team. You trade scores with them. You MUST switch, even if it hurts!"},
+    star:     {ic:"&#127776;",title:"Shooting star!",text:"“The star… went before them.” (Matthew 2:9) Free ride, no question!"},
+    trap:     {ic:"&#128081;",title:"Herod's trap!",text:"King Herod is after you! Run back. No question."},
+    angels:   {ic:"&#128519;",title:"Angel choir!",text:"“Good news of great joy that will be for all the people.” (Luke 2:10) EVERY team moves ahead 2!"}};
   const SPECIAL={
-    star: {ic:"&#11088;", c:"#fde047",title:"Shooting star!",  text:"“The star that they had seen when it rose went before them.”",ref:"Matthew 2:9",act:"Zoom ahead 1 space!"},
-    herod:{ic:"&#128081;",c:"#ef4444",title:"King Herod!",     text:"Herod wants to find the child, and he is up to no good!",plain:1,ref:"Matthew 2:7–8, 13",act:"Run! Go back 2 spaces."},
-    angel:{ic:"&#128519;",c:"#93c5fd",title:"Angels!",         text:"“Glory to God in the highest, and on earth peace among those with whom he is pleased!”",ref:"Luke 2:13–14",act:"Good news for everyone! EVERY team moves ahead 1."}};
+    star: {ic:"&#11088;", c:"#fde047",title:"Shooting star space!",text:"“The star that they had seen when it rose went before them.”",ref:"Matthew 2:9",act:"Zoom ahead 3 spaces!"},
+    herod:{ic:"&#128081;",c:"#ef4444",title:"King Herod's space!",text:"Herod wants to find the child, and he is up to no good!",plain:1,ref:"Matthew 2:7–8, 13",act:"Run! Go back 3 spaces."},
+    angel:{ic:"&#128519;",c:"#93c5fd",title:"Angel space!",text:"“Glory to God in the highest, and on earth peace among those with whom he is pleased!”",ref:"Luke 2:13–14",act:"Good news for everyone! EVERY team moves ahead 2."}};
   let G=null,Q=null,T=null,busy=false,M=null;
-  const L={len:15,first:-1};
+  const L={len:30,first:-1};
   const nT=()=>state.teams.length;
   const team=i=>state.teams[i]||{name:"?",color:"#888",score:0};
   const tc=i=>`--tc:${team(i).color}`;
-  const fin=()=>G.len+1;   // the Bethlehem space
+  const fin=()=>G.len+1;
+  const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+  const deckOf=k=>DECKS.find(d=>d.k===k);
 
   function persist(){try{localStorage.setItem(KEY,JSON.stringify(G));}catch(e){}}
-  function loadGame(){try{G=JSON.parse(localStorage.getItem(KEY));}catch(e){G=null;}if(G&&G.v!==1)G=null;}
+  function loadGame(){try{G=JSON.parse(localStorage.getItem(KEY));}catch(e){G=null;}if(G&&G.v!==2)G=null;}
   function pos(i){while(G.pos.length<nT())G.pos.push(0);return G.pos[i];}
-  function specials(len){const s={},put=(f,k)=>{let p=Math.max(2,Math.min(len-1,Math.round(f*len)));while(s[p])p++;s[p]=k;};
-    put(.2,"star");put(.4,"herod");put(.6,"star");put(.73,"angel");put(.87,"herod");return s;}
+  function specials(len){const s={},pat=["star","herod","angel","star","herod","star","herod","angel"],n=Math.floor(len/6);
+    for(let k=1;k<=n;k++){let p=Math.round(len*k/(n+1));while(s[p]&&p<len)p++;s[p]=pat[(k-1)%pat.length];}return s;}
+  function cardDeck(k){const d=[];Object.entries(FS_DECKS[k]).forEach(([t,n])=>{for(let i=0;i<n;i++)d.push(t);});return shuffled(d);}
   function newGame(){
-    const deck=k=>shuffled(FS_DATA[k].map((_,i)=>i));
-    G={v:1,active:true,len:L.len,pos:state.teams.map(()=>0),turn:L.first>=0&&L.first<nT()?L.first:Math.floor(Math.random()*nT()),
-       decks:{easy:deck("easy"),medium:deck("medium"),hard:deck("hard")},sp:specials(L.len),winner:null};
+    const qd=k=>shuffled(FS_DATA[k].map((_,i)=>i));
+    G={v:2,active:true,len:L.len,pos:state.teams.map(()=>0),turn:L.first>=0&&L.first<nT()?L.first:Math.floor(Math.random()*nT()),
+       qd:{easy:qd("easy"),medium:qd("medium"),hard:qd("hard")},cd:{easy:cardDeck("easy"),medium:cardDeck("medium"),hard:cardDeck("hard")},
+       sp:specials(L.len),winner:null};
     persist();
   }
-  function draw(k){if(!G.decks[k].length)G.decks[k]=shuffled(FS_DATA[k].map((_,i)=>i));const i=G.decks[k].shift();persist();return FS_DATA[k][i];}
+  function drawQ(k){if(!G.qd[k].length)G.qd[k]=shuffled(FS_DATA[k].map((_,i)=>i));return FS_DATA[k][G.qd[k].shift()];}
+  function drawCard(k){if(!G.cd[k].length)G.cd[k]=cardDeck(k);const t=G.cd[k].shift(),d=deckOf(k);
+    return {t,n:t==="move"||t==="star"?rnd(d.lo,d.hi):t==="trap"?rnd(3,6):t==="angels"?2:0};}
 
-  /* ---------- the journey map ---------- */
-  function xy(p){const t=p>=fin()?1:p/(fin()+.7);return{x:6+t*86,y:57-23*Math.sin(t*Math.PI*2)};}
+  /* ---------- the journey map: three rows that snake back and forth ---------- */
+  const ROWS=3;
+  function perRow(){return Math.ceil(G.len/ROWS);}
+  function xy(p){
+    if(p<=0)return{x:4.5,y:18};
+    if(p>=fin())return{x:95.5,y:82};
+    const pr=perRow(),r=Math.floor((p-1)/pr),i=(p-1)%pr,t=pr>1?i/(pr-1):0;
+    return{x:r%2?88-76*t:12+76*t,y:18+32*r};
+  }
+  function fitSize(){const m=$("fsMap");if(!m||!G)return;const r=m.getBoundingClientRect();if(!r.width)return;
+    const sp=r.width*.76/(perRow()-1),gap=r.height*.32;
+    m.style.setProperty("--sz",Math.max(22,Math.min(66,sp*.84,gap*.42))+"px");}
+  addEventListener("resize",()=>{if(screen==="followstar")fitSize();});
   function renderMap(){
     const m=$("fsMap"),n=fin();let pts=[],h="";
     for(let p=0;p<=n;p++){const {x,y}=xy(p);pts.push(x.toFixed(2)+","+y.toFixed(2));
-      if(p===0)h+=`<div class="fsspace end" style="left:${x}%;top:${y}%">&#9978;</div><div class="fslabel" style="left:${x}%;top:calc(${y}% + var(--sz)*.85)">The East</div>`;
-      else if(p===n)h+=`<div class="fsspace end" style="left:${x}%;top:${y}%">&#128726;</div><div class="fslabel" style="left:${x}%;top:calc(${y}% + var(--sz)*.95)">Bethlehem</div>
-        <div class="fsbigstar" style="left:${x}%;top:calc(${y}% - var(--sz)*2.5)">&#11088;</div>`;
+      if(p===0)h+=`<div class="fsspace end" style="left:${x}%;top:${y}%">&#9978;</div><div class="fslabel" style="left:${x}%;top:calc(${y}% + var(--sz)*.95)">The East</div>`;
+      else if(p===n)h+=`<div class="fsspace end" style="left:${x}%;top:${y}%">&#128726;</div><div class="fslabel" style="left:${x}%;top:calc(${y}% + var(--sz)*.85);transform:translate(-82%,0)">Bethlehem</div>
+        <div class="fsbigstar" style="left:${x}%;top:calc(${y}% - var(--sz)*2.1);font-size:calc(var(--sz)*1.2)">&#11088;</div>`;
       else{const s=G.sp[p];h+=s?`<div class="fsspace sp" style="left:${x}%;top:${y}%;--spc:${SPECIAL[s].c}">${SPECIAL[s].ic}</div>`:`<div class="fsspace" style="left:${x}%;top:${y}%">${p}</div>`;}}
-    m.innerHTML=`<svg class="fspath" viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="${pts.join(" ")}" fill="none" stroke="#f8e7c4" stroke-opacity=".55" stroke-width="6" stroke-dasharray="2 10" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`
+    m.innerHTML=`<svg class="fspath" viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="${pts.join(" ")}" fill="none" stroke="#f8e7c4" stroke-opacity=".5" stroke-width="5" stroke-dasharray="2 9" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>`
       +h+state.teams.map((t,i)=>`<div class="fscamel" id="fsCamel${i}" style="${tc(i)}"><span>&#128042;</span></div>`).join("");
-    placeCamels();
+    fitSize();placeCamels();
   }
   function placeCamels(){
     const groups={};state.teams.forEach((_,i)=>{const p=pos(i);(groups[p]=groups[p]||[]).push(i);});
@@ -3974,20 +4050,22 @@ const FS=(()=>{
     if(G.turn>=nT())G.turn=0;
     renderMap();renderBar();
   }
+  const meter=n=>[1,2,3].map(k=>`<i class="${k<=n?"on":""}"></i>`).join("");
   function renderBar(){
     const t=team(G.turn),lock=busy||!!M;
     $("fsBar").innerHTML=`<div class="fsturn" style="${tc(G.turn)}"><div class="lbl">Who's up?</div>
         <div class="row"><button class="fsarrow" data-a="turn" data-v="-1" aria-label="Previous team">&#9664;</button><div class="nm">${esc(t.name)}</div><button class="fsarrow" data-a="turn" data-v="1" aria-label="Next team">&#9654;</button></div>
-        <div class="lbl" style="letter-spacing:.5px">Pick a gift!</div></div>
-      <div class="fsgifts">${GIFTS.map(g=>`<button class="fsgift" style="--gc:${g.c}" data-a="gift" data-v="${g.k}"${lock?" disabled":""}>
-        <span class="ic">${g.ic}</span><span><div class="t">${g.name}</div><div class="s">${g.lvl} &middot; move ${g.steps}</div></span></button>`).join("")}</div>
+        <div class="lbl" style="letter-spacing:.5px">Draw a card!</div></div>
+      <div class="fsgifts">${DECKS.map(d=>`<button class="fsdeck" style="--gc:${d.c}" data-a="deck" data-v="${d.k}"${lock?" disabled":""}>
+        <span class="fscardback">&#127183;</span><span><div class="t">${d.name}</div><div class="s">Move ${d.lo}&ndash;${d.hi}</div><div class="fsmeter">${meter(d.meter)}</div></span></button>`).join("")}</div>
       <div class="fsmenu"><button class="navbtn" data-a="howto">&#128214; Rules</button><button class="navbtn" data-a="newq">&#8634; New race</button></div>`;
   }
   function stepsHTML(){return `<div class="fssteps">
-      <div class="fsstep"><span class="ic">&#127873;</span>Pick a gift:<br>&#129689; <b>Gold</b> = easy, move 1<br>&#127807; <b>Frankincense</b> = medium, move 2<br>&#127994; <b>Myrrh</b> = hard, move 3</div>
+      <div class="fsstep"><span class="ic">&#127183;</span><b>Draw a card!</b><br>&#128994; <b>Easy</b>: move 1&ndash;5<br>&#128993; <b>Medium</b>: move 3&ndash;8<br>&#128308; <b>Hard</b>: move 5&ndash;10</div>
       <div class="fsstep"><span class="ic">&#129309;</span><b>Huddle up!</b><br>Then your captain taps the answer.<br>New captain every turn!</div>
-      <div class="fsstep"><span class="ic">&#128042;</span><b>Right?</b> Move your camel!<br><b>Wrong?</b> The next team can steal it and move 1.</div></div>
-      <div class="fstag">First camel to Bethlehem wins! <b style="color:#fde047">Look ahead:</b> pick the gift that lands you on a &#11088; and dodges &#128081; Herod!</div>`;}
+      <div class="fsstep"><span class="ic">&#128042;</span><b>Right?</b> Move FORWARD!<br><b>Wrong?</b> Move BACKWARD!<br>Then the next team can steal it.</div></div>
+      <div class="fstag">&#9888;&#65039; Harder decks: bigger moves, harder questions, MORE surprise cards. High risk, high reward!</div>
+      <div class="fstag" style="font-size:clamp(14px,min(1.6vw,2.4vh),20px);color:#c7d2fe">Surprise cards: &#128564; lose your turn &middot; &#128260; switch places &middot; &#128177; switch scores &middot; &#127776; free ride &middot; &#128081; Herod's trap &middot; &#128519; angel choir</div>`;}
   function renderLobby(){
     const ok=nT()>=2;
     $("fsLobby").innerHTML=`<div class="fslobbybox"><div class="fslobbystar">&#11088;</div><div class="fstitle">Follow the Star</div>
@@ -3995,13 +4073,13 @@ const FS=(()=>{
       ${ok?"":`<div class="sqwarn">Add at least 2 teams first (tap &#9881; Setup).</div>`}
       <div class="fsopts">
         <div class="fsopt"><div class="lbl">Race length</div><div class="pills">
-          <button class="pill${L.len===11?" on":""}" data-a="len" data-v="11">Short &middot; ~15 min</button>
-          <button class="pill${L.len===15?" on":""}" data-a="len" data-v="15">Regular &middot; ~25 min</button>
-          <button class="pill${L.len===20?" on":""}" data-a="len" data-v="20">Long &middot; ~35 min</button></div></div>
+          <button class="pill${L.len===24?" on":""}" data-a="len" data-v="24">Short &middot; ~20 min</button>
+          <button class="pill${L.len===30?" on":""}" data-a="len" data-v="30">Regular &middot; ~25 min</button>
+          <button class="pill${L.len===42?" on":""}" data-a="len" data-v="42">Long &middot; ~35 min</button></div></div>
         <div class="fsopt"><div class="lbl">Who goes first?</div><div class="pills">
           <button class="pill${L.first<0?" on":""}" data-a="first" data-v="-1">&#127922; Random</button>
           ${state.teams.map((t,i)=>`<button class="pill${L.first===i?" on":""}" data-a="first" data-v="${i}">${esc(t.name)}</button>`).join("")}</div></div></div>
-      <button class="btn gold" data-a="start" style="font-size:clamp(20px,2.4vw,32px);padding:16px 36px"${ok?"":" disabled"}>&#128042; Start the race!</button></div>`;
+      <button class="btn gold" data-a="start" style="font-size:clamp(20px,2.4vw,32px);padding:14px 36px"${ok?"":" disabled"}>&#128042; Start the race!</button></div>`;
   }
 
   /* ---------- overlay ---------- */
@@ -4012,63 +4090,89 @@ const FS=(()=>{
   function startT(){stopT();Q.left=HUDDLE;tickUI();T=setInterval(()=>{if(!Q){stopT();return;}Q.left--;if(Q.left<=5&&Q.left>0)sTick();if(Q.left<=0){stopT();sBuzzer();}tickUI();},1000);}
   function stopT(){if(T){clearInterval(T);T=null;}}
   function tickUI(){const el=$("fsTime");if(!el||!Q)return;el.textContent=T?Q.left:Q.left<=0&&Q.phase==="ask"?"Time!":"";el.classList.toggle("low",Q.left<=5);}
+  const head=(ic,title,who,c)=>`<span class="ic">${ic}</span><span class="nm">${title}</span>${who!=null?`<span class="tm" style="${tc(who)}">${esc(team(who).name)}</span>`:""}<span class="fstime num" id="fsTime"></span>`;
 
-  function ask(k){
-    if(busy||M||!G.active)return;const g=GIFTS.find(x=>x.k===k),it=draw(k),order=shuffled(it.c.map((_,i)=>i));
-    Q={g,it,order,team:G.turn,phase:"ask",bad:[],stealer:-1,mover:-1,steps:0,left:HUDDLE};
-    AC();sBlip();openOv("q");showQ();startT();
+  /* draw a card */
+  function draw(k){
+    if(busy||M||!G.active)return;const d=deckOf(k),card=drawCard(k);persist();
+    Q={d,card,team:G.turn,phase:"card",bad:[],stealer:-1,left:HUDDLE};
+    AC();tone(330,.08,"square",.15);tone(660,.1,"square",.15,.1);openOv("q");showCard();
   }
+  function cardFace(inner,flip){return `<div class="fscard${flip?" flip":""}" style="--gc:${Q.d.c}"><div class="fscardtag">${Q.d.name} card</div>${inner}</div>`;}
+  function showCard(){
+    const {d,card}=Q,t=Q.team,n=card.n,ttl=`${d.name} deck`;
+    if(card.t==="move"){
+      paint({c:d.c,head:head("&#127183;",ttl,t),
+        body:cardFace(`<div class="fsmovebig">Move ${n}</div>`,1)+
+          `<div class="fsstakes"><div class="up">&#9989; Right: FORWARD ${n} &nbsp;+${fmt(n*STEP_PTS)}</div><div class="dn">&#10060; Wrong: BACK ${n}</div></div>`,
+        foot:`<button class="btn gold big" data-a="ask">Show the question &#9654;</button>`});return;}
+    const C=CARD[card.t];let extra="",foot="";
+    if(card.t==="lose"){foot=`<button class="btn gold big" data-a="next">OK &#128564;</button>`;sBuzzer();}
+    if(card.t==="swapPlace"||card.t==="swapScore"){
+      extra=`<div class="awardbar">${state.teams.map((x,i)=>i===t?"":`<button class="awardbtn" style="${tc(i)}" data-a="${card.t}" data-v="${i}">${esc(x.name)}${card.t==="swapPlace"?` &middot; space ${pos(i)}`:` &middot; ${fmt(x.score)}`}</button>`).join("")}</div>`;
+      sStar();}
+    if(card.t==="star"){extra=`<div class="fsmovebig" style="font-size:clamp(34px,5vw,70px)">Move ${n}! +${fmt(n*STEP_PTS)}</div>`;foot=`<button class="btn gold big" data-a="ride">&#128042; Ride!</button>`;sStar();}
+    if(card.t==="trap"){extra=`<div class="fsmovebig" style="font-size:clamp(34px,5vw,70px);color:#f87171">Back ${n}!</div>`;foot=`<button class="btn sqred big" data-a="trap">&#128561; Run back</button>`;sBuzzer();}
+    if(card.t==="angels"){foot=`<button class="btn gold big" data-a="angels">&#127926; Hallelujah!</button>`;sStar();}
+    paint({c:d.c,head:head("&#127183;",ttl,t),body:cardFace(`<div class="fsbig">${C.ic}</div><div class="fscardtitle">${C.title}</div><div class="fscardtext">${esc(C.text)}</div>`,1)+extra,foot});
+  }
+  function ask(){const it=drawQ(Q.d.k);Q.it=it;Q.order=shuffled(it.c.map((_,i)=>i));Q.phase="ask";persist();sBlip();showQ();startT();}
   function showQ(){
-    const {g,it,order}=Q,ph=Q.phase,who=ph==="steal"?Q.stealer:ph==="right"?Q.mover:Q.team,done=ph==="right"||ph==="miss";
-    const head=`<span class="ic">${g.ic}</span><span class="nm">${g.name} &middot; ${g.lvl}</span><span class="tm" style="${tc(who)}">${esc(team(who).name)}</span><span class="fstime num" id="fsTime"></span>`;
+    const {d,it,order,card}=Q,ph=Q.phase,n=card.n,stolen=ph==="stolen",done=ph==="right"||ph==="miss"||stolen;
+    const who=ph==="steal"||stolen?Q.stealer:Q.team;
     const ch=`<div class="fschoices" style="--n:${order.length}">${order.map((ci,k)=>{const good=ci===0,cls=Q.bad.includes(ci)?" bad":done&&good?" good":"";
       return `<button class="fsch${cls}" data-a="pick" data-v="${ci}"${done||Q.bad.includes(ci)?" disabled":""}><i>${"ABCD"[k]}</i>${esc(it.c[ci])}</button>`;}).join("")}</div>`;
+    const tn=i=>`<span style="color:${team(i).color}">${esc(team(i).name)}</span>`;
     let msg="",foot="";
-    if(ph==="ask")msg=`<div class="fsmsg">Huddle up! Captain, tap your answer. <span style="color:${g.c}">(${g.steps===1?"1 step":g.steps+" steps"})</span></div>`;
-    if(ph==="steal")msg=`<div class="fsmsg steal">&#10060; Not quite! <span style="color:${team(Q.stealer).color}">${esc(team(Q.stealer).name)}</span>, STEAL it for 1 step!</div>`;
-    if(ph==="right"){msg=`<div class="fsmsg good">&#10004; Yes! <span style="color:${team(Q.mover).color}">${esc(team(Q.mover).name)}</span> moves ${Q.steps}! &nbsp;+${fmt(Q.steps*STEP_PTS)}</div><div class="fsref">Read it: ${esc(it.ref)}</div>`;
-      foot=`<button class="btn gold big" data-a="move">&#128042; Move ${Q.steps}!</button>`;}
-    if(ph==="miss"){msg=`<div class="fsmsg">The answer is <span style="color:var(--green)">${esc(it.c[0])}</span>.</div><div class="fsref">Read it: ${esc(it.ref)}</div>`;
-      foot=`<button class="btn gold big" data-a="next">Next team &#9654;</button>`;}
-    paint({c:g.c,head,body:`<div class="fsq">${esc(it.q)}</div>${ch}${msg}`,foot});
+    if(ph==="ask")msg=`<div class="fsmsg">Huddle up! Captain, tap your answer. <span class="fsup">&#9650;${n}</span> <span class="fsdn">&#9660;${n}</span></div>`;
+    if(ph==="steal")msg=`<div class="fsmsg steal">&#10060; Wrong! ${tn(Q.team)} goes BACK ${n}.<br>${tn(Q.stealer)}: STEAL it to move ahead ${STEAL_STEPS}!</div>`;
+    if(ph==="right"){msg=`<div class="fsmsg good">&#10004; Yes! ${tn(Q.team)} moves FORWARD ${n}! &nbsp;+${fmt(n*STEP_PTS)}</div><div class="fsref">Read it: ${esc(it.ref)}</div>`;
+      foot=`<button class="btn gold big" data-a="fwd">&#128042; Forward ${n}!</button>`;}
+    if(stolen){msg=`<div class="fsmsg good">&#10004; ${tn(Q.stealer)} stole it! Forward ${STEAL_STEPS}, +${fmt(STEAL_STEPS*STEP_PTS)}.<br><span style="color:#f87171">${tn(Q.team)} goes back ${n}.</span></div><div class="fsref">Read it: ${esc(it.ref)}</div>`;
+      foot=`<button class="btn gold big" data-a="back">Move the camels &#9654;</button>`;}
+    if(ph==="miss"){msg=`<div class="fsmsg">The answer is <span style="color:var(--green)">${esc(it.c[0])}</span>. ${tn(Q.team)} goes BACK ${n}.</div><div class="fsref">Read it: ${esc(it.ref)}</div>`;
+      foot=`<button class="btn sqred big" data-a="back">&#128557; Back ${n}</button>`;}
+    paint({c:d.c,head:head("&#127183;",`${d.name} &middot; Move ${n}`,who),body:`<div class="fsq">${esc(it.q)}</div>${ch}${msg}`,foot});
   }
   function pick(ci){
     if(!Q||(Q.phase!=="ask"&&Q.phase!=="steal")||Q.bad.includes(ci))return;
-    if(ci===0){stopT();const stealing=Q.phase==="steal";Q.mover=stealing?Q.stealer:Q.team;Q.steps=stealing?1:Q.g.steps;Q.phase="right";
-      award(Q.mover,Q.steps*STEP_PTS);sCorrect();burstConfetti();showQ();return;}
-    Q.bad.push(ci);sBuzzer();
-    if(Q.phase==="ask"&&nT()>1){stopT();Q.phase="steal";Q.stealer=(Q.team+1)%nT();showQ();return;}
-    stopT();Q.phase="miss";showQ();
+    if(ci===0){stopT();
+      if(Q.phase==="steal"){Q.phase="stolen";award(Q.stealer,STEAL_STEPS*STEP_PTS);}
+      else{Q.phase="right";award(Q.team,Q.card.n*STEP_PTS);}
+      sCorrect();burstConfetti();showQ();return;}
+    Q.bad.push(ci);sBuzzer();stopT();
+    if(Q.phase==="ask"&&nT()>1){Q.phase="steal";Q.stealer=(Q.team+1)%nT();$("app").classList.add("shake");setTimeout(()=>$("app").classList.remove("shake"),500);}
+    else Q.phase="miss";
+    showQ();
   }
 
   /* ---------- moving ---------- */
   function walk(ids,n,dir,cb){
-    busy=true;renderBar();let k=0;
+    busy=true;renderBar();let k=0;const pace=n>6?260:340;
     const step=()=>{if(k>=n){cb&&cb();return;}k++;
       ids.forEach(i=>{const cap=dir>0&&ids.length>1?G.len:fin();G.pos[i]=Math.max(0,Math.min(cap,pos(i)+dir));});
       placeCamels();ids.forEach(i=>{const el=$("fsCamel"+i);if(el){el.classList.remove("hop");void el.offsetWidth;el.classList.add("hop");}});
-      tone(dir>0?520+k*90:300-k*40,.12,"triangle",.2);persist();
-      if(dir>0&&ids.length===1&&pos(ids[0])>=fin()){setTimeout(()=>{cb&&cb();},380);return;}
-      setTimeout(step,380);};
+      tone(dir>0?440+k*45:330-k*18,.1,"triangle",.2);persist();
+      if(dir>0&&ids.length===1&&pos(ids[0])>=fin()){setTimeout(()=>cb&&cb(),pace);return;}
+      setTimeout(step,pace);};
     step();
   }
-  function moveNow(){const mover=Q.mover,steps=Q.steps,picker=Q.team;closeOv();Q={team:picker,mover};walk([mover],steps,1,()=>land(mover));}
   function land(i){
     if(pos(i)>=fin())return win(i);
-    const s=G.sp[pos(i)];
-    if(!s)return endTurn();
+    const s=G.sp[pos(i)];if(!s)return endTurn();
     const S=SPECIAL[s];busy=false;openOv("sp");
-    if(s==="star")sStar();else if(s==="herod")sBuzzer();else{sStar();sCorrect();}
-    paint({c:S.c,head:`<span class="ic">${S.ic}</span><span class="nm">${S.title}</span><span class="tm" style="${tc(i)}">${esc(team(i).name)}</span>`,
+    if(s==="herod")sBuzzer();else sStar();
+    paint({c:S.c,head:head(S.ic,S.title,i),
       body:`<div class="fsbig">${S.ic}</div><div class="${S.plain?"fsmsg":"fsverse"}">${esc(S.text)}</div><div class="fsref">${esc(S.ref)}</div><div class="fsmsg">${S.act}</div>`,
       foot:`<button class="btn gold big" data-a="special" data-v="${s}:${i}">OK! &#9654;</button>`});
   }
   function special(v){const [s,i]=v.split(":"),ti=+i;closeOv();
-    if(s==="star")walk([ti],1,1,()=>pos(ti)>=fin()?win(ti):endTurn());
-    else if(s==="herod")walk([ti],2,-1,endTurn);
-    else walk(state.teams.map((_,k)=>k),1,1,endTurn);}
+    if(s==="star")walk([ti],3,1,()=>pos(ti)>=fin()?win(ti):endTurn());
+    else if(s==="herod")walk([ti],3,-1,endTurn);
+    else walk(state.teams.map((_,k)=>k),2,1,endTurn);}
   function endTurn(){busy=false;G.turn=((Q?Q.team:G.turn)+1)%Math.max(1,nT());Q=null;persist();render();}
   function sStar(){[784,988,1175,1568].forEach((f,i)=>tone(f,.35,"sine",.2,i*.09));}
+  function flashResult(title,body){openOv("res");paint({c:Q.d.c,head:head("&#127183;",title,Q.team),body,foot:`<button class="btn gold big" data-a="next">Next team &#9654;</button>`});}
   function win(i){
     busy=false;Q=null;G.winner=i;award(i,WIN_PTS);persist();sCorrect();sStar();burstConfetti();setTimeout(burstConfetti,700);openOv("win");
     const order=state.teams.map((_,k)=>k).sort((a,b)=>pos(b)-pos(a)||team(b).score-team(a).score),medal=["&#129351;","&#129352;","&#129353;"];
@@ -4087,19 +4191,29 @@ const FS=(()=>{
       case "first":L.first=+v;sBlip();renderLobby();break;
       case "start":if(nT()<2)return;AC();newGame();sStar();render();break;
       case "turn":if(!busy&&!M){G.turn=(G.turn+(+v)+nT())%nT();persist();sBlip();placeCamels();renderBar();}break;
-      case "gift":ask(v);break;
+      case "deck":draw(v);break;
+      case "ask":ask();break;
       case "pick":pick(+v);break;
-      case "move":moveNow();break;
+      case "fwd":{const t=Q.team,n=Q.card.n;closeOv();walk([t],n,1,()=>land(t));break;}
+      case "back":{const t=Q.team,n=Q.card.n,s=Q.phase==="stolen"?Q.stealer:-1;closeOv();
+        walk([t],n,-1,()=>s>=0?walk([s],STEAL_STEPS,1,()=>pos(s)>=fin()?win(s):endTurn()):endTurn());break;}
+      case "ride":{const t=Q.team,n=Q.card.n;award(t,n*STEP_PTS);closeOv();walk([t],n,1,()=>land(t));break;}
+      case "trap":{const t=Q.team,n=Q.card.n;closeOv();walk([t],n,-1,endTurn);break;}
+      case "angels":closeOv();walk(state.teams.map((_,k)=>k),2,1,endTurn);break;
+      case "swapPlace":{const a2=Q.team,b2=+v,pa=pos(a2);G.pos[a2]=pos(b2);G.pos[b2]=pa;persist();sStar();placeCamels();
+        flashResult("Switch places!",`<div class="fsbig">&#128260;</div><div class="fsmsg"><span style="color:${team(a2).color}">${esc(team(a2).name)}</span> &#8644; <span style="color:${team(b2).color}">${esc(team(b2).name)}</span><br>Camels switched spots!</div>`);break;}
+      case "swapScore":{const a2=Q.team,b2=+v,sa=team(a2).score;state.teams[a2].score=team(b2).score;state.teams[b2].score=sa;save();renderScoreboard();pulseTeam(a2);pulseTeam(b2);sStar();
+        flashResult("Switch scores!",`<div class="fsbig">&#128177;</div><div class="fsmsg"><span style="color:${team(a2).color}">${esc(team(a2).name)}</span>: ${fmt(team(a2).score)}<br><span style="color:${team(b2).color}">${esc(team(b2).name)}</span>: ${fmt(team(b2).score)}</div>`);break;}
       case "next":closeOv();endTurn();break;
       case "special":special(v);break;
       case "howto":if(M)return;openOv("info");paint({head:`<span class="ic">&#128214;</span><span class="nm">How to Play</span>`,
-        body:stepsHTML()+`<div class="fsmsg" style="font-size:clamp(15px,1.8vw,22px)">&#11088; Star: zoom ahead 1 &nbsp;&middot;&nbsp; &#128081; Herod: go back 2 &nbsp;&middot;&nbsp; &#128519; Angels: every team moves ahead 1</div>`,
+        body:stepsHTML()+`<div class="fsmsg" style="font-size:clamp(15px,1.8vw,22px)">Board spaces: &#11088; zoom ahead 3 &nbsp;&middot;&nbsp; &#128081; Herod: back 3 &nbsp;&middot;&nbsp; &#128519; every team ahead 2<br>Every step forward from a right answer = 5,000 points. First to Bethlehem = +25,000!</div>`,
         foot:`<button class="btn gold big" data-a="close">Got it!</button>`});break;
       case "newq":if(M||(busy&&G.winner==null))return;openOv("info");paint({c:"#f87171",head:`<span class="ic">&#8634;</span><span class="nm">Start a new race?</span>`,
         body:`<div class="fsmsg">Every camel goes back to the start. Team scores stay the same.</div>`,
         foot:`<button class="btn" data-a="close">Keep racing</button><button class="btn gold" data-a="again">Yes, new race</button>`});break;
       case "close":closeOv();break;
-      case "wclose":closeOv();busy=true;renderBar();break;   // map stays frozen on the finish; use New race to play again
+      case "wclose":closeOv();busy=true;renderBar();break;
       case "again":closeOv();busy=false;G.active=false;persist();render();break;
     }
   }
@@ -4110,8 +4224,11 @@ const FS=(()=>{
   return{
     enter(){if(!G)loadGame();if(G&&G.active&&G.winner!=null)busy=true;render();},
     leave(){stopT();if(!M)return;
-      if(M==="q"&&Q&&Q.phase==="right")G.pos[Q.mover]=Math.min(G.len,pos(Q.mover)+Q.steps);   // points were given, so the camel still moves
-      if((M==="q"||M==="sp")&&G&&G.active&&G.winner==null)G.turn=((Q?Q.team:G.turn)+1)%Math.max(1,nT());
+      /* leaving mid-turn: finish the move that was already decided, then pass the turn */
+      if(M==="q"&&Q&&Q.phase==="right")G.pos[Q.team]=Math.min(G.len,pos(Q.team)+Q.card.n);
+      if(M==="q"&&Q&&(Q.phase==="miss"||Q.phase==="stolen"))G.pos[Q.team]=Math.max(0,pos(Q.team)-Q.card.n);
+      if(M==="q"&&Q&&Q.phase==="stolen")G.pos[Q.stealer]=Math.min(G.len,pos(Q.stealer)+STEAL_STEPS);
+      if((M==="q"||M==="sp"||M==="res")&&G&&G.active&&G.winner==null)G.turn=((Q?Q.team:G.turn)+1)%Math.max(1,nT());
       M=null;Q=null;$("fsOv").classList.remove("show");busy=!!(G&&G.winner!=null);persist();}
   };
 })();
