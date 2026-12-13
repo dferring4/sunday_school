@@ -3956,9 +3956,9 @@ const SQ=(()=>{
    TO EDIT QUESTIONS: in each item the FIRST choice is the right answer (the game shuffles them). All Scripture is ESV.
    TO EDIT THE DECKS: change FS_DECKS below (how many of each card are in each 20-card deck). */
 const FS_DECKS={
-  easy:  {move:8,puzzle:3,charades:3,taboo:3,scramble:3,verse:2,rapid:2,lose:1,swapPlace:1,swapScore:1,angels:2,caravan:1,gift:1,mixup:1,choice:1},
-  medium:{move:8,puzzle:3,charades:3,taboo:3,scramble:3,verse:2,rapid:2,lose:2,swapPlace:1,swapScore:1,angels:1,star:1,caravan:1,gift:1,mixup:1,choice:1},
-  hard:  {move:7,puzzle:3,charades:2,taboo:3,scramble:2,verse:2,rapid:2,lose:3,swapPlace:2,swapScore:2,star:1,trap:1,caravan:1,gift:1,mixup:1,choice:1}
+  easy:  {move:8,puzzle:3,charades:3,taboo:3,scramble:3,verse:2,rapid:2,lose:1,swapPlace:1,swapScore:1,angels:2,caravan:3,gift:1,mixup:1,choice:1},
+  medium:{move:8,puzzle:3,charades:3,taboo:3,scramble:3,verse:2,rapid:2,lose:2,swapPlace:1,swapScore:1,angels:1,star:1,caravan:3,gift:1,mixup:1,choice:1},
+  hard:  {move:7,puzzle:3,charades:2,taboo:3,scramble:2,verse:2,rapid:2,lose:3,swapPlace:2,swapScore:2,star:1,trap:1,caravan:3,gift:1,mixup:1,choice:1}
 };
 const FS_DATA={
   easy:[
@@ -4191,7 +4191,7 @@ const FS_ACT={
 };
 
 const FS=(()=>{
-  const DECK_VER=3,KEY="fs.game.v2",HUDDLE=10,ACT_SECS=15,STEP_PTS=5000,WIN_PTS=25000,DBL_CHANCE=.25,GIFT_N={easy:2,medium:3,hard:4},SHOW_FRAC={easy:.55,medium:.45,hard:.4},TABOO_SECS=30,CHARADES_SECS=30,CHOICE_N=10;
+  const DECK_VER=4,KEY="fs.game.v2",HUDDLE=10,ACT_SECS=15,STEP_PTS=5000,WIN_PTS=25000,DBL_CHANCE=.25,GIFT_N={easy:2,medium:3,hard:4},SHOW_FRAC={easy:.55,medium:.45,hard:.4},TABOO_SECS=30,CHARADES_SECS=30,CHOICE_N=10;
   const DECKS=[
     {k:"easy",  name:"Easy",  lo:1,hi:5, c:"#4ade80",risk:"&#128994; Low risk",      meter:1},
     {k:"medium",name:"Medium",lo:3,hi:8, c:"#fbbf24",risk:"&#128993; Some risk",     meter:2},
