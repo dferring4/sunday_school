@@ -4229,13 +4229,22 @@ const FS=(()=>{
 
   function persist(){try{localStorage.setItem(KEY,JSON.stringify(G));}catch(e){}}
   function loadGame(){try{G=JSON.parse(localStorage.getItem(KEY));}catch(e){G=null;}if(G&&G.v!==2)G=null;
+    if(G&&G.sp){const before=JSON.stringify(G.sp);ensureAngels(G.sp,G.len);if(JSON.stringify(G.sp)!==before)persist();}
     if(G&&G.dv!==DECK_VER){G.cd={easy:cardDeck("easy"),medium:cardDeck("medium"),hard:cardDeck("hard")};
-      if(Object.values(G.sp).filter(x=>x==="angel").length<2){const n=Math.floor(G.len/6);let x=Math.round(G.len*1.5/(n+1));while(G.sp[x]&&x<G.len)x++;G.sp[x]="angel";}   // saved boards get the 2nd angel space too
+      ensureAngels(G.sp,G.len);
       G.dv=DECK_VER;persist();}}   // decks changed: reshuffle with the new mix
   function pos(i){while(G.pos.length<nT())G.pos.push(0);return G.pos[i];}
+  /* every board gets enough angel spaces: Short 2, Regular and Long 3. New ones go in the middle of the biggest empty stretch. */
+  function angelTarget(len){return len<=24?2:3;}
+  function ensureAngels(sp,len){
+    const F=len<=24?[.3,.75]:[.25,.5,.8],cnt=()=>Object.values(sp).filter(x=>x==="angel").length;
+    const near=(p,d)=>Object.entries(sp).some(([k,v])=>v==="angel"&&Math.abs(+k-p)<=d);
+    const put=want=>{for(let d=0;d<len;d++)for(const q of[want-d,want+d])if(q>=2&&q<=len-1&&!sp[q]){sp[q]="angel";return;}};
+    for(const pass of[0,1])for(const f of F){if(cnt()>=angelTarget(len))return;const w=Math.round(len*f);if(pass===0&&near(w,3))continue;put(w);}
+  }
   function specials(len){const s={},pat=["star","herod","dice","angel","star","herod","dice","star"],n=Math.floor(len/6);
     for(let k=1;k<=n;k++){let p=Math.round(len*k/(n+1));while(s[p]&&p<len)p++;s[p]=pat[(k-1)%pat.length];}
-    let x=Math.round(len*1.5/(n+1));while(s[x]&&x<len)x++;s[x]="angel";   // a second angel space, early in the race (between the first two special spaces)
+    ensureAngels(s,len);
     return s;}
   function cardDeck(k){const d=[];Object.entries(FS_DECKS[k]).forEach(([t,n])=>{for(let i=0;i<n;i++)d.push(t);});return shuffled(d);}
   function newGame(){
