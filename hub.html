@@ -4161,7 +4161,7 @@ const FS_ACT={
 };
 
 const FS=(()=>{
-  const KEY="fs.game.v2",HUDDLE=10,ACT_SECS=15,STEP_PTS=5000,WIN_PTS=25000,DBL_CHANCE=.25,GIFT_N={easy:2,medium:3,hard:4},SHOW_FRAC={easy:.55,medium:.45,hard:.4},TABOO_SECS=30,CHOICE_N=10;
+  const KEY="fs.game.v2",HUDDLE=10,ACT_SECS=15,STEP_PTS=5000,WIN_PTS=25000,DBL_CHANCE=.25,GIFT_N={easy:2,medium:3,hard:4},SHOW_FRAC={easy:.55,medium:.45,hard:.4},TABOO_SECS=30,CHARADES_SECS=30,CHOICE_N=10;
   const DECKS=[
     {k:"easy",  name:"Easy",  lo:1,hi:5, c:"#4ade80",risk:"&#128994; Low risk",      meter:1},
     {k:"medium",name:"Medium",lo:3,hi:8, c:"#fbbf24",risk:"&#128993; Some risk",     meter:2},
@@ -4320,7 +4320,7 @@ const FS=(()=>{
       Q.item=drawAct(card.t,d.k);persist();
       paint({c:d.c,head:head("&#127183;",ttl,t),body:cardFace(`<div class="fsbig">${C.ic}</div><div class="fscardtitle">${C.title}</div><div class="fsmovebig" style="font-size:clamp(30px,4.5vw,60px)">Move ${n}</div><div class="fscardtext">${esc(C.text)}</div>`,1)+
           `<div class="fsstakes"><div class="up">&#9989; Right: FORWARD ${n} &nbsp;+${fmt(n*STEP_PTS)}</div><div class="dn">&#10060; Wrong or too slow: BACK ${n} &nbsp;&minus;${fmt(n*STEP_PTS)}</div></div>`,
-        foot:`<button class="btn gold big" data-a="astart">${card.t==="charades"||card.t==="taboo"?"&#128584; Guesser is turned around! Start":"&#9654; Start"} (${card.t==="taboo"?TABOO_SECS:ACT_SECS} sec)</button>`});
+        foot:`<button class="btn gold big" data-a="astart">${card.t==="charades"||card.t==="taboo"?"&#128584; Guesser is turned around! Start":"&#9654; Start"} (${card.t==="taboo"?TABOO_SECS:card.t==="charades"?CHARADES_SECS:ACT_SECS} sec)</button>`});
       sStar();return;}
     if(card.t==="mixup"){
       const others=state.teams.map((_,i)=>i).filter(i=>i!==t),pairs=[];
@@ -4378,7 +4378,7 @@ const FS=(()=>{
     if(t==="puzzle"){const L=[...new Set(it.t.replace(/[^A-Z]/g,""))],show=Math.round(L.length*SHOW_FRAC[k]);Q.shown=shuffled(L).slice(0,show).join("");}
     if(t==="scramble"){let x=it.w;for(let g=0;g<20&&x===it.w;g++)x=shuffled([...it.w]).join("");Q.scr=x;}
     Q.phase="act";Q.timeout=false;AC();sBlip();showAct();
-    startT(t==="taboo"?TABOO_SECS:ACT_SECS,"act",()=>{if(t==="charades"||t==="taboo")actResult(false,true);else{Q.phase="stopped";Q.timeout=true;sBuzzer();showAct();}});
+    startT(t==="taboo"?TABOO_SECS:t==="charades"?CHARADES_SECS:ACT_SECS,"act",()=>{if(t==="charades"||t==="taboo")actResult(false,true);else{Q.phase="stopped";Q.timeout=true;sBuzzer();showAct();}});
   }
   const tiles=(text,showAll,shown)=>`<div class="sqtiles" style="--lt:clamp(26px,min(3.8vw,6vh),62px)">${text.split(" ").map(w=>`<span class="sqword">${[...w].map(ch=>/[A-Z]/.test(ch)?
     `<span class="sqlt${showAll||shown.includes(ch)?" on":""}">${showAll||shown.includes(ch)?ch:""}</span>`:`<span class="sqpunc">${esc(ch)}</span>`).join("")}</span>`).join("")}</div>`;
