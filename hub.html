@@ -689,6 +689,8 @@
   }
   .fsans{font-weight:900;font-size:clamp(22px,3vw,44px);color:var(--green);text-align:center;background:rgba(52,211,153,.12);border-radius:16px;padding:10px 16px;line-height:1.2;text-wrap:balance;}
   .fsstop{font-size:clamp(22px,3vw,40px)!important;padding:18px 30px!important;max-width:520px!important;}
+  .fsno{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+  .fsno span{background:rgba(239,68,68,.15);border:3px solid #ef4444;color:#fecaca;border-radius:12px;padding:6px 16px;font-weight:900;font-size:clamp(20px,2.8vw,40px);text-decoration:line-through;text-decoration-thickness:3px;}
   /* ===== STAR QUEST: ROAD TO BETHLEHEM (Christmas) ===== */
   #starquest{flex:1;display:flex;flex-direction:column;min-height:0;position:relative;
     background-image:radial-gradient(#ffffff66 1px,transparent 1.6px),radial-gradient(#ffffff33 1px,transparent 1.6px),radial-gradient(1200px 520px at 50% 115%,#33286b 0%,transparent 70%);
@@ -3921,9 +3923,9 @@ const SQ=(()=>{
    TO EDIT QUESTIONS: in each item the FIRST choice is the right answer (the game shuffles them). All Scripture is ESV.
    TO EDIT THE DECKS: change FS_DECKS below (how many of each card are in each 20-card deck). */
 const FS_DECKS={
-  easy:  {move:9,puzzle:2,charades:2,scramble:2,verse:1,rapid:1,lose:1,swapPlace:1,swapScore:1,angels:1,caravan:1,gift:1},
-  medium:{move:8,puzzle:2,charades:2,scramble:1,verse:1,rapid:1,lose:2,swapPlace:1,swapScore:1,angels:1,star:1,caravan:1,gift:1},
-  hard:  {move:7,puzzle:2,charades:1,scramble:1,verse:1,rapid:1,lose:3,swapPlace:2,swapScore:2,star:1,trap:1,caravan:1,gift:1}
+  easy:  {move:9,puzzle:2,charades:2,taboo:2,scramble:2,verse:1,rapid:1,lose:1,swapPlace:1,swapScore:1,angels:1,caravan:1,gift:1,mixup:1,choice:1},
+  medium:{move:8,puzzle:2,charades:2,taboo:2,scramble:2,verse:1,rapid:1,lose:2,swapPlace:1,swapScore:1,angels:1,star:1,caravan:1,gift:1,mixup:1,choice:1},
+  hard:  {move:7,puzzle:2,charades:1,taboo:2,scramble:1,verse:1,rapid:1,lose:3,swapPlace:2,swapScore:2,star:1,trap:1,caravan:1,gift:1,mixup:1,choice:1}
 };
 const FS_DATA={
   easy:[
@@ -4032,68 +4034,131 @@ const FS_ACT={
     easy:[{t:"BORN IN BETHLEHEM",cat:"Where Jesus Was Born",ref:"Luke 2:4–7"},{t:"WISE MEN",cat:"Visitors",ref:"Matthew 2:1"},
           {t:"FEAR NOT",cat:"What the Angel Said",ref:"Luke 2:10"},{t:"BABY JESUS",cat:"Person",ref:"Luke 2:16"},
           {t:"GOOD NEWS",cat:"What the Angel Brought",ref:"Luke 2:10"},{t:"MARY AND JOSEPH",cat:"People",ref:"Luke 2:16"},
-          {t:"SHEPHERDS",cat:"People",ref:"Luke 2:8"},{t:"IN A MANGER",cat:"Where Jesus Slept",ref:"Luke 2:7"}],
+          {t:"SHEPHERDS",cat:"People",ref:"Luke 2:8"},{t:"IN A MANGER",cat:"Where Jesus Slept",ref:"Luke 2:7"},
+          {t:"THE STAR",cat:"What the Wise Men Followed",ref:"Matthew 2:9"},{t:"GLORY TO GOD",cat:"What the Angels Said",ref:"Luke 2:14"},
+          {t:"KING HEROD",cat:"Person",ref:"Matthew 2:1"},{t:"GOD WITH US",cat:"What Immanuel Means",ref:"Matthew 1:23"},
+          {t:"THE ANGEL GABRIEL",cat:"Person",ref:"Luke 1:26"},{t:"SON OF GOD",cat:"A Name for Jesus",ref:"Luke 1:35"}],
     medium:[{t:"GOOD NEWS OF GREAT JOY",cat:"What the Angel Said",ref:"Luke 2:10"},{t:"GLORY TO GOD IN THE HIGHEST",cat:"What the Angels Said",ref:"Luke 2:14"},
           {t:"WE SAW HIS STAR",cat:"What the Wise Men Said",ref:"Matthew 2:2"},{t:"GOLD, FRANKINCENSE, AND MYRRH",cat:"Gifts",ref:"Matthew 2:11"},
           {t:"FOR TO US A CHILD IS BORN",cat:"Isaiah's Promise",ref:"Isaiah 9:6"},{t:"NO PLACE FOR THEM IN THE INN",cat:"Why the Manger",ref:"Luke 2:7"},
-          {t:"PRINCE OF PEACE",cat:"A Name for Jesus",ref:"Isaiah 9:6"},{t:"KING OF THE JEWS",cat:"Who the Wise Men Looked For",ref:"Matthew 2:2"}],
+          {t:"PRINCE OF PEACE",cat:"A Name for Jesus",ref:"Isaiah 9:6"},{t:"KING OF THE JEWS",cat:"Who the Wise Men Looked For",ref:"Matthew 2:2"},
+          {t:"THE CITY OF DAVID",cat:"Place",ref:"Luke 2:11"},{t:"THE HEAVENLY HOST",cat:"Who Sang to the Shepherds",ref:"Luke 2:13"},
+          {t:"SON OF THE MOST HIGH",cat:"A Name for Jesus",ref:"Luke 1:32"},{t:"EVERLASTING FATHER",cat:"A Name for Jesus",ref:"Isaiah 9:6"},
+          {t:"A GREAT LIGHT",cat:"Isaiah's Promise",ref:"Isaiah 9:2"},{t:"HIS NAME IS JOHN",cat:"What Zechariah Wrote",ref:"Luke 1:63"}],
     hard:[{t:"A SAVIOR, WHO IS CHRIST THE LORD",cat:"Who Was Born",ref:"Luke 2:11"},{t:"THE WORD BECAME FLESH",cat:"John Tells Christmas",ref:"John 1:14"},
           {t:"NOTHING WILL BE IMPOSSIBLE WITH GOD",cat:"What Gabriel Said",ref:"Luke 1:37"},{t:"HE WILL SAVE HIS PEOPLE FROM THEIR SINS",cat:"Why His Name Is Jesus",ref:"Matthew 1:21"},
           {t:"WONDERFUL COUNSELOR, MIGHTY GOD",cat:"Names for Jesus",ref:"Isaiah 9:6"},{t:"WRAPPED IN SWADDLING CLOTHS",cat:"The Sign for the Shepherds",ref:"Luke 2:12"},
-          {t:"MARY TREASURED UP ALL THESE THINGS",cat:"What Mary Did",ref:"Luke 2:19"},{t:"THE PEOPLE WHO WALKED IN DARKNESS",cat:"Isaiah's Promise",ref:"Isaiah 9:2"}]
+          {t:"MARY TREASURED UP ALL THESE THINGS",cat:"What Mary Did",ref:"Luke 2:19"},{t:"THE PEOPLE WHO WALKED IN DARKNESS",cat:"Isaiah's Promise",ref:"Isaiah 9:2"},
+          {t:"THE GLORY OF THE LORD SHONE AROUND THEM",cat:"What the Shepherds Saw",ref:"Luke 2:9"},{t:"MY SOUL MAGNIFIES THE LORD",cat:"What Mary Sang",ref:"Luke 1:46"},
+          {t:"THEY FELL DOWN AND WORSHIPED HIM",cat:"What the Wise Men Did",ref:"Matthew 2:11"},{t:"THE DARKNESS HAS NOT OVERCOME IT",cat:"John Tells Christmas",ref:"John 1:5"},
+          {t:"OUT OF EGYPT I CALLED MY SON",cat:"A Promise That Came True",ref:"Matthew 2:15"},{t:"MY EYES HAVE SEEN YOUR SALVATION",cat:"What Simeon Said",ref:"Luke 2:30"}]
   },
-  /* 🎭 Act it out: one guesser faces away from the TV, the rest of the team acts */
+  /* 🎭 Act it out: one guesser faces away from the TV, the rest of the team acts (no words!) */
   charades:{
-    easy:[{w:"Sheep",ref:"Luke 2:8"},{w:"Angel",ref:"Luke 2:9"},{w:"Sleeping baby",ref:"Luke 2:7"},{w:"Camel",ref:"Isaiah 60:6"},{w:"King with a crown",ref:"Matthew 2:2"},{w:"Shining star",ref:"Matthew 2:9"}],
-    medium:[{w:"Shepherd watching his sheep",ref:"Luke 2:8"},{w:"Riding a camel",ref:"Isaiah 60:6"},{w:"Bowing down to worship",ref:"Matthew 2:11"},
-            {w:"Knocking at a full inn",ref:"Luke 2:7"},{w:"Rocking a baby",ref:"Luke 2:7"},{w:"Following a star",ref:"Matthew 2:9"}],
-    hard:[{w:"Angel choir praising God",ref:"Luke 2:13–14"},{w:"Wrapping a baby in swaddling cloths",ref:"Luke 2:7"},{w:"King Herod getting furious",ref:"Matthew 2:16"},
-          {w:"Zechariah can't talk",ref:"Luke 1:20–22"},{w:"Running away to Egypt",ref:"Matthew 2:13–14"},{w:"Shepherds hurrying to Bethlehem",ref:"Luke 2:15–16"}]
+    easy:[{w:"Sheep",ref:"Luke 2:8"},{w:"Angel",ref:"Luke 2:9"},{w:"Sleeping baby",ref:"Luke 2:7"},{w:"Camel",ref:"Isaiah 60:6"},{w:"King with a crown",ref:"Matthew 2:2"},
+          {w:"Shining star",ref:"Matthew 2:9"},{w:"Shepherd",ref:"Luke 2:8"},{w:"Opening a present",ref:"Matthew 2:11"},{w:"Bowing down",ref:"Matthew 2:11"},
+          {w:"Singing",ref:"Luke 2:13"},{w:"Rocking a baby",ref:"Luke 2:7"},{w:"Riding a camel",ref:"Isaiah 60:6"}],
+    medium:[{w:"Shepherds watching their sheep",ref:"Luke 2:8"},{w:"Following a star",ref:"Matthew 2:9"},{w:"Knocking at the inn door",ref:"Luke 2:7"},
+          {w:"Giving gifts to a baby",ref:"Matthew 2:11"},{w:"Angels flying",ref:"Luke 2:13"},{w:"Wise men riding camels",ref:"Matthew 2:1"},
+          {w:"Sheep following the shepherd",ref:"Luke 2:8"},{w:"Taking a long trip",ref:"Luke 2:4"},{w:"Mary holding baby Jesus",ref:"Luke 2:7"},
+          {w:"Shepherds running fast",ref:"Luke 2:16"}],
+    hard:[{w:"Scared shepherds",ref:"Luke 2:9"},{w:"Angel choir singing",ref:"Luke 2:13–14"},{w:"Wise men bowing with gifts",ref:"Matthew 2:11"},
+          {w:"A crowded inn with no room",ref:"Luke 2:7"},{w:"Grumpy King Herod stomping around",ref:"Matthew 2:16"},{w:"Sneaking away at night",ref:"Matthew 2:14"},
+          {w:"Having a dream",ref:"Matthew 1:20"},{w:"Shepherds telling everyone the news",ref:"Luke 2:17"},{w:"Wise men following a star on camels",ref:"Matthew 2:9"},
+          {w:"Sheep that won't stay in line",ref:"Luke 2:8"}]
+  },
+  /* 🤐 Don't say it: one guesser faces away; the team gives clues but can't say the word or the red words (or any form of them) */
+  taboo:{
+    easy:[{w:"Star",no:["shine","sky","night","twinkle"],ref:"Matthew 2:9"},{w:"Sheep",no:["baa","wool","lamb","flock"],ref:"Luke 2:8"},
+          {w:"Angel",no:["wings","heaven","halo","fly"],ref:"Luke 2:9"},{w:"Manger",no:["bed","hay","baby","animals"],ref:"Luke 2:7"},
+          {w:"Camel",no:["hump","desert","ride","animal"],ref:"Isaiah 60:6"},{w:"Mary",no:["mom","mother","Jesus","Joseph"],ref:"Luke 2:5"},
+          {w:"Gold",no:["money","yellow","shiny","gift"],ref:"Matthew 2:11"},{w:"Baby",no:["little","small","cry","infant"],ref:"Luke 2:12"},
+          {w:"King",no:["crown","rule","throne","queen"],ref:"Matthew 2:2"},{w:"Bethlehem",no:["town","born","city","David"],ref:"Luke 2:4"},
+          {w:"Shepherd",no:["sheep","field","staff","watch"],ref:"Luke 2:8"},{w:"Gift",no:["present","give","wrap","box"],ref:"Matthew 2:11"}],
+    medium:[{w:"Joseph",no:["dad","father","Mary","husband"],ref:"Matthew 1:24"},{w:"Inn",no:["hotel","room","sleep","stay"],ref:"Luke 2:7"},
+          {w:"Wise men",no:["three","gifts","east","star"],ref:"Matthew 2:1"},{w:"Herod",no:["king","bad","mean","evil"],ref:"Matthew 2:1"},
+          {w:"Gabriel",no:["angel","Mary","message","name"],ref:"Luke 1:26"},{w:"Nazareth",no:["town","home","city","Galilee"],ref:"Luke 2:4"},
+          {w:"Praise",no:["sing","worship","thank","God"],ref:"Luke 2:13"},{w:"Christmas",no:["December","presents","holiday","birthday"],ref:"Luke 2:11"},
+          {w:"Savior",no:["save","rescue","Jesus","hero"],ref:"Luke 2:11"},{w:"Dream",no:["sleep","night","bed","wake"],ref:"Matthew 1:20"},
+          {w:"Egypt",no:["pyramid","Pharaoh","run","escape"],ref:"Matthew 2:13"},{w:"Flock",no:["sheep","group","herd","many"],ref:"Luke 2:8"}],
+    hard:[{w:"Immanuel",no:["God","with","us","name"],ref:"Matthew 1:23"},{w:"Frankincense",no:["gift","smell","wise","gold"],ref:"Matthew 2:11"},
+          {w:"Myrrh",no:["gift","wise","perfume","gold"],ref:"Matthew 2:11"},{w:"Prophet",no:["Isaiah","future","God","message"],ref:"Matthew 2:5"},
+          {w:"Zechariah",no:["priest","John","talk","father"],ref:"Luke 1:13"},{w:"Elizabeth",no:["Mary","cousin","John","mother"],ref:"Luke 1:36"},
+          {w:"Simeon",no:["temple","old","man","baby"],ref:"Luke 2:25"},{w:"Census",no:["count","Caesar","register","people"],ref:"Luke 2:1"},
+          {w:"Swaddling cloths",no:["wrap","blanket","baby","manger"],ref:"Luke 2:7"},{w:"Heavenly host",no:["angels","many","sky","sing"],ref:"Luke 2:13"},
+          {w:"Glory",no:["shine","praise","bright","God"],ref:"Luke 2:14"},{w:"Isaiah",no:["prophet","Bible","book","promise"],ref:"Isaiah 1:1"}]
   },
   /* 🔀 Unscramble: one Christmas word */
   scramble:{
     easy:[{w:"STAR",ref:"Matthew 2:2"},{w:"LAMB",ref:"John 1:29"},{w:"BABY",ref:"Luke 2:12"},{w:"KING",ref:"Matthew 2:2"},{w:"GOLD",ref:"Matthew 2:11"},
-          {w:"MARY",ref:"Luke 2:5"},{w:"SHEEP",ref:"Luke 2:8"},{w:"ANGEL",ref:"Luke 2:9"},{w:"JESUS",ref:"Matthew 1:21"}],
+          {w:"MARY",ref:"Luke 2:5"},{w:"SHEEP",ref:"Luke 2:8"},{w:"ANGEL",ref:"Luke 2:9"},{w:"JESUS",ref:"Matthew 1:21"},{w:"INN",ref:"Luke 2:7"},
+          {w:"GIFTS",ref:"Matthew 2:11"},{w:"LORD",ref:"Luke 2:11"},{w:"JOY",ref:"Luke 2:10"},{w:"LIGHT",ref:"John 1:5"},{w:"PEACE",ref:"Luke 2:14"},
+          {w:"NIGHT",ref:"Luke 2:8"},{w:"FLOCK",ref:"Luke 2:8"},{w:"SIGN",ref:"Luke 2:12"},{w:"WORD",ref:"John 1:14"},{w:"CHILD",ref:"Isaiah 9:6"},
+          {w:"GLORY",ref:"Luke 2:14"},{w:"DREAM",ref:"Matthew 1:20"}],
     medium:[{w:"MANGER",ref:"Luke 2:7"},{w:"JOSEPH",ref:"Matthew 1:24"},{w:"SHEPHERD",ref:"Luke 2:8"},{w:"CAMELS",ref:"Isaiah 60:6"},{w:"SAVIOR",ref:"Luke 2:11"},
-            {w:"GABRIEL",ref:"Luke 1:26"},{w:"HEROD",ref:"Matthew 2:1"},{w:"NAZARETH",ref:"Luke 2:4"},{w:"ISAIAH",ref:"Isaiah 1:1"}],
+          {w:"GABRIEL",ref:"Luke 1:26"},{w:"HEROD",ref:"Matthew 2:1"},{w:"NAZARETH",ref:"Luke 2:4"},{w:"ISAIAH",ref:"Isaiah 1:1"},{w:"CHRIST",ref:"Luke 2:11"},
+          {w:"ANGELS",ref:"Luke 2:15"},{w:"MYRRH",ref:"Matthew 2:11"},{w:"TEMPLE",ref:"Luke 2:27"},{w:"SIMEON",ref:"Luke 2:25"},{w:"PRAISE",ref:"Luke 2:20"},
+          {w:"WORSHIP",ref:"Matthew 2:2"},{w:"TREASURE",ref:"Matthew 2:11"},{w:"JUDEA",ref:"Matthew 2:1"},{w:"PROPHET",ref:"Matthew 2:5"},{w:"EGYPT",ref:"Matthew 2:13"},
+          {w:"KINGDOM",ref:"Luke 1:33"},{w:"BLESSED",ref:"Luke 1:42"},{w:"GALILEE",ref:"Luke 2:4"},{w:"HIGHEST",ref:"Luke 2:14"}],
     hard:[{w:"BETHLEHEM",ref:"Matthew 2:1"},{w:"FRANKINCENSE",ref:"Matthew 2:11"},{w:"IMMANUEL",ref:"Matthew 1:23"},{w:"SWADDLING",ref:"Luke 2:7"},
-          {w:"ZECHARIAH",ref:"Luke 1:5"},{w:"ELIZABETH",ref:"Luke 1:5"},{w:"JERUSALEM",ref:"Matthew 2:1"},{w:"AUGUSTUS",ref:"Luke 2:1"}]
+          {w:"ZECHARIAH",ref:"Luke 1:5"},{w:"ELIZABETH",ref:"Luke 1:5"},{w:"JERUSALEM",ref:"Matthew 2:1"},{w:"AUGUSTUS",ref:"Luke 2:1"},
+          {w:"MULTITUDE",ref:"Luke 2:13"},{w:"GOVERNMENT",ref:"Isaiah 9:6"},{w:"EVERLASTING",ref:"Isaiah 9:6"},{w:"COUNSELOR",ref:"Isaiah 9:6"},
+          {w:"HEAVENLY",ref:"Luke 2:13"},{w:"SALVATION",ref:"Luke 2:30"},{w:"PROPHETESS",ref:"Luke 2:36"},{w:"WILDERNESS",ref:"Matthew 3:3"},
+          {w:"NAZARENE",ref:"Matthew 2:23"},{w:"WONDERFUL",ref:"Isaiah 9:6"},{w:"FIRSTBORN",ref:"Luke 2:7"},{w:"QUIRINIUS",ref:"Luke 2:2"}]
   },
   /* 📖 Finish the verse: a = the start shown on screen, b = the ending they must say */
   verse:{
     easy:[{a:"For to us a child is born, to us a son is",b:"given",ref:"Isaiah 9:6"},
           {a:"Glory to God in the highest, and on earth",b:"peace among those with whom he is pleased!",ref:"Luke 2:14"},
           {a:"Fear not, for behold, I bring you good news of great",b:"joy",ref:"Luke 2:10"},
-          {a:"Behold, the virgin shall conceive and bear a",b:"son",ref:"Matthew 1:23"}],
+          {a:"Behold, the virgin shall conceive and bear a",b:"son",ref:"Matthew 1:23"},
+          {a:"Fear not, for behold, I bring you good news of great joy that will be for all the",b:"people",ref:"Luke 2:10"},
+          {a:"And suddenly there was with the angel a multitude of the heavenly",b:"host praising God",ref:"Luke 2:13"},
+          {a:"When they saw the star, they rejoiced exceedingly with great",b:"joy",ref:"Matthew 2:10"},
+          {a:"In the beginning was the Word, and the Word was with God, and the Word was",b:"God",ref:"John 1:1"}],
     medium:[{a:"For unto you is born this day in the city of David a Savior, who is",b:"Christ the Lord",ref:"Luke 2:11"},
           {a:"She… wrapped him in swaddling cloths and laid him in a",b:"manger, because there was no place for them in the inn",ref:"Luke 2:7"},
           {a:"Behold, the virgin shall conceive and bear a son, and they shall call his name",b:"Immanuel (which means, God with us)",ref:"Matthew 1:23"},
-          {a:"Where is he who has been born king of the Jews? For we saw his star when it rose and have come to",b:"worship him",ref:"Matthew 2:2"}],
+          {a:"Where is he who has been born king of the Jews? For we saw his star when it rose and have come to",b:"worship him",ref:"Matthew 2:2"},
+          {a:"The people who walked in darkness have seen a great",b:"light",ref:"Isaiah 9:2"},
+          {a:"And going into the house, they saw the child with Mary his mother, and they fell down and",b:"worshiped him",ref:"Matthew 2:11"},
+          {a:"And this will be a sign for you: you will find a baby wrapped in swaddling cloths and",b:"lying in a manger",ref:"Luke 2:12"},
+          {a:"For God so loved the world, that he gave his only",b:"Son",ref:"John 3:16"}],
     hard:[{a:"She will bear a son, and you shall call his name Jesus, for he will",b:"save his people from their sins",ref:"Matthew 1:21"},
           {a:"And the Word became flesh and",b:"dwelt among us",ref:"John 1:14"},
           {a:"And his name shall be called Wonderful Counselor, Mighty God,",b:"Everlasting Father, Prince of Peace",ref:"Isaiah 9:6"},
           {a:"For nothing will be",b:"impossible with God",ref:"Luke 1:37"},
-          {a:"But Mary treasured up all these things,",b:"pondering them in her heart",ref:"Luke 2:19"}]
+          {a:"But Mary treasured up all these things,",b:"pondering them in her heart",ref:"Luke 2:19"},
+          {a:"Of the increase of his government and of peace there will be",b:"no end",ref:"Isaiah 9:7"},
+          {a:"The light shines in the darkness, and the darkness has not",b:"overcome it",ref:"John 1:5"},
+          {a:"And the shepherds returned, glorifying and praising God for all they had heard and",b:"seen",ref:"Luke 2:20"},
+          {a:"For God so loved the world, that he gave his only Son, that whoever believes in him should not perish but",b:"have eternal life",ref:"John 3:16"}]
   },
   /* ⚡ Rapid fire: name them all before time runs out. a = possible answers */
   rapid:{
     easy:[{q:"Name the 3 gifts the wise men brought!",a:"Gold, frankincense, and myrrh",ref:"Matthew 2:11"},
           {q:"Name 3 people who saw baby Jesus!",a:"Mary, Joseph, the shepherds, the wise men, Simeon, Anna…",ref:"Luke 2; Matthew 2"},
           {q:"Name 3 places in the Christmas story!",a:"Bethlehem, Nazareth, Jerusalem, Egypt…",ref:"Luke 2; Matthew 2"},
-          {q:"Name 3 things the shepherds saw that night!",a:"An angel, the glory of the Lord, lots of angels, baby Jesus in a manger…",ref:"Luke 2:8–16"}],
+          {q:"Name 3 things the shepherds saw that night!",a:"An angel, the glory of the Lord, lots of angels, baby Jesus in a manger…",ref:"Luke 2:8–16"},
+          {q:"Name 2 things the angel told the shepherds!",a:"Fear not · Good news of great joy · A Savior is born · You will find a baby in a manger",ref:"Luke 2:10–12"},
+          {q:"Name 3 people in Jesus' family!",a:"Mary, Joseph, Elizabeth (Mary's relative), John (Elizabeth's son), King David (long ago)…",ref:"Luke 1–2; Matthew 1"}],
     medium:[{q:"Name 4 people in the Christmas story!",a:"Mary, Joseph, Jesus, Gabriel, Elizabeth, Zechariah, John, Herod, Simeon, Anna…",ref:"Luke 1–2; Matthew 1–2"},
           {q:"Name 3 names or titles for Jesus from the Christmas story!",a:"Jesus, Immanuel, Christ, Lord, Savior, Son of God, King of the Jews…",ref:"Matthew 1:21–23; 2:2; Luke 1:35; 2:11"},
           {q:"Name 3 people who heard from an angel!",a:"Mary, Joseph, Zechariah, the shepherds",ref:"Luke 1:11, 26–28; 2:9; Matthew 1:20"},
-          {q:"Name 3 things the wise men did!",a:"Saw the star, came to Jerusalem, followed the star, rejoiced, worshiped Jesus, gave gifts, went home another way…",ref:"Matthew 2:1–12"}],
+          {q:"Name 3 things the wise men did!",a:"Saw the star, came to Jerusalem, followed the star, rejoiced, worshiped Jesus, gave gifts, went home another way…",ref:"Matthew 2:1–12"},
+          {q:"Name 3 things Gabriel told Mary about Jesus!",a:"Call him Jesus · He will be great · Son of the Most High · Throne of David · His kingdom will have no end · Son of God",ref:"Luke 1:31–35"},
+          {q:"Name 3 towns or countries in the Christmas story!",a:"Bethlehem, Nazareth, Jerusalem, Egypt, Judea, Galilee, Syria",ref:"Luke 2; Matthew 2"}],
     hard:[{q:"Name all 4 names for the child in Isaiah 9:6!",a:"Wonderful Counselor, Mighty God, Everlasting Father, Prince of Peace",ref:"Isaiah 9:6"},
           {q:"Name 4 people in Luke 1–2 who are NOT Mary, Joseph, or Jesus!",a:"Zechariah, Elizabeth, John, Gabriel, Simeon, Anna, Caesar Augustus, Quirinius",ref:"Luke 1–2"},
           {q:"Name the 4 Gospels!",a:"Matthew, Mark, Luke, and John",ref:"The New Testament"},
-          {q:"Name 3 times God spoke to Joseph in a dream!",a:"Take Mary as your wife · Flee to Egypt · Go back to Israel · Go to Galilee",ref:"Matthew 1:20; 2:13, 19–20, 22"}]
+          {q:"Name 3 times God spoke to Joseph in a dream!",a:"Take Mary as your wife · Flee to Egypt · Go back to Israel · Go to Galilee",ref:"Matthew 1:20; 2:13, 19–20, 22"},
+          {q:"Name 3 promises from Isaiah that came true at Christmas!",a:"A virgin will bear a son (7:14) · A child is born (9:6) · A great light (9:2) · A shoot from Jesse (11:1) · A voice in the wilderness (40:3) · Gold and frankincense (60:6)",ref:"Isaiah 7:14; 9:2, 6; 11:1; 40:3; 60:6"},
+          {q:"Name 4 people who praised God when Jesus came!",a:"Mary, Zechariah, Elizabeth, the angels, the shepherds, Simeon, Anna",ref:"Luke 1–2"}]
   }
 };
 
 const FS=(()=>{
-  const KEY="fs.game.v2",HUDDLE=10,ACT_SECS=15,STEP_PTS=5000,WIN_PTS=25000,DBL_CHANCE=.25,GIFT_N={easy:2,medium:3,hard:4},SHOW_FRAC={easy:.55,medium:.4,hard:.25};
+  const KEY="fs.game.v2",HUDDLE=10,ACT_SECS=15,STEP_PTS=5000,WIN_PTS=25000,DBL_CHANCE=.25,GIFT_N={easy:2,medium:3,hard:4},SHOW_FRAC={easy:.55,medium:.45,hard:.4},TABOO_SECS=30,CHOICE_N=10;
   const DECKS=[
     {k:"easy",  name:"Easy",  lo:1,hi:5, c:"#4ade80",risk:"&#128994; Low risk",      meter:1},
     {k:"medium",name:"Medium",lo:3,hi:8, c:"#fbbf24",risk:"&#128993; Some risk",     meter:2},
@@ -4111,6 +4176,9 @@ const FS=(()=>{
     scramble: {ic:"&#128256;",title:"Unscramble!",act:1,text:"Unscramble the letters to make a Christmas word! Operator taps STOP when you have it."},
     verse:    {ic:"&#128214;",title:"Finish the verse!",act:1,text:"Read the start of the Bible verse and say how it ends! Operator taps STOP when you have it."},
     rapid:    {ic:"&#9889;",title:"Rapid fire!",act:1,text:"Name them all before the time runs out! Operator taps STOP when you're done."},
+    taboo:    {ic:"&#129296;",title:"Don't say it!",act:1,text:"Pick ONE guesser. Guesser: turn your back to the TV! Give clues, but you can NOT say the word or the red words (or any form of them)!"},
+    mixup:    {ic:"&#128259;",title:"Switcheroo!",text:"Your camel stays put. You MAY make two other teams switch spots, or say no thanks."},
+    choice:   {ic:"&#129332;",title:"Wise man's choice!",text:"Choose ONE: move ahead 10 spaces, OR send any other team all the way back to The East!"},
     angels:   {ic:"&#128519;",title:"Angel choir!",text:"“Good news of great joy that will be for all the people.” (Luke 2:10) EVERY team moves ahead 2!"}};
   const SPECIAL={
     star: {ic:"&#11088;", c:"#fde047",title:"Shooting star space!",text:"“The star that they had seen when it rose went before them.”",ref:"Matthew 2:9",act:"Zoom ahead 3 spaces!"},
@@ -4141,7 +4209,7 @@ const FS=(()=>{
   }
   function drawQ(k){if(!G.qd[k].length)G.qd[k]=shuffled(FS_DATA[k].map((_,i)=>i));return FS_DATA[k][G.qd[k].shift()];}
   function drawCard(k){if(!G.cd[k].length)G.cd[k]=cardDeck(k);const t=G.cd[k].shift(),d=deckOf(k);
-    return {t,n:t==="move"||t==="star"||CARD[t]&&CARD[t].act?rnd(d.lo,d.hi):t==="trap"?rnd(3,6):t==="angels"?2:t==="gift"?GIFT_N[k]:0};}
+    return {t,n:t==="move"||t==="star"||CARD[t]&&CARD[t].act?rnd(d.lo,d.hi):t==="trap"?rnd(3,6):t==="angels"?2:t==="gift"?GIFT_N[k]:t==="choice"?CHOICE_N:0};}
   function drawAct(t,k){G.ad=G.ad||{};const key=t+"-"+k,list=FS_ACT[t][k];if(!G.ad[key]||!G.ad[key].length)G.ad[key]=shuffled(list.map((_,i)=>i));return list[G.ad[key].shift()];}
 
   /* ---------- the journey map: three rows that snake back and forth ---------- */
@@ -4200,8 +4268,8 @@ const FS=(()=>{
       <div class="fsstep"><span class="ic">&#128042;</span><b>Right?</b> Move FORWARD and score!<br><b>Wrong or too slow?</b> Move BACKWARD and lose those points!</div></div>
       <div class="fstag">&#128165; <b style="color:#fb923c">BUMP!</b> Land on another camel and it goes all the way back to The East!</div>
       <div class="fstag">&#9888;&#65039; Harder decks: bigger moves, harder questions, MORE surprise cards. High risk, high reward!</div>
-      <div class="fstag" style="font-size:clamp(14px,min(1.6vw,2.4vh),20px);color:#c7d2fe">Action cards (15 sec): &#129513; puzzle &middot; &#127917; act it out &middot; &#128256; unscramble &middot; &#128214; finish the verse &middot; &#9889; rapid fire<br>
-        Surprise cards: &#128564; lose your turn &middot; &#128260; switch places &middot; &#128177; switch scores &middot; &#128042; camel caravan &middot; &#127873; gift to a friend &middot; &#127776; free ride &middot; &#128081; Herod's trap &middot; &#128519; angel choir</div>`;}
+      <div class="fstag" style="font-size:clamp(14px,min(1.6vw,2.4vh),20px);color:#c7d2fe">Action cards: &#129513; puzzle &middot; &#127917; act it out &middot; &#129296; don't say it &middot; &#128256; unscramble &middot; &#128214; finish the verse &middot; &#9889; rapid fire<br>
+        Surprise cards: &#128564; lose your turn &middot; &#128260; switch places &middot; &#128177; switch scores &middot; &#128042; camel caravan &middot; &#127873; gift to a friend &middot; &#128259; switcheroo &middot; &#129332; wise man's choice &middot; &#127776; free ride &middot; &#128081; Herod's trap &middot; &#128519; angel choir</div>`;}
   function renderLobby(){
     const ok=nT()>=2;
     $("fsLobby").innerHTML=`<div class="fslobbybox"><div class="fslobbystar">&#11088;</div><div class="fstitle">Follow the Star</div>
@@ -4249,8 +4317,19 @@ const FS=(()=>{
       Q.item=drawAct(card.t,d.k);persist();
       paint({c:d.c,head:head("&#127183;",ttl,t),body:cardFace(`<div class="fsbig">${C.ic}</div><div class="fscardtitle">${C.title}</div><div class="fsmovebig" style="font-size:clamp(30px,4.5vw,60px)">Move ${n}</div><div class="fscardtext">${esc(C.text)}</div>`,1)+
           `<div class="fsstakes"><div class="up">&#9989; Right: FORWARD ${n} &nbsp;+${fmt(n*STEP_PTS)}</div><div class="dn">&#10060; Wrong or too slow: BACK ${n} &nbsp;&minus;${fmt(n*STEP_PTS)}</div></div>`,
-        foot:`<button class="btn gold big" data-a="astart">${card.t==="charades"?"&#128584; Guesser is turned around! Start":"&#9654; Start"} (${ACT_SECS} sec)</button>`});
+        foot:`<button class="btn gold big" data-a="astart">${card.t==="charades"||card.t==="taboo"?"&#128584; Guesser is turned around! Start":"&#9654; Start"} (${card.t==="taboo"?TABOO_SECS:ACT_SECS} sec)</button>`});
       sStar();return;}
+    if(card.t==="mixup"){
+      const others=state.teams.map((_,i)=>i).filter(i=>i!==t),pairs=[];
+      for(let x=0;x<others.length;x++)for(let y=x+1;y<others.length;y++)pairs.push([others[x],others[y]]);
+      extra=pairs.length?`<div class="awardbar">${pairs.map(([a2,b2])=>`<button class="btn sqgift-btn" data-a="mixup" data-v="${a2}-${b2}">&#128259; ${tnm(a2)} (space ${pos(a2)}) &#8644; ${tnm(b2)} (space ${pos(b2)})</button>`).join("")}</div>`
+        :`<div class="fsmsg">You need at least 3 teams for this one. Nothing happens!</div>`;
+      foot=`<button class="btn" data-a="next">No thanks, everyone stays</button>`;sStar();}
+    if(card.t==="choice"){
+      extra=`<div class="awardbar"><button class="btn gold" data-a="choice10">&#128042; Move ahead ${n}! +${fmt(n*STEP_PTS)}</button></div>
+        <div class="fsmsg" style="font-size:clamp(16px,2vw,26px)">&mdash; or &mdash; send a team back to The East:</div>
+        <div class="awardbar">${state.teams.map((x,i)=>i===t?"":`<button class="awardbtn" style="${tc(i)}" data-a="choiceSend" data-v="${i}">${esc(x.name)} &middot; space ${pos(i)}</button>`).join("")}</div>`;
+      sStar();}
     if(card.t==="caravan"||card.t==="gift"){
       extra=`<div class="fsmsg" style="font-size:clamp(18px,2.4vw,32px)">${card.t==="gift"?`Give away <b style="color:#fde047">${n} spaces</b>: they go ahead ${n}, you go back ${n}.`:`Bring a camel to <b style="color:#fde047">space ${pos(t)}</b>.`}</div>
         <div class="awardbar">${state.teams.map((x,i)=>i===t?"":`<button class="awardbtn" style="${tc(i)}" data-a="${card.t}" data-v="${i}">${esc(x.name)} &middot; space ${pos(i)}</button>`).join("")}</div>`;
@@ -4295,7 +4374,7 @@ const FS=(()=>{
     if(t==="puzzle"){const L=[...new Set(it.t.replace(/[^A-Z]/g,""))],show=Math.round(L.length*SHOW_FRAC[k]);Q.shown=shuffled(L).slice(0,show).join("");}
     if(t==="scramble"){let x=it.w;for(let g=0;g<20&&x===it.w;g++)x=shuffled([...it.w]).join("");Q.scr=x;}
     Q.phase="act";Q.timeout=false;AC();sBlip();showAct();
-    startT(ACT_SECS,"act",()=>{if(t==="charades")actResult(false,true);else{Q.phase="stopped";Q.timeout=true;sBuzzer();showAct();}});
+    startT(t==="taboo"?TABOO_SECS:ACT_SECS,"act",()=>{if(t==="charades"||t==="taboo")actResult(false,true);else{Q.phase="stopped";Q.timeout=true;sBuzzer();showAct();}});
   }
   const tiles=(text,showAll,shown)=>`<div class="sqtiles" style="--lt:clamp(26px,min(3.8vw,6vh),62px)">${text.split(" ").map(w=>`<span class="sqword">${[...w].map(ch=>/[A-Z]/.test(ch)?
     `<span class="sqlt${showAll||shown.includes(ch)?" on":""}">${showAll||shown.includes(ch)?ch:""}</span>`:`<span class="sqpunc">${esc(ch)}</span>`).join("")}</span>`).join("")}</div>`;
@@ -4305,12 +4384,15 @@ const FS=(()=>{
     if(t==="puzzle")body=`<div class="fsmsg">Category: <b style="color:#fde047">${esc(it.cat)}</b></div>`+tiles(it.t,open,Q.shown);
     if(t==="scramble")body=`<div class="fsmsg">Unscramble this Christmas word!</div>`+tiles(open?it.w:Q.scr,true,"")+(open?"":"");
     if(t==="charades")body=`<div class="fsmsg">Guesser &mdash; back to the TV! &#128584; No words!</div><div class="fsmovebig" style="color:#fff">${esc(it.w)}</div>`;
+    if(t==="taboo")body=`<div class="fsmsg">Guesser &mdash; back to the TV! &#128584;</div><div class="fsmovebig" style="color:#4ade80">${esc(it.w)}</div>
+      <div class="fsmsg" style="color:#f87171">&#128683; DON'T SAY:</div><div class="fsno">${it.no.map(w=>`<span>${esc(w)}</span>`).join("")}</div>`;
     if(t==="verse")body=`<div class="fsverse" style="font-size:clamp(22px,3.2vw,46px)">&ldquo;${esc(it.a)} ${open?`<span style="color:var(--green);font-style:normal;font-weight:900">${esc(it.b)}</span>`:"________"}&rdquo;</div><div class="fsref">${esc(it.ref)}</div>`;
     if(t==="rapid")body=`<div class="fsq">${esc(it.q)}</div>`+(open?`<div class="fsans">${esc(it.a)}</div>`:"");
     if(open&&t!=="verse")body+=`<div class="fsref">Read it: ${esc(it.ref)}</div>`;
     let msg="",foot="";
     if(ph==="act"){msg=`<div class="fsmsg">&#9201;&#65039; GO! <span class="fsup">&#9650;${n}</span> <span class="fsdn">&#9660;${n}</span></div>`;
-      foot=t==="charades"?`<button class="btn sqred" data-a="ajudge" data-v="0">&#10008; Give up</button><button class="btn green big" data-a="ajudge" data-v="1">&#10004; Got it!</button>`
+      foot=t==="taboo"?`<button class="btn sqred" data-a="ajudge" data-v="0">&#128683; Said a red word!</button><button class="btn green big" data-a="ajudge" data-v="1">&#10004; Got it!</button>`
+        :t==="charades"?`<button class="btn sqred" data-a="ajudge" data-v="0">&#10008; Give up</button><button class="btn green big" data-a="ajudge" data-v="1">&#10004; Got it!</button>`
         :`<button class="btn gold big fsstop" data-a="astop">&#9995; STOP! We have it!</button>`;}
     if(ph==="stopped"){msg=`<div class="fsmsg steal">${Q.timeout?"&#9200; Time's up! What's your final answer?":"&#9995; Stopped! What's your answer?"}</div>`;
       foot=`<button class="btn gold big" data-a="areveal">&#128064; Reveal the answer</button>`;}
@@ -4412,6 +4494,11 @@ const FS=(()=>{
       case "ajudge":if(Q&&(Q.phase==="judge"||Q.phase==="act"))actResult(v==="1",false);break;
       case "dbl":M="q";Q.dbl=true;Q.card={t:"move",n:Q.card.n};Q.bad=[];Q.timeout=false;ask();break;
       case "nodbl":closeOv();endTurn();break;
+      case "mixup":{const [a2,b2]=v.split("-").map(Number),pa=pos(a2);G.pos[a2]=pos(b2);G.pos[b2]=pa;persist();sStar();placeCamels();
+        flashResult("Switcheroo!",`<div class="fsbig">&#128259;</div><div class="fsmsg">${tnm(a2)} &#8644; ${tnm(b2)}<br>Those camels switched spots!</div>`);break;}
+      case "choice10":{const t=Q.team,n=Q.card.n;award(t,n*STEP_PTS);closeOv();walk([t],n,1,()=>after(t,true,true));break;}
+      case "choiceSend":{const b2=+v,from=pos(b2);G.pos[b2]=0;persist();sBuzzer();placeCamels();
+        flashResult("Wise man's choice!",`<div class="fsbig">&#127964;&#65039;</div><div class="fsmsg">${tnm(b2)} goes from space ${from}<br>all the way back to The East!</div>`);break;}
       case "caravan":{const a2=Q.team,b2=+v,from=pos(b2);G.pos[b2]=pos(a2);persist();sStar();placeCamels();
         flashResult("Camel caravan!",`<div class="fsbig">&#128042;&#128042;</div><div class="fsmsg">${tnm(b2)} jumps from space ${from} to space ${pos(a2)}<br>to travel with ${tnm(a2)}!</div>`);break;}
       case "gift":{const a2=Q.team,b2=+v,n=Q.card.n;closeOv();sStar();
