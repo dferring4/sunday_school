@@ -691,6 +691,8 @@
   .fsstop{font-size:clamp(22px,3vw,40px)!important;padding:18px 30px!important;max-width:520px!important;}
   .fsno{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
   .fsno span{background:rgba(239,68,68,.15);border:3px solid #ef4444;color:#fecaca;border-radius:12px;padding:6px 16px;font-weight:900;font-size:clamp(20px,2.8vw,40px);text-decoration:line-through;text-decoration-thickness:3px;}
+  .fspeek{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:45;font-size:clamp(20px,2.6vw,34px)!important;padding:14px 30px!important;
+    box-shadow:0 0 0 4px #0b1020,0 0 30px #fde047!important;animation:sqglow 1.4s ease-in-out infinite;}
   /* ===== STAR QUEST: ROAD TO BETHLEHEM (Christmas) ===== */
   #starquest{flex:1;display:flex;flex-direction:column;min-height:0;position:relative;
     background-image:radial-gradient(#ffffff66 1px,transparent 1.6px),radial-gradient(#ffffff33 1px,transparent 1.6px),radial-gradient(1200px 520px at 50% 115%,#33286b 0%,transparent 70%);
@@ -877,6 +879,7 @@
     <div class="fslobby" id="fsLobby"></div>
     <div class="fsmap hidden" id="fsMap"></div>
     <div class="fsbar hidden" id="fsBar"></div>
+    <button class="btn gold hidden fspeek" id="fsPeek" data-a="unpeek">&#8617;&#65039; Back to the card</button>
   </div>
   <!-- ============ STAR QUEST: ROAD TO BETHLEHEM (Christmas) ============ -->
   <div id="starquest" class="hidden">
@@ -4341,6 +4344,7 @@ const FS=(()=>{
     if(card.t==="star"){extra=`<div class="fsmovebig" style="font-size:clamp(34px,5vw,70px)">Move ${n}! +${fmt(n*STEP_PTS)}</div>`;foot=`<button class="btn gold big" data-a="ride">&#128042; Ride!</button>`;sStar();}
     if(card.t==="trap"){extra=`<div class="fsmovebig" style="font-size:clamp(34px,5vw,70px);color:#f87171">Back ${n}! &minus;${fmt(n*STEP_PTS)}</div>`;foot=`<button class="btn sqred big" data-a="trap">&#128561; Run back</button>`;sBuzzer();}
     if(card.t==="angels"){foot=`<button class="btn gold big" data-a="angels">&#127926; Hallelujah!</button>`;sStar();}
+    if(["choice","mixup","caravan","gift","swapPlace","swapScore"].includes(card.t))foot=`<button class="btn" data-a="peek">&#128506;&#65039; Look at the map</button>`+foot;
     paint({c:d.c,head:head("&#127183;",ttl,t),body:cardFace(`<div class="fsbig">${C.ic}</div><div class="fscardtitle">${C.title}</div><div class="fscardtext">${esc(C.text)}</div>`,1)+extra,foot});
   }
   function ask(){const it=drawQ(Q.d.k);Q.it=it;Q.order=shuffled(it.c.map((_,i)=>i));Q.phase="ask";persist();sBlip();showQ();startT(HUDDLE,"ask",()=>miss(true));}
@@ -4497,6 +4501,8 @@ const FS=(()=>{
       case "ajudge":if(Q&&(Q.phase==="judge"||Q.phase==="act"))actResult(v==="1",false);break;
       case "dbl":M="q";Q.dbl=true;Q.card={t:"move",n:Q.card.n};Q.bad=[];Q.timeout=false;ask();break;
       case "nodbl":closeOv();endTurn();break;
+      case "peek":$("fsOv").classList.remove("show");$("fsPeek").classList.remove("hidden");sBlip();break;   // hide the card (it stays open) so everyone can see the board
+      case "unpeek":$("fsPeek").classList.add("hidden");$("fsOv").classList.add("show");sBlip();break;
       case "mixup":{const [a2,b2]=v.split("-").map(Number),pa=pos(a2);G.pos[a2]=pos(b2);G.pos[b2]=pa;persist();sStar();placeCamels();
         flashResult("Switcheroo!",`<div class="fsbig">&#128259;</div><div class="fsmsg">${tnm(a2)} &#8644; ${tnm(b2)}<br>Those camels switched spots!</div>`);break;}
       case "choice10":{const t=Q.team,n=Q.card.n;award(t,n*STEP_PTS);closeOv();walk([t],n,1,()=>after(t,true,true));break;}
@@ -4531,7 +4537,7 @@ const FS=(()=>{
 
   return{
     enter(){if(!G)loadGame();if(G&&G.active&&G.winner!=null)busy=true;render();},
-    leave(){stopT();if(!M)return;
+    leave(){stopT();$("fsPeek").classList.add("hidden");if(!M)return;
       /* leaving mid-turn: finish the move that was already decided, then pass the turn */
       if(M==="q"&&Q&&Q.phase==="right")G.pos[Q.team]=Math.min(G.len,pos(Q.team)+Q.card.n);
       if(M==="q"&&Q&&Q.phase==="miss")G.pos[Q.team]=Q.dbl?0:Math.max(0,pos(Q.team)-Q.card.n);
