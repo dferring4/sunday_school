@@ -693,6 +693,31 @@
   .fsno span{background:rgba(239,68,68,.15);border:3px solid #ef4444;color:#fecaca;border-radius:12px;padding:6px 16px;font-weight:900;font-size:clamp(20px,2.8vw,40px);text-decoration:line-through;text-decoration-thickness:3px;}
   .fspeek{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:45;font-size:clamp(20px,2.6vw,34px)!important;padding:14px 30px!important;
     box-shadow:0 0 0 4px #0b1020,0 0 30px #fde047!important;animation:sqglow 1.4s ease-in-out infinite;}
+  /* ===== DON'T SAY IT! (Taboo) ===== */
+  #taboo{flex:1;display:flex;flex-direction:column;min-height:0;background:radial-gradient(1200px 600px at 50% 0%,#3b1d4f 0%,var(--bg) 70%);}
+  #tbWrap{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;padding:14px 18px;gap:12px;}
+  .tbbox{margin:auto;max-width:1100px;width:100%;display:flex;flex-direction:column;align-items:center;gap:min(14px,1.8vh);text-align:center;}
+  .tbtitle{font-size:clamp(44px,min(8vw,10vh),120px);font-weight:900;line-height:.95;color:#fca5a5;text-shadow:0 5px 0 #000,0 0 40px #ef444466;}
+  .tbbig{font-size:clamp(44px,min(8vw,11vh),120px);font-weight:900;line-height:1;text-shadow:0 4px 0 #000;}
+  .tbsay{font-size:clamp(24px,3.4vw,48px);font-weight:900;line-height:1.25;}
+  .tbsay b{color:#fde047;}
+  .tbgo{font-size:clamp(26px,3.4vw,46px)!important;padding:18px 48px!important;}
+  .tbsmall{color:var(--muted);font-weight:700;font-size:14px;}
+  .tbtop{display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+  .tbtop .tm{font-weight:900;font-size:clamp(18px,2.2vw,30px);color:#0b1020;background:var(--tc);border-radius:999px;padding:4px 18px;}
+  .tbtally{font-weight:900;font-size:clamp(18px,2.2vw,30px);}
+  .tbpts{font-weight:900;font-size:clamp(20px,2.6vw,36px);color:#4ade80;} .tbpts.neg{color:#f87171;}
+  .tbtime{margin-left:auto;font-weight:900;font-size:clamp(44px,7vw,100px);line-height:1;color:var(--gold);}
+  .tbtime.low{color:var(--red-hot);animation:tick 1s ease infinite;}
+  .tbcard{text-align:center;flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:min(16px,2vh);background:rgba(15,23,42,.7);border:3px solid #4ade80;border-radius:24px;padding:14px;}
+  .tbword{font-weight:900;font-size:clamp(52px,min(10vw,15vh),150px);line-height:1;color:#4ade80;text-shadow:0 5px 0 #000;text-wrap:balance;}
+  .tbbtns{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:12px;}
+  .tbb{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:clamp(22px,3vw,40px)!important;padding:14px!important;max-width:none!important;}
+  .tbb small{font-size:.45em;font-weight:800;opacity:.85;}
+  .tblog{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:1000px;}
+  .tblog span{border-radius:999px;padding:5px 14px;font-weight:800;font-size:clamp(14px,1.6vw,20px);background:#1e293b;}
+  .tblog .got{background:rgba(52,211,153,.18);color:#6ee7b7;} .tblog .skip{color:#94a3b8;} .tblog .buzz{background:rgba(239,68,68,.18);color:#fca5a5;text-decoration:line-through;}
+  @media (orientation:landscape) and (max-height:500px){#tbWrap{padding:6px 10px;gap:6px;} .tbb{padding:6px!important;font-size:18px!important;} .tbword{font-size:48px;} .tbtime{font-size:40px;}}
   /* ===== STAR QUEST: ROAD TO BETHLEHEM (Christmas) ===== */
   #starquest{flex:1;display:flex;flex-direction:column;min-height:0;position:relative;
     background-image:radial-gradient(#ffffff66 1px,transparent 1.6px),radial-gradient(#ffffff33 1px,transparent 1.6px),radial-gradient(1200px 520px at 50% 115%,#33286b 0%,transparent 70%);
@@ -873,6 +898,9 @@
     <div class="tiles" id="tiles"></div>
     <p class="sub" style="margin-top:22px;font-size:12px;opacity:.75;">Scripture quotations are from the ESV&reg; Bible (The Holy Bible, English Standard Version&reg;), &copy; 2001 by Crossway, a publishing ministry of Good News Publishers. Used by permission. All rights reserved.</p>
   </div>
+
+  <!-- ============ DON'T SAY IT! (Taboo) ============ -->
+  <div id="taboo" class="hidden"><div id="tbWrap"></div></div>
 
   <!-- ============ FOLLOW THE STAR (Christmas camel race) ============ -->
   <div id="followstar" class="hidden">
@@ -1620,6 +1648,7 @@ $("scoreOverlay").onclick=e=>{if(e.target===$("scoreOverlay"))$("popClose").oncl
 
 /* ---------- ROUTER ---------- */
 const GAMES=[
+  {id:"taboo",ic:"&#129296;",tt:"Don't Say It!",tc:"#f87171",td:"One guesser faces away. His team gives clues for Bible words and names, but can't say the red words! Got it +5,000 · Skip −1,000 · Buzz −3,000.",count:()=>TB.count()+" words"},
   {id:"followstar",ic:"&#128042;",tt:"Follow the Star",tc:"#fbbf24",td:"CHRISTMAS camel race to Bethlehem! Draw a card: answer questions, solve puzzles, act it out, unscramble words, and more. Wrong = backward! Bump camels home. First to the manger wins!",count:()=>FS_DATA.easy.length+FS_DATA.medium.length+FS_DATA.hard.length+" questions"},
   {id:"starquest",ic:"&#11088;",tt:"Star Quest: Road to Bethlehem",tc:"#fde047",td:"CHRISTMAS! Draw, act, match & answer from Isaiah and the Gospels. Win tiles to light stars and solve the Grand Puzzle. Spend your Gold, Frankincense & Myrrh wisely!",count:()=>SQ.tileCount()},
   {id:"quiz",ic:"&#127919;",tt:"Quiz Showdown",tc:"#ffc233",td:"Teams take turns: +1,000 for a right answer, \u2212500 for a wrong one or when time runs out.",count:()=>state.questions.length+" questions"},
@@ -1644,10 +1673,10 @@ function renderHub(){
 }
 function showScreen(name){
   screen=name;
-  ["hub","quiz","whoami","jeopardy","concentration","beatclock","charades","wordwheel","voyager","hotpotato","versemem","catmem","spinner","sketch","starquest","followstar","setup"].forEach(s=>$(s).classList.toggle("hidden",s!==name));
+  ["hub","quiz","whoami","jeopardy","concentration","beatclock","charades","wordwheel","voyager","hotpotato","versemem","catmem","spinner","sketch","starquest","followstar","taboo","setup"].forEach(s=>$(s).classList.toggle("hidden",s!==name));
   $("homeBtn").classList.toggle("hidden",name==="hub");
   $("modeBtn").innerHTML=name==="setup"?"&#9654; Back":"&#9881; Setup";
-  const titles={hub:"Game Hub",sketch:"Sketch It!",quiz:"Quiz Showdown",whoami:"Who Am I?",jeopardy:"Jeopardy",concentration:"Concentration",beatclock:"Beat the Clock",charades:"Reverse Charades",wordwheel:"Word Puzzle Wheel",voyager:"Verse Voyager",hotpotato:"Hot Potato",versemem:"Verse Eraser",catmem:"Catechism Eraser",spinner:"Cup Spinner",starquest:"Star Quest",followstar:"Follow the Star",setup:"Setup"};
+  const titles={hub:"Game Hub",sketch:"Sketch It!",quiz:"Quiz Showdown",whoami:"Who Am I?",jeopardy:"Jeopardy",concentration:"Concentration",beatclock:"Beat the Clock",charades:"Reverse Charades",wordwheel:"Word Puzzle Wheel",voyager:"Verse Voyager",hotpotato:"Hot Potato",versemem:"Verse Eraser",catmem:"Catechism Eraser",spinner:"Cup Spinner",starquest:"Star Quest",followstar:"Follow the Star",taboo:"Don't Say It!",setup:"Setup"};
   $("brandText").textContent=titles[name]||"Game Hub";
   if(name==="hub")renderHub();
   if(name!=="quiz"){stopTimer(true);$("quizStartOverlay").classList.remove("show");}
@@ -1666,6 +1695,7 @@ function showScreen(name){
   if(name==="sketch")SK.enter(); else SK.leave();
   if(name==="starquest")SQ.enter(); else SQ.leave();
   if(name==="followstar")FS.enter(); else FS.leave();
+  if(name==="taboo")TB.enter(); else TB.leave();
   if(name==="setup")renderSetup();
 }
 $("homeBtn").onclick=()=>showScreen("hub");
@@ -4547,6 +4577,176 @@ const FS=(()=>{
       if((M==="q"||M==="sp"||M==="res"||M==="bump"||M==="dbl")&&G&&G.active&&G.winner==null)G.turn=((Q?Q.team:G.turn)+1)%Math.max(1,nT());
       M=null;Q=null;$("fsOv").classList.remove("show");busy=!!(G&&G.winner!=null);persist();}
   };
+})();
+
+/* ==================== DON'T SAY IT! word list ====================
+   Each line: "Word|forbidden|forbidden|forbidden|forbidden". The team can't say the word itself or any of the 4 red words
+   (or any form of them). Add as many as you like. The game uses every word once before any repeats. */
+const TB_WORDS={
+  easy:[
+    "Noah|ark|flood|boat|animals","Adam|Eve|first|man|garden","Eve|Adam|first|woman|garden","Moses|Egypt|sea|commandments|Pharaoh",
+    "David|Goliath|king|sling|shepherd","Goliath|giant|David|stone|big","Jonah|whale|fish|Nineveh|swallowed","Jesus|God|Son|cross|Christ",
+    "Ark|Noah|boat|flood|animals","Rainbow|colors|promise|Noah|sky","Cross|Jesus|died|wood|crucify","Heaven|God|angels|clouds|sky",
+    "Prayer|amen|talk|God|hands","Bible|book|God|read|Word","Church|Sunday|building|worship|pastor","Lion|roar|Daniel|den|king",
+    "Fish|swim|water|net|loaves","Bread|eat|loaves|wheat|food","Garden|Eden|plants|flowers|grow","Snake|serpent|Eve|lie|hiss",
+    "Fruit|tree|eat|apple|garden","Crown|king|head|gold|thorns","Boat|water|sail|fish|disciples","Water|drink|wet|river|wine",
+    "Wine|grape|drink|wedding|water","Stone|rock|David|throw|tomb","Giant|big|tall|Goliath|huge","King|crown|throne|rule|queen",
+    "Temple|church|Jerusalem|worship|building","Sunday|church|weekend|week|Monday","Easter|Jesus|rose|eggs|tomb","Love|heart|God|care|like",
+    "Light|dark|lamp|sun|bright","Lamb|sheep|baby|wool|Jesus","Donkey|ride|animal|Jesus|palm","Palm|tree|branch|Sunday|hand",
+    "Tomb|grave|Jesus|stone|empty","Sin|bad|wrong|forgive|evil","Forgive|sorry|sin|wrong|forget","Peter|disciple|fish|rock|deny",
+    "Paul|letters|Saul|missionary|blind","Samson|strong|hair|Delilah|lion","Daniel|lions|den|pray|king","Abraham|Isaac|father|Sarah|stars",
+    "Sword|fight|sharp|soldier|weapon","Trumpet|blow|music|Jericho|loud","Wall|Jericho|fall|brick|city","Sea|water|Red|ocean|waves",
+    "Mountain|tall|hill|climb|Sinai","Tree|leaves|wood|branch|Zacchaeus","Rain|water|clouds|flood|wet","Commandments|Moses|ten|rules|tablets",
+    "Dove|bird|white|peace|Noah","Disciples|twelve|Jesus|followers|Peter","Joseph|coat|brothers|dreams|Egypt","God|Lord|heaven|Father|creator",
+    "Creation|God|made|world|seven","Praise|sing|worship|thank|God","Song|sing|music|Psalms|praise","Shield|protect|armor|soldier|fight",
+    "Oil|lamp|olive|pour|anoint","Lamp|light|oil|fire|dark","Net|fish|catch|boat|throw","Coat|colors|Joseph|wear|jacket"
+  ],
+  medium:[
+    "Pharaoh|Egypt|king|Moses|plagues","Plagues|frogs|Egypt|ten|Moses","Passover|lamb|blood|Egypt|door","Manna|bread|heaven|wilderness|food",
+    "Red Sea|part|Moses|water|cross","Burning bush|fire|Moses|God|tree","Jericho|walls|trumpet|Joshua|fall","Joshua|Moses|Jericho|leader|walls",
+    "Ruth|Naomi|Boaz|loyal|mother-in-law","Esther|queen|Haman|Mordecai|king","Elijah|prophet|fire|chariot|Baal","Solomon|wise|king|temple|David",
+    "Gideon|fleece|army|trumpets|judge","Isaac|Abraham|son|Rebekah|sacrifice","Jacob|Esau|ladder|twin|Israel","Esau|Jacob|twin|hairy|stew",
+    "Rebekah|Isaac|wife|well|camels","Sarah|Abraham|laugh|baby|old","Zacchaeus|tree|short|tax|Jesus","Lazarus|dead|tomb|Jesus|raised",
+    "Nicodemus|night|born|again|Pharisee","Pharisee|religious|leader|law|Jesus","Parable|story|Jesus|lesson|teach","Miracle|amazing|power|Jesus|heal",
+    "Baptism|water|dunk|John|wash","Prodigal son|lost|father|pigs|party","Good Samaritan|help|neighbor|road|hurt","Lost sheep|shepherd|ninety-nine|find|one",
+    "Last Supper|bread|wine|disciples|meal","Resurrection|rose|alive|Easter|tomb","Thomas|doubt|disciple|believe|touch","Judas|betray|silver|disciple|kiss",
+    "Pilate|Roman|governor|Jesus|hands","King Saul|David|jealous|first|spear","Jerusalem|city|temple|Israel|holy","Galilee|sea|lake|Jesus|fish",
+    "Jordan River|baptize|water|John|cross","Eden|garden|Adam|Eve|paradise","Tower of Babel|tall|languages|build|confuse","Sabbath|rest|seventh|day|Saturday",
+    "Altar|sacrifice|offering|stone|temple","Covenant|promise|God|agreement|rainbow","Psalms|songs|David|book|praise","Proverbs|wise|Solomon|book|sayings",
+    "Genesis|first|book|beginning|creation","Apostle|sent|disciple|Paul|twelve","Fishers of men|Peter|net|disciples|follow","Loaves and fishes|bread|five|thousand|feed",
+    "Water into wine|wedding|Cana|miracle|jars","Walking on water|lake|Peter|sink|storm","Golden calf|idol|statue|cow|Aaron","Aaron|Moses|brother|priest|calf",
+    "Delilah|Samson|hair|cut|secret","Mount Sinai|Moses|commandments|mountain|God","Crown of thorns|Jesus|head|sharp|soldiers","Palm Sunday|donkey|branches|Jesus|hosanna",
+    "John the Baptist|baptize|locusts|river|Jesus","Mary Magdalene|tomb|Jesus|first|woman","Martha|Mary|busy|sister|Lazarus","Twelve tribes|Israel|Jacob|sons|families",
+    "Slingshot|David|stone|Goliath|throw","Shepherd boy|David|sheep|young|harp","Harp|music|David|play|strings","Locusts|bugs|grasshoppers|plague|eat"
+  ],
+  hard:[
+    "Nebuchadnezzar|Babylon|king|furnace|Daniel","Shadrach|furnace|fire|Daniel|three","Fiery furnace|fire|hot|three|Nebuchadnezzar","Methuselah|old|oldest|age|years",
+    "Melchizedek|priest|king|Salem|Abraham","Ezekiel|prophet|bones|dry|wheel","Jeremiah|prophet|weeping|Babylon|book","Isaiah|prophet|book|Messiah|promise",
+    "Elisha|Elijah|prophet|cloak|bald","Nehemiah|wall|rebuild|Jerusalem|cupbearer","Ezra|scribe|law|return|temple","Habakkuk|prophet|book|short|wait",
+    "Barnabas|Paul|encourage|missionary|friend","Timothy|Paul|young|letter|pastor","Silas|Paul|jail|sing|prison","Stephen|stones|first|martyr|deacon",
+    "Pentecost|Holy Spirit|tongues|fire|fifty","Holy Spirit|God|Pentecost|dove|helper","Trinity|Father|Son|Spirit|three","Gospel|good news|Matthew|book|Jesus",
+    "Revelation|last|book|John|end","Leviticus|book|law|priests|third","Deuteronomy|book|law|Moses|fifth","Exodus|leave|Egypt|book|Moses",
+    "Tabernacle|tent|God|wilderness|ark","Ark of the Covenant|box|gold|tablets|carry","High priest|temple|Aaron|leader|sacrifice","Messiah|Christ|savior|anointed|Jesus",
+    "Redemption|buy|back|save|free","Repent|sorry|turn|sin|change","Grace|gift|undeserved|favor|God","Faith|believe|trust|hope|God",
+    "Salvation|saved|rescue|Jesus|heaven","Righteous|good|fair|holy|just","Sanhedrin|council|Jewish|court|leaders","Sadducee|Pharisee|leader|resurrection|temple",
+    "Gethsemane|garden|pray|Jesus|olive","Golgotha|skull|cross|hill|place","Emmaus|road|walk|disciples|bread","Damascus|road|Paul|blind|city",
+    "Corinthians|letter|Paul|church|love","Philippians|letter|Paul|joy|prison","Ephesians|letter|Paul|armor|church","Armor of God|sword|shield|helmet|belt",
+    "Fruit of the Spirit|love|joy|peace|patience","Beatitudes|blessed|sermon|mountain|Jesus","Sermon on the Mount|Jesus|mountain|blessed|teach","Lord's Prayer|Father|amen|Jesus|heaven",
+    "Nineveh|Jonah|city|wicked|repent","Philistines|Goliath|enemy|Samson|army","Promised Land|Canaan|milk|honey|Israel","Mordecai|Esther|cousin|Haman|gate",
+    "Haman|Esther|evil|plot|Mordecai","Boaz|Ruth|field|marry|redeemer","Naomi|Ruth|mother-in-law|Moab|bitter","Samuel|prophet|Hannah|Eli|anoint",
+    "Hannah|Samuel|pray|mother|baby","Eli|priest|Samuel|old|temple","Absalom|David|son|hair|tree","Jezebel|queen|Ahab|wicked|Elijah",
+    "Ahab|king|Jezebel|wicked|Elijah","Mount Carmel|Elijah|fire|Baal|prophets","Gospel of John|book|fourth|disciple|loved","Ten plagues|Egypt|frogs|Moses|Pharaoh"
+  ]
+};
+
+/* ==================== DON'T SAY IT! (Taboo) ====================
+   One guesser turns away from the TV. The team gives clues without saying the word or the red words.
+   Got it +5,000 · Skip −1,000 · Buzz (said a red word) −3,000. The next word appears right away.
+   Words never repeat until every word in that set has been used (remembered on this iPad). */
+const TB=(()=>{
+  const KEY="tb.v1",GOT=5000,SKIP=1000,BUZZ=3000;
+  const parse=s=>{const p=s.split("|");return{w:p[0],no:p.slice(1)};};
+  const LV=[{k:"easy",name:"Easy",c:"#4ade80"},{k:"medium",name:"Medium",c:"#fbbf24"},{k:"hard",name:"Hard",c:"#f87171"},
+            {k:"christmas",name:"&#127876; Christmas",c:"#fde047"},{k:"mix",name:"&#127922; Mix of all",c:"#c084fc"}];
+  function pool(k){
+    const xmas=[...FS_ACT.taboo.easy,...FS_ACT.taboo.medium,...FS_ACT.taboo.hard];
+    if(k==="christmas")return xmas;
+    if(k==="mix")return [...TB_WORDS.easy,...TB_WORDS.medium,...TB_WORDS.hard].map(parse).concat(xmas);
+    return TB_WORDS[k].map(parse);
+  }
+  let S={lv:"easy",secs:60,team:0,used:{}},R=null,T=null,phase="setup";
+  try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY))||{});}catch(e){}
+  const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
+  const nT=()=>state.teams.length,team=i=>state.teams[i]||{name:"?",color:"#888"};
+  const tnm=i=>`<span style="color:${team(i).color}">${esc(team(i).name)}</span>`;
+  function draw(){const P=pool(S.lv);let used=S.used[S.lv]||[];if(used.length>=P.length)used=[];
+    const free=P.map((_,i)=>i).filter(i=>!used.includes(i)),i=free[Math.floor(Math.random()*free.length)];
+    used.push(i);S.used[S.lv]=used;keep();lastIdx=i;return P[i];}
+  let lastIdx=-1;
+  function left(){const P=pool(S.lv),u=(S.used[S.lv]||[]).length;return P.length-(u>=P.length?0:u);}
+  const W=()=>$("tbWrap");
+
+  function render(){
+    if(S.team>=nT())S.team=0;
+    if(phase==="setup"){
+      const ok=nT()>=1;
+      W().innerHTML=`<div class="tbbox">
+        <div class="tbtitle">&#129296; Don't Say It!</div>
+        <p class="fstag">Get your guesser to say the word, without saying the word or any of the red words!</p>
+        <div class="fssteps">
+          <div class="fsstep"><span class="ic">&#128584;</span><b>One guesser</b> turns his back to the TV.</div>
+          <div class="fsstep"><span class="ic">&#128483;&#65039;</span>His team gives clues. <b>No red words</b>, and no forms of them (pray, prayer, praying&hellip;)!</div>
+          <div class="fsstep"><span class="ic">&#9201;&#65039;</span>Get as many as you can! <b>&#10004; +5,000</b><br>&#9197;&#65039; Skip &minus;1,000 &middot; &#128683; Buzz &minus;3,000</div></div>
+        <div class="fstag" style="color:#fca5a5">Other teams: watch for red words and yell <b>BUZZ!</b></div>
+        <div class="fsopts">
+          <div class="fsopt"><div class="lbl">Words</div><div class="pills">${LV.map(l=>`<button class="pill${S.lv===l.k?" on":""}" data-a="lv" data-v="${l.k}">${l.name}</button>`).join("")}</div></div>
+          <div class="fsopt"><div class="lbl">Time per turn</div><div class="pills">${[45,60,90].map(n=>`<button class="pill${S.secs===n?" on":""}" data-a="secs" data-v="${n}">${n} sec</button>`).join("")}</div></div>
+          <div class="fsopt"><div class="lbl">Who's up?</div><div class="pills">${state.teams.map((t,i)=>`<button class="pill${S.team===i?" on":""}" data-a="team" data-v="${i}">${esc(t.name)}</button>`).join("")}</div></div>
+        </div>
+        <div class="tbsmall">${left()} fresh words left in this set before any repeats.</div>
+        ${ok?`<button class="btn gold" style="font-size:clamp(20px,2.4vw,32px);padding:14px 36px" data-a="ready">&#9654; ${esc(team(S.team).name)}'s turn</button>`:`<div class="sqwarn">Add a team first (tap &#9881; Setup).</div>`}
+      </div>`;return;}
+    if(phase==="ready"){
+      W().innerHTML=`<div class="tbbox">
+        <div class="tbbig" style="color:${team(S.team).color}">${esc(team(S.team).name)}</div>
+        <div class="tbsay">Pick ONE guesser.<br>Guesser: <b>turn your back to the TV!</b> &#128584;</div>
+        <div class="fstag">Everyone else on your team gives clues. Other teams: listen for red words!</div>
+        <button class="btn gold tbgo" data-a="go">&#9654; GO! (${S.secs} sec)</button>
+        <button class="btn" data-a="setup">&#9881;&#65039; Change words / time</button></div>`;return;}
+    if(phase==="play"){
+      const g=R.log.filter(x=>x.r==="got").length,sk=R.log.filter(x=>x.r==="skip").length,bz=R.log.filter(x=>x.r==="buzz").length;
+      W().innerHTML=`<div class="tbtop"><span class="tm" style="--tc:${team(R.team).color}">${esc(team(R.team).name)}</span>
+          <span class="tbtally">&#10004; ${g} &nbsp; &#9197;&#65039; ${sk} &nbsp; &#128683; ${bz}</span>
+          <span class="tbpts num ${R.pts<0?"neg":""}">${R.pts>=0?"+":""}${fmt(R.pts)}</span>
+          <span class="tbtime num${R.left<=10?" low":""}" id="tbTime">${R.left}</span></div>
+        <div class="tbcard"><div class="fsmsg">Guesser &mdash; back to the TV! &#128584;</div>
+          <div class="tbword">${esc(R.cur.w)}</div>
+          <div class="fsmsg" style="color:#f87171">&#128683; DON'T SAY:</div>
+          <div class="fsno">${R.cur.no.map(w=>`<span>${esc(w)}</span>`).join("")}</div></div>
+        <div class="tbbtns">
+          <button class="btn sqred tbb" data-a="buzz">&#128683; BUZZ!<small>said a red word &minus;3,000</small></button>
+          <button class="btn tbb" data-a="skip">&#9197;&#65039; Skip<small>&minus;1,000</small></button>
+          <button class="btn green tbb big" data-a="got">&#10004; Got it!<small>+5,000</small></button>
+        </div>
+        <div style="text-align:center"><button class="navbtn" data-a="end">&#9632; End turn early</button></div>`;return;}
+    if(phase==="done"){
+      const nxt=(R.team+1)%Math.max(1,nT()),g=R.log.filter(x=>x.r==="got").length;
+      const ic={got:"&#10004;&#65039;",skip:"&#9197;&#65039;",buzz:"&#128683;"};
+      W().innerHTML=`<div class="tbbox">
+        <div class="tbsay">&#9200; Time! ${tnm(R.team)} got <b style="color:#4ade80">${g}</b> word${g===1?"":"s"}!</div>
+        <div class="tbbig num" style="color:${R.pts>=0?"#4ade80":"#f87171"}">${R.pts>=0?"+":""}${fmt(R.pts)}</div>
+        <div class="tblog">${R.log.map(x=>`<span class="${x.r}">${ic[x.r]} ${esc(x.w)}</span>`).join("")||"<span>No words this turn</span>"}</div>
+        <button class="btn gold" style="font-size:clamp(20px,2.4vw,32px);padding:14px 36px" data-a="next">Next up: ${esc(team(nxt).name)} &#9654;</button>
+        <button class="btn" data-a="setup">&#9881;&#65039; Change words / time</button></div>`;}
+  }
+  function stopT(){if(T){clearInterval(T);T=null;}}
+  function start(){AC();R={team:S.team,left:S.secs,log:[],cur:draw(),pts:0};phase="play";render();sBlip();
+    T=setInterval(()=>{if(!R){stopT();return;}R.left--;const el=$("tbTime");if(el){el.textContent=R.left;el.classList.toggle("low",R.left<=10);}
+      if(R.left<=5&&R.left>0)sTickLow();if(R.left<=0)finish();},1000);}
+  function finish(){stopT();sBuzzer();
+    if(R&&R.cur&&lastIdx>=0){const u=S.used[S.lv]||[],k=u.lastIndexOf(lastIdx);if(k>=0){u.splice(k,1);keep();}lastIdx=-1;}   /* the word left on screen was never played: put it back */
+    phase="done";render();if(R.log.some(x=>x.r==="got"))burstConfetti();}
+  function mark(r){if(phase!=="play")return;R.log.push({w:R.cur.w,r});
+    const d=r==="got"?GOT:r==="skip"?-SKIP:-BUZZ;R.pts+=d;award(R.team,d);
+    if(r==="got")[[784,0],[1047,.08]].forEach(([f,w])=>tone(f,.15,"triangle",.25,w));else if(r==="buzz"){sBuzzer();$("app").classList.add("shake");setTimeout(()=>$("app").classList.remove("shake"),500);}else tone(330,.12,"square",.15);
+    R.cur=draw();render();}
+  function act(a,v){
+    switch(a){
+      case "lv":S.lv=v;keep();sBlip();render();break;
+      case "secs":S.secs=+v;keep();sBlip();render();break;
+      case "team":S.team=+v;keep();sBlip();render();break;
+      case "ready":phase="ready";sBlip();render();break;
+      case "setup":phase="setup";sBlip();render();break;
+      case "go":start();break;
+      case "got":case "skip":case "buzz":mark(a);break;
+      case "end":finish();break;
+      case "next":S.team=(R.team+1)%Math.max(1,nT());keep();phase="ready";sBlip();render();break;
+    }
+  }
+  $("taboo").addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b||b.disabled)return;act(b.dataset.a,b.dataset.v);});
+  return{enter(){if(phase==="play")return;if(phase!=="done")phase="setup";render();},
+         leave(){if(phase==="play"){stopT();phase="done";}},
+         count(){return TB_WORDS.easy.length+TB_WORDS.medium.length+TB_WORDS.hard.length+FS_ACT.taboo.easy.length+FS_ACT.taboo.medium.length+FS_ACT.taboo.hard.length;}};
 })();
 
 /* ==================== INIT ==================== */
