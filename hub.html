@@ -3956,9 +3956,9 @@ const SQ=(()=>{
    TO EDIT QUESTIONS: in each item the FIRST choice is the right answer (the game shuffles them). All Scripture is ESV.
    TO EDIT THE DECKS: change FS_DECKS below (how many of each card are in each 20-card deck). */
 const FS_DECKS={
-  easy:  {move:8,puzzle:3,charades:3,taboo:3,scramble:3,verse:2,rapid:2,lose:1,swapPlace:3,swapScore:1,angels:2,caravan:3,gift:1,mixup:1,choice:2},
-  medium:{move:8,puzzle:3,charades:3,taboo:3,scramble:3,verse:2,rapid:2,lose:2,swapPlace:3,swapScore:1,angels:1,star:1,caravan:3,gift:1,mixup:1,choice:2},
-  hard:  {move:7,puzzle:3,charades:2,taboo:3,scramble:2,verse:2,rapid:2,lose:3,swapPlace:4,swapScore:2,star:1,trap:1,caravan:3,gift:1,mixup:1,choice:2}
+  easy:  {move:12,puzzle:3,charades:3,taboo:3,scramble:3,verse:2,rapid:2,lose:1,swapPlace:3,swapScore:1,angels:2,caravan:3,gift:1,mixup:1,choice:2},
+  medium:{move:12,puzzle:3,charades:3,taboo:3,scramble:3,verse:2,rapid:2,lose:2,swapPlace:3,swapScore:1,angels:1,star:1,caravan:3,gift:1,mixup:1,choice:2},
+  hard:  {move:11,puzzle:3,charades:2,taboo:3,scramble:2,verse:2,rapid:2,lose:3,swapPlace:4,swapScore:2,star:1,trap:1,caravan:3,gift:1,mixup:1,choice:2}
 };
 const FS_DATA={
   easy:[
@@ -4191,7 +4191,7 @@ const FS_ACT={
 };
 
 const FS=(()=>{
-  const DECK_VER=5,KEY="fs.game.v2",HUDDLE=10,ACT_SECS=15,STEP_PTS=5000,WIN_PTS=25000,DBL_CHANCE=.25,GIFT_N={easy:2,medium:3,hard:4},SHOW_FRAC={easy:.55,medium:.45,hard:.4},TABOO_SECS=30,CHARADES_SECS=30,CHOICE_N=10;
+  const DECK_VER=6,ANGEL_SPACE_N=4,KEY="fs.game.v2",HUDDLE=10,ACT_SECS=15,STEP_PTS=5000,WIN_PTS=25000,DBL_CHANCE=.25,GIFT_N={easy:2,medium:3,hard:4},SHOW_FRAC={easy:.55,medium:.45,hard:.4},TABOO_SECS=30,CHARADES_SECS=30,CHOICE_N=10;
   const DECKS=[
     {k:"easy",  name:"Easy",  lo:1,hi:5, c:"#4ade80",risk:"&#128994; Low risk",      meter:1},
     {k:"medium",name:"Medium",lo:3,hi:8, c:"#fbbf24",risk:"&#128993; Some risk",     meter:2},
@@ -4216,7 +4216,7 @@ const FS=(()=>{
   const SPECIAL={
     star: {ic:"&#11088;", c:"#fde047",title:"Shooting star space!",text:"“The star that they had seen when it rose went before them.”",ref:"Matthew 2:9",act:"Zoom ahead 3 spaces!"},
     herod:{ic:"&#128081;",c:"#ef4444",title:"King Herod's space!",text:"Herod wants to find the child, and he is up to no good!",plain:1,ref:"Matthew 2:7–8, 13",act:"Run! Go back 3 spaces and lose 15,000."},
-    angel:{ic:"&#128519;",c:"#93c5fd",title:"Angel space!",text:"“Glory to God in the highest, and on earth peace among those with whom he is pleased!”",ref:"Luke 2:13–14",act:"Good news for everyone! EVERY team moves ahead 2."}};
+    angel:{ic:"&#128519;",c:"#93c5fd",title:"Angel space!",text:"“Glory to God in the highest, and on earth peace among those with whom he is pleased!”",ref:"Luke 2:13–14",act:"Good news for everyone! EVERY team moves ahead 4."}};
   SPECIAL.dice={ic:"&#127922;",c:"#a78bfa",title:"Double or Nothing!"};
   let G=null,Q=null,T=null,busy=false,M=null;
   const L={len:30,first:-1};
@@ -4229,10 +4229,14 @@ const FS=(()=>{
 
   function persist(){try{localStorage.setItem(KEY,JSON.stringify(G));}catch(e){}}
   function loadGame(){try{G=JSON.parse(localStorage.getItem(KEY));}catch(e){G=null;}if(G&&G.v!==2)G=null;
-    if(G&&G.dv!==DECK_VER){G.cd={easy:cardDeck("easy"),medium:cardDeck("medium"),hard:cardDeck("hard")};G.dv=DECK_VER;persist();}}   // decks changed: reshuffle with the new mix
+    if(G&&G.dv!==DECK_VER){G.cd={easy:cardDeck("easy"),medium:cardDeck("medium"),hard:cardDeck("hard")};
+      if(Object.values(G.sp).filter(x=>x==="angel").length<2){const n=Math.floor(G.len/6);let x=Math.round(G.len*1.5/(n+1));while(G.sp[x]&&x<G.len)x++;G.sp[x]="angel";}   // saved boards get the 2nd angel space too
+      G.dv=DECK_VER;persist();}}   // decks changed: reshuffle with the new mix
   function pos(i){while(G.pos.length<nT())G.pos.push(0);return G.pos[i];}
   function specials(len){const s={},pat=["star","herod","dice","angel","star","herod","dice","star"],n=Math.floor(len/6);
-    for(let k=1;k<=n;k++){let p=Math.round(len*k/(n+1));while(s[p]&&p<len)p++;s[p]=pat[(k-1)%pat.length];}return s;}
+    for(let k=1;k<=n;k++){let p=Math.round(len*k/(n+1));while(s[p]&&p<len)p++;s[p]=pat[(k-1)%pat.length];}
+    let x=Math.round(len*1.5/(n+1));while(s[x]&&x<len)x++;s[x]="angel";   // a second angel space, early in the race (between the first two special spaces)
+    return s;}
   function cardDeck(k){const d=[];Object.entries(FS_DECKS[k]).forEach(([t,n])=>{for(let i=0;i<n;i++)d.push(t);});return shuffled(d);}
   function newGame(){
     const qd=k=>shuffled(FS_DATA[k].map((_,i)=>i));
@@ -4494,7 +4498,7 @@ const FS=(()=>{
   function special(v){const [s,i]=v.split(":"),ti=+i,cont=spCont||endTurn;spCont=null;closeOv();
     if(s==="star")walk([ti],3,1,()=>after(ti,true,false,cont));
     else if(s==="herod"){award(ti,-3*STEP_PTS);walk([ti],3,-1,()=>after(ti,false,false,cont));}
-    else walk(state.teams.map((_,k)=>k),2,1,cont);}
+    else walk(state.teams.map((_,k)=>k),ANGEL_SPACE_N,1,cont);}
   function endTurn(){busy=false;G.turn=((Q?Q.team:G.turn)+1)%Math.max(1,nT());Q=null;persist();render();}
   function sStar(){[784,988,1175,1568].forEach((f,i)=>tone(f,.35,"sine",.2,i*.09));}
   function flashResult(title,body){openOv("res");paint({c:Q.d.c,head:head("&#127183;",title,Q.team),body,foot:`<button class="btn gold big" data-a="next">Next team &#9654;</button>`});}
@@ -4552,7 +4556,7 @@ const FS=(()=>{
       case "next":closeOv();endTurn();break;
       case "special":special(v);break;
       case "howto":if(M)return;openOv("info");paint({head:`<span class="ic">&#128214;</span><span class="nm">How to Play</span>`,
-        body:stepsHTML()+`<div class="fsmsg" style="font-size:clamp(15px,1.8vw,22px)">Board spaces: &#11088; zoom ahead 3 &nbsp;&middot;&nbsp; &#128081; Herod: back 3 &nbsp;&middot;&nbsp; &#128519; every team ahead 2 &nbsp;&middot;&nbsp; &#127922; double or nothing (miss it and you lose ALL your points and go back to The East!)<br>Every step forward = +5,000. Every step you are forced back = &minus;5,000. First to Bethlehem = +25,000!</div>`,
+        body:stepsHTML()+`<div class="fsmsg" style="font-size:clamp(15px,1.8vw,22px)">Board spaces: &#11088; zoom ahead 3 &nbsp;&middot;&nbsp; &#128081; Herod: back 3 &nbsp;&middot;&nbsp; &#128519; every team ahead 4 &nbsp;&middot;&nbsp; &#127922; double or nothing (miss it and you lose ALL your points and go back to The East!)<br>Every step forward = +5,000. Every step you are forced back = &minus;5,000. First to Bethlehem = +25,000!</div>`,
         foot:`<button class="btn gold big" data-a="close">Got it!</button>`});break;
       case "newq":if(M||(busy&&G.winner==null))return;openOv("info");paint({c:"#f87171",head:`<span class="ic">&#8634;</span><span class="nm">Start a new race?</span>`,
         body:`<div class="fsmsg">Every camel goes back to the start. Team scores stay the same.</div>`,
