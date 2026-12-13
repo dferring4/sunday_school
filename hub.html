@@ -3956,9 +3956,9 @@ const SQ=(()=>{
    TO EDIT QUESTIONS: in each item the FIRST choice is the right answer (the game shuffles them). All Scripture is ESV.
    TO EDIT THE DECKS: change FS_DECKS below (how many of each card are in each 20-card deck). */
 const FS_DECKS={
-  easy:  {move:9,puzzle:2,charades:2,taboo:2,scramble:2,verse:1,rapid:1,lose:1,swapPlace:1,swapScore:1,angels:1,caravan:1,gift:1,mixup:1,choice:1},
-  medium:{move:8,puzzle:2,charades:2,taboo:2,scramble:2,verse:1,rapid:1,lose:2,swapPlace:1,swapScore:1,angels:1,star:1,caravan:1,gift:1,mixup:1,choice:1},
-  hard:  {move:7,puzzle:2,charades:1,taboo:2,scramble:1,verse:1,rapid:1,lose:3,swapPlace:2,swapScore:2,star:1,trap:1,caravan:1,gift:1,mixup:1,choice:1}
+  easy:  {move:8,puzzle:3,charades:3,taboo:3,scramble:3,verse:2,rapid:2,lose:1,swapPlace:1,swapScore:1,angels:2,caravan:1,gift:1,mixup:1,choice:1},
+  medium:{move:8,puzzle:3,charades:3,taboo:3,scramble:3,verse:2,rapid:2,lose:2,swapPlace:1,swapScore:1,angels:1,star:1,caravan:1,gift:1,mixup:1,choice:1},
+  hard:  {move:7,puzzle:3,charades:2,taboo:3,scramble:2,verse:2,rapid:2,lose:3,swapPlace:2,swapScore:2,star:1,trap:1,caravan:1,gift:1,mixup:1,choice:1}
 };
 const FS_DATA={
   easy:[
@@ -4191,7 +4191,7 @@ const FS_ACT={
 };
 
 const FS=(()=>{
-  const KEY="fs.game.v2",HUDDLE=10,ACT_SECS=15,STEP_PTS=5000,WIN_PTS=25000,DBL_CHANCE=.25,GIFT_N={easy:2,medium:3,hard:4},SHOW_FRAC={easy:.55,medium:.45,hard:.4},TABOO_SECS=30,CHARADES_SECS=30,CHOICE_N=10;
+  const DECK_VER=3,KEY="fs.game.v2",HUDDLE=10,ACT_SECS=15,STEP_PTS=5000,WIN_PTS=25000,DBL_CHANCE=.25,GIFT_N={easy:2,medium:3,hard:4},SHOW_FRAC={easy:.55,medium:.45,hard:.4},TABOO_SECS=30,CHARADES_SECS=30,CHOICE_N=10;
   const DECKS=[
     {k:"easy",  name:"Easy",  lo:1,hi:5, c:"#4ade80",risk:"&#128994; Low risk",      meter:1},
     {k:"medium",name:"Medium",lo:3,hi:8, c:"#fbbf24",risk:"&#128993; Some risk",     meter:2},
@@ -4228,7 +4228,8 @@ const FS=(()=>{
   const deckOf=k=>DECKS.find(d=>d.k===k);
 
   function persist(){try{localStorage.setItem(KEY,JSON.stringify(G));}catch(e){}}
-  function loadGame(){try{G=JSON.parse(localStorage.getItem(KEY));}catch(e){G=null;}if(G&&G.v!==2)G=null;}
+  function loadGame(){try{G=JSON.parse(localStorage.getItem(KEY));}catch(e){G=null;}if(G&&G.v!==2)G=null;
+    if(G&&G.dv!==DECK_VER){G.cd={easy:cardDeck("easy"),medium:cardDeck("medium"),hard:cardDeck("hard")};G.dv=DECK_VER;persist();}}   // decks changed: reshuffle with the new mix
   function pos(i){while(G.pos.length<nT())G.pos.push(0);return G.pos[i];}
   function specials(len){const s={},pat=["star","herod","dice","angel","star","herod","dice","star"],n=Math.floor(len/6);
     for(let k=1;k<=n;k++){let p=Math.round(len*k/(n+1));while(s[p]&&p<len)p++;s[p]=pat[(k-1)%pat.length];}return s;}
@@ -4237,7 +4238,7 @@ const FS=(()=>{
     const qd=k=>shuffled(FS_DATA[k].map((_,i)=>i));
     G={v:2,active:true,len:L.len,pos:state.teams.map(()=>0),turn:L.first>=0&&L.first<nT()?L.first:Math.floor(Math.random()*nT()),
        qd:{easy:qd("easy"),medium:qd("medium"),hard:qd("hard")},cd:{easy:cardDeck("easy"),medium:cardDeck("medium"),hard:cardDeck("hard")},
-       sp:specials(L.len),winner:null};
+       sp:specials(L.len),winner:null,dv:DECK_VER};
     persist();
   }
   function drawQ(k){if(!G.qd[k].length)G.qd[k]=shuffled(FS_DATA[k].map((_,i)=>i));return FS_DATA[k][G.qd[k].shift()];}
