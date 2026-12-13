@@ -4429,13 +4429,15 @@ const FS=(()=>{
   }
   /* after a camel finishes its move: win? bump anyone on the same space? board space? */
   let pend=null;
-  function after(i,fwd,sp){
+  /* cont = what happens next (normally the next team's turn) */
+  function after(i,fwd,sp,cont){
+    cont=cont||endTurn;
     if(fwd&&pos(i)>=fin())return win(i);
     bump(i,()=>{const s=sp&&G.sp[pos(i)];
-      if(s==="dice"){if(Q&&!Q.dbl&&Q.card.n&&i===Q.team)offerDouble(i,true);else endTurn();return;}
-      if(s)return showSpecial(i,s);
-      if(sp&&Q&&Q.canDbl&&!Q.dbl&&i===Q.team&&Math.random()<DBL_CHANCE)return offerDouble(i,false);
-      endTurn();});
+      if(s==="dice"){if(Q&&!Q.dbl&&Q.card.n&&i===Q.team&&cont===endTurn)offerDouble(i,true);else cont();return;}
+      if(s)return showSpecial(i,s,cont);
+      if(sp&&Q&&Q.canDbl&&!Q.dbl&&i===Q.team&&cont===endTurn&&Math.random()<DBL_CHANCE)return offerDouble(i,false);
+      cont();});
   }
   function bump(i,cb){
     const p=pos(i);const hit=p>0&&p<=G.len?state.teams.map((_,k)=>k).filter(k=>k!==i&&pos(k)===p):[];
@@ -4446,17 +4448,18 @@ const FS=(()=>{
       foot:`<button class="btn gold big" data-a="bump">&#128165; Send ${hit.length>1?"them":"it"} home!</button>`});
   }
   function doBump(){const {hit,cb}=pend;pend=null;closeOv();busy=true;hit.forEach(k=>G.pos[k]=0);persist();placeCamels();tone(200,.4,"sawtooth",.2);setTimeout(cb,700);}
-  function showSpecial(i,s){
+  let spCont=null;
+  function showSpecial(i,s,cont){spCont=cont||endTurn;
     const S=SPECIAL[s];busy=false;openOv("sp");
     if(s==="herod")sBuzzer();else sStar();
     paint({c:S.c,head:head(S.ic,S.title,i),
       body:`<div class="fsbig">${S.ic}</div><div class="${S.plain?"fsmsg":"fsverse"}">${esc(S.text)}</div><div class="fsref">${esc(S.ref)}</div><div class="fsmsg">${S.act}</div>`,
       foot:`<button class="btn gold big" data-a="special" data-v="${s}:${i}">OK! &#9654;</button>`});
   }
-  function special(v){const [s,i]=v.split(":"),ti=+i;closeOv();
-    if(s==="star")walk([ti],3,1,()=>after(ti,true,false));
-    else if(s==="herod"){award(ti,-3*STEP_PTS);walk([ti],3,-1,()=>after(ti,false,false));}
-    else walk(state.teams.map((_,k)=>k),2,1,endTurn);}
+  function special(v){const [s,i]=v.split(":"),ti=+i,cont=spCont||endTurn;spCont=null;closeOv();
+    if(s==="star")walk([ti],3,1,()=>after(ti,true,false,cont));
+    else if(s==="herod"){award(ti,-3*STEP_PTS);walk([ti],3,-1,()=>after(ti,false,false,cont));}
+    else walk(state.teams.map((_,k)=>k),2,1,cont);}
   function endTurn(){busy=false;G.turn=((Q?Q.team:G.turn)+1)%Math.max(1,nT());Q=null;persist();render();}
   function sStar(){[784,988,1175,1568].forEach((f,i)=>tone(f,.35,"sine",.2,i*.09));}
   function flashResult(title,body){openOv("res");paint({c:Q.d.c,head:head("&#127183;",title,Q.team),body,foot:`<button class="btn gold big" data-a="next">Next team &#9654;</button>`});}
@@ -4502,7 +4505,8 @@ const FS=(()=>{
       case "caravan":{const a2=Q.team,b2=+v,from=pos(b2);G.pos[b2]=pos(a2);persist();sStar();placeCamels();
         flashResult("Camel caravan!",`<div class="fsbig">&#128042;&#128042;</div><div class="fsmsg">${tnm(b2)} jumps from space ${from} to space ${pos(a2)}<br>to travel with ${tnm(a2)}!</div>`);break;}
       case "gift":{const a2=Q.team,b2=+v,n=Q.card.n;closeOv();sStar();
-        walk([b2],n,1,()=>{if(pos(b2)>=fin())return win(b2);bump(b2,()=>walk([a2],n,-1,()=>bump(a2,endTurn)));});break;}
+        const giverBack=()=>walk([a2],n,-1,()=>bump(a2,endTurn));
+        walk([b2],n,1,()=>after(b2,true,true,giverBack));break;}   // friend moves first: bump + star/Herod/angel spaces count, then the giver goes back
       case "angels":closeOv();walk(state.teams.map((_,k)=>k),2,1,endTurn);break;
       case "swapPlace":{const a2=Q.team,b2=+v,pa=pos(a2);G.pos[a2]=pos(b2);G.pos[b2]=pa;persist();sStar();placeCamels();
         flashResult("Switch places!",`<div class="fsbig">&#128260;</div><div class="fsmsg"><span style="color:${team(a2).color}">${esc(team(a2).name)}</span> &#8644; <span style="color:${team(b2).color}">${esc(team(b2).name)}</span><br>Camels switched spots!</div>`);break;}
@@ -4533,6 +4537,7 @@ const FS=(()=>{
       if(M==="q"&&Q&&Q.phase==="miss")G.pos[Q.team]=Q.dbl?0:Math.max(0,pos(Q.team)-Q.card.n);
       if(M==="q"&&Q&&Q.phase==="ask"){if(Q.dbl){if(team(Q.team).score>0){state.teams[Q.team].score=0;save();}G.pos[Q.team]=0;}else{award(Q.team,-Q.card.n*STEP_PTS);G.pos[Q.team]=Math.max(0,pos(Q.team)-Q.card.n);}}   // walked away mid-question = a miss
       if(M==="bump"&&pend){pend.hit.forEach(k=>G.pos[k]=0);pend=null;}
+      spCont=null;
       if((M==="q"||M==="sp"||M==="res"||M==="bump"||M==="dbl")&&G&&G.active&&G.winner==null)G.turn=((Q?Q.team:G.turn)+1)%Math.max(1,nT());
       M=null;Q=null;$("fsOv").classList.remove("show");busy=!!(G&&G.winner!=null);persist();}
   };
