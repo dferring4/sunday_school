@@ -1535,18 +1535,43 @@ function applyDefaults(){
   return true;
 }
 
-/* ---------- SOUND ---------- */
-let actx=null,audioUnlocked=false;
+/* ---------- SOUND ----------
+   iPad Safari pauses web audio whenever it likes (a notification, the screen dimming, an AirPlay hiccup)
+   and only lets a page restart it during a TAP. So: every tap checks the audio and fixes it, a stuck
+   audio engine gets replaced, sounds are skipped (not queued up to play late) while audio is paused,
+   and a whisper-quiet hum keeps the iPad-to-TV audio line awake so sounds start right away. */
+let actx=null,audioUnlocked=false,audioKeep=null,audioBad=false;
+function makeAudio(){
+  const A=window.AudioContext||window.webkitAudioContext;if(!A){actx=null;return;}
+  try{actx=new A({latencyHint:"interactive"});}catch(e){try{actx=new A();}catch(e2){actx=null;}}
+  audioUnlocked=false;audioKeep=null;audioBad=false;
+  try{if(navigator.audioSession)navigator.audioSession.type="playback";}catch(e){}
+}
+function audioKeepAlive(){
+  if(audioKeep||!actx||actx.state!=="running"||!state.settings.sound)return;
+  try{const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=30;g.gain.value=.0004;o.connect(g);g.connect(actx.destination);o.start();audioKeep={o,g};}catch(e){}
+}
 function AC(){
-  if(!actx){try{actx=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}
-    try{if(navigator.audioSession)navigator.audioSession.type="playback";}catch(e){}}
-  if(actx&&actx.state==="suspended")actx.resume();
-  if(actx&&!audioUnlocked){try{const b=actx.createBuffer(1,1,22050),s=actx.createBufferSource();s.buffer=b;s.connect(actx.destination);s.start(0);audioUnlocked=true;}catch(e){}}
+  if(!actx||actx.state==="closed")makeAudio();
+  if(!actx)return null;
+  if(actx.state!=="running"){try{actx.resume();}catch(e){}}
+  if(!audioUnlocked){try{const b=actx.createBuffer(1,1,22050),s=actx.createBufferSource();s.buffer=b;s.connect(actx.destination);s.start(0);audioUnlocked=true;}catch(e){}}
+  audioKeepAlive();
   return actx;
 }
+/* runs on every tap/click/key: the only moments iPad Safari lets us wake the audio back up */
+function audioFixOnTap(){
+  if(!state||!state.settings||!state.settings.sound)return;
+  if(actx&&(audioBad||actx.state==="interrupted"||actx.state==="closed")){try{if(actx.state!=="closed")actx.close().catch(()=>{});}catch(e){}actx=null;}   // stuck: start a fresh one
+  const c=AC();if(!c)return;
+  if(c.state!=="running"){const was=c;setTimeout(()=>{if(actx===was&&was.state!=="running")audioBad=true;},400);}   // didn't wake? replace it on the next tap
+  else audioKeepAlive();
+}
+["pointerdown","touchend","keydown"].forEach(ev=>document.addEventListener(ev,audioFixOnTap,{capture:true,passive:true}));
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&actx&&actx.state!=="running"){try{actx.resume();}catch(e){}}});
 function tone(freq,dur,type="sine",vol=.25,when=0){
-  if(!state.settings.sound)return;const c=AC();if(!c)return;
-  const t=c.currentTime+when,o=c.createOscillator(),g=c.createGain();
+  if(!state.settings.sound)return;const c=AC();if(!c||c.state!=="running")return;   // paused? skip it rather than play it late
+  const t=c.currentTime+when+.005,o=c.createOscillator(),g=c.createGain();
   o.type=type;o.frequency.value=freq;o.connect(g);g.connect(c.destination);
   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.start(t);o.stop(t+dur+.02);
 }
@@ -1897,7 +1922,7 @@ function hpPick(oi){
   },450);
   hpLock();
 }
-function sBoom(){if(!state.settings.sound)return;const c=AC();if(!c)return;
+function sBoom(){if(!state.settings.sound)return;const c=AC();if(!c||c.state!=="running")return;
   const len=1.6,buf=c.createBuffer(1,c.sampleRate*len,c.sampleRate),d=buf.getChannelData(0);
   for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,2.4);
   const src=c.createBufferSource(),lp=c.createBiquadFilter(),g=c.createGain();src.buffer=buf;lp.type="lowpass";lp.frequency.setValueAtTime(1800,c.currentTime);lp.frequency.exponentialRampToValueAtTime(120,c.currentTime+len);
@@ -3012,7 +3037,7 @@ function renderVoyList(){renderVoyToggles();const list=$("voyList");list.innerHT
 /* settings */
 $("setTimer").onchange=e=>{let v=Math.max(3,Math.min(120,+e.target.value||10));state.settings.timerSeconds=v;e.target.value=v;save();resetTimerDisplay();};
 $("setOrder").onchange=e=>{state.settings.order=e.target.value;save();};
-$("soundPill").onclick=()=>{state.settings.sound=!state.settings.sound;$("soundPill").innerHTML=state.settings.sound?"&#128266; On":"&#128263; Off";$("soundPill").classList.toggle("on",state.settings.sound);save();if(state.settings.sound)sBlip();};
+$("soundPill").onclick=()=>{state.settings.sound=!state.settings.sound;$("soundPill").innerHTML=state.settings.sound?"&#128266; On":"&#128263; Off";$("soundPill").classList.toggle("on",state.settings.sound);save();if(state.settings.sound)sBlip();else if(audioKeep){try{audioKeep.o.stop();}catch(e){}audioKeep=null;}};
 
 /* backup */
 $("exportBtn").onclick=()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="game-hub-backup.json";a.click();URL.revokeObjectURL(a.href);};
