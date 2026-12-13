@@ -4248,8 +4248,8 @@ const FS=(()=>{
     if(ph==="ask")msg=`<div class="fsmsg">&#9201;&#65039; Quick! Captain, tap your answer! <span class="fsup">&#9650;${n}</span> <span class="fsdn">&#9660;${n}</span></div>`;
     if(ph==="right"){msg=`<div class="fsmsg good">&#10004; Yes! ${tnm(Q.team)} moves FORWARD ${n}! &nbsp;+${fmt(n*STEP_PTS)}</div><div class="fsref">Read it: ${esc(it.ref)}</div>`;
       foot=`<button class="btn gold big" data-a="fwd">&#128042; Forward ${n}!</button>`;}
-    if(ph==="miss"){msg=`<div class="fsmsg steal">${Q.timeout?"&#9200; Time's up!":"&#10060; Wrong!"} The right answer is <span style="color:var(--green)">${esc(it.c[0])}</span>.<br>${tnm(Q.team)} goes BACK ${n} and loses ${fmt(n*STEP_PTS)}.</div><div class="fsref">Read it: ${esc(it.ref)}</div>`;
-      foot=`<button class="btn sqred big" data-a="back">&#128557; Back ${n}</button>`;}
+    if(ph==="miss"){msg=`<div class="fsmsg steal">${Q.timeout?"&#9200; Time's up!":"&#10060; Wrong!"} The right answer is <span style="color:var(--green)">${esc(it.c[0])}</span>.<br>${Q.dbl?`&#127922; NOTHING! ${tnm(Q.team)} goes all the way back to The East${Q.lost?` and loses ALL ${fmt(Q.lost)} points`:""}!`:`${tnm(Q.team)} goes BACK ${n} and loses ${fmt(n*STEP_PTS)}.`}</div><div class="fsref">Read it: ${esc(it.ref)}</div>`;
+      foot=Q.dbl?`<button class="btn sqred big" data-a="back">&#128557; Back to The East</button>`:`<button class="btn sqred big" data-a="back">&#128557; Back ${n}</button>`;}
     paint({c:d.c,head:head(Q.dbl?"&#127922;":"&#127183;",`${Q.dbl?"Double or Nothing":d.name} &middot; Move ${n}`,Q.team),body:`<div class="fsq">${esc(it.q)}</div>${ch}${msg}`,foot});
   }
   function pick(ci){
@@ -4258,7 +4258,9 @@ const FS=(()=>{
     Q.bad.push(ci);miss(false);
   }
   function miss(timeout){
-    if(!Q||Q.phase!=="ask")return;stopT();Q.phase="miss";Q.timeout=timeout;award(Q.team,-Q.card.n*STEP_PTS);sBuzzer();
+    if(!Q||Q.phase!=="ask")return;stopT();Q.phase="miss";Q.timeout=timeout;
+    if(Q.dbl){const tm=state.teams[Q.team];Q.lost=Math.max(0,tm.score);if(tm.score>0){tm.score=0;save();renderScoreboard();pulseTeam(Q.team);}}   // double or nothing: lose it ALL
+    else award(Q.team,-Q.card.n*STEP_PTS);sBuzzer();
     $("app").classList.add("shake");setTimeout(()=>$("app").classList.remove("shake"),500);showQ();
   }
 
@@ -4303,7 +4305,7 @@ const FS=(()=>{
     paint({c:"#a78bfa",head:head("&#127922;","Double or Nothing?",i),
       body:`<div class="fsbig">&#127922;</div><div class="fsmsg">${space?"You landed on a Double or Nothing space!":"&#10024; Surprise! &#10024;"}<br>${tnm(i)}, you just moved ${n}. Want to risk it?</div>
         <div class="fsmsg" style="font-size:clamp(16px,2vw,26px)">Answer ONE more ${Q.d.name} question in ${HUDDLE} seconds:</div>
-        <div class="fsstakes"><div class="up">&#9989; Right: FORWARD ${n} more &nbsp;+${fmt(n*STEP_PTS)}</div><div class="dn">&#10060; Wrong: BACK ${n} &nbsp;&minus;${fmt(n*STEP_PTS)}</div></div>`,
+        <div class="fsstakes"><div class="up">&#9989; Right: FORWARD ${n} more &nbsp;+${fmt(n*STEP_PTS)}</div><div class="dn">&#10060; Wrong: back to The East and lose ALL your points!</div></div>`,
       foot:`<button class="btn" data-a="nodbl">No thanks, keep it</button><button class="btn gold big" data-a="dbl">&#127922; Double it!</button>`});
   }
 
@@ -4373,7 +4375,9 @@ const FS=(()=>{
       case "ask":ask();break;
       case "pick":pick(+v);break;
       case "fwd":{const t=Q.team,n=Q.card.n;closeOv();walk([t],n,1,()=>after(t,true,true));break;}
-      case "back":{const t=Q.team,n=Q.card.n;closeOv();walk([t],n,-1,()=>after(t,false,false));break;}
+      case "back":{const t=Q.team,n=Q.card.n;closeOv();
+        if(Q.dbl){busy=true;G.pos[t]=0;persist();placeCamels();tone(200,.5,"sawtooth",.22);setTimeout(endTurn,800);break;}   // double or nothing miss: straight home
+        walk([t],n,-1,()=>after(t,false,false));break;}
       case "ride":{const t=Q.team,n=Q.card.n;award(t,n*STEP_PTS);closeOv();walk([t],n,1,()=>after(t,true,true));break;}
       case "trap":{const t=Q.team,n=Q.card.n;award(t,-n*STEP_PTS);closeOv();walk([t],n,-1,()=>after(t,false,false));break;}
       case "bump":doBump();break;
@@ -4395,7 +4399,7 @@ const FS=(()=>{
       case "next":closeOv();endTurn();break;
       case "special":special(v);break;
       case "howto":if(M)return;openOv("info");paint({head:`<span class="ic">&#128214;</span><span class="nm">How to Play</span>`,
-        body:stepsHTML()+`<div class="fsmsg" style="font-size:clamp(15px,1.8vw,22px)">Board spaces: &#11088; zoom ahead 3 &nbsp;&middot;&nbsp; &#128081; Herod: back 3 &nbsp;&middot;&nbsp; &#128519; every team ahead 2 &nbsp;&middot;&nbsp; &#127922; double or nothing<br>Every step forward = +5,000. Every step you are forced back = &minus;5,000. First to Bethlehem = +25,000!</div>`,
+        body:stepsHTML()+`<div class="fsmsg" style="font-size:clamp(15px,1.8vw,22px)">Board spaces: &#11088; zoom ahead 3 &nbsp;&middot;&nbsp; &#128081; Herod: back 3 &nbsp;&middot;&nbsp; &#128519; every team ahead 2 &nbsp;&middot;&nbsp; &#127922; double or nothing (miss it and you lose ALL your points and go back to The East!)<br>Every step forward = +5,000. Every step you are forced back = &minus;5,000. First to Bethlehem = +25,000!</div>`,
         foot:`<button class="btn gold big" data-a="close">Got it!</button>`});break;
       case "newq":if(M||(busy&&G.winner==null))return;openOv("info");paint({c:"#f87171",head:`<span class="ic">&#8634;</span><span class="nm">Start a new race?</span>`,
         body:`<div class="fsmsg">Every camel goes back to the start. Team scores stay the same.</div>`,
@@ -4414,8 +4418,8 @@ const FS=(()=>{
     leave(){stopT();if(!M)return;
       /* leaving mid-turn: finish the move that was already decided, then pass the turn */
       if(M==="q"&&Q&&Q.phase==="right")G.pos[Q.team]=Math.min(G.len,pos(Q.team)+Q.card.n);
-      if(M==="q"&&Q&&Q.phase==="miss")G.pos[Q.team]=Math.max(0,pos(Q.team)-Q.card.n);
-      if(M==="q"&&Q&&Q.phase==="ask"){award(Q.team,-Q.card.n*STEP_PTS);G.pos[Q.team]=Math.max(0,pos(Q.team)-Q.card.n);}   // walked away mid-question = a miss
+      if(M==="q"&&Q&&Q.phase==="miss")G.pos[Q.team]=Q.dbl?0:Math.max(0,pos(Q.team)-Q.card.n);
+      if(M==="q"&&Q&&Q.phase==="ask"){if(Q.dbl){if(team(Q.team).score>0){state.teams[Q.team].score=0;save();}G.pos[Q.team]=0;}else{award(Q.team,-Q.card.n*STEP_PTS);G.pos[Q.team]=Math.max(0,pos(Q.team)-Q.card.n);}}   // walked away mid-question = a miss
       if(M==="bump"&&pend){pend.hit.forEach(k=>G.pos[k]=0);pend=null;}
       if((M==="q"||M==="sp"||M==="res"||M==="bump"||M==="dbl")&&G&&G.active&&G.winner==null)G.turn=((Q?Q.team:G.turn)+1)%Math.max(1,nT());
       M=null;Q=null;$("fsOv").classList.remove("show");busy=!!(G&&G.winner!=null);persist();}
